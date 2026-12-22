@@ -156,10 +156,6 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 		list( $product, $first, $second ) = $this->create_product_with_two_requirements( WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER, $selection );
 		$this->require_all( $product );
 
-		// The default notice for customers who own some of the categories is a fatal error on PHP 8. See STRPROD-2677.
-		$product->update_meta_data( '_dependency_notice', 'Not available' );
-		$product->save();
-
 		$owner = $this->create_customer();
 		$this->create_order( $first, array( 'customer_id' => $owner ) );
 

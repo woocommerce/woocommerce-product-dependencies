@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Fixed a fatal error on PHP 8 when a product needs purchases from all required categories and the customer has bought from only some of them.

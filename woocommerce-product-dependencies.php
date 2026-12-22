@@ -390,14 +390,22 @@ class WC_Product_Dependencies {
 
 					if ( 'product_ids' === $dependency_selection_type ) {
 
-						// phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- Saved IDs can be text, such as '00123'.
-						if ( in_array( $product_id, $tied_product_ids ) || in_array( $variation_id, $tied_product_ids ) ) {
+						$matching_product_ids = array();
+
+						foreach ( $tied_product_ids as $tied_product_id ) {
+							// phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- Saved IDs can be text, such as '00123'.
+							if ( $tied_product_id == $product_id || $tied_product_id == $variation_id ) {
+								$matching_product_ids[] = $tied_product_id;
+							}
+						}
+
+						if ( count( $matching_product_ids ) ) {
 
 							if ( 'or' === $dependency_relationship ) {
 								$purchase_dependency_result = true;
 								break;
 							} else {
-								$purchased_product_ids = array_unique( array_merge( $purchased_product_ids, array_filter( array( $product_id, $variation_id ) ) ) );
+								$purchased_product_ids = array_unique( array_merge( $purchased_product_ids, $matching_product_ids ) );
 							}
 						}
 					} else {

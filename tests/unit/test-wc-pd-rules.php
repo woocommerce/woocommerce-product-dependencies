@@ -325,6 +325,63 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * When all required products are needed, a variation in the cart counts once, whether the rule lists it or its parent.
+	 *
+	 * @testWith ["parent", 2]
+	 *           ["parent", 3]
+	 *           ["variation", 2]
+	 *           ["variation", 3]
+	 *
+	 * @param string $listed Whether the rule lists the variable product or its variation.
+	 * @param int    $type   Dependency type.
+	 */
+	public function test_variation_in_cart_counts_once( $listed, $type ) {
+		list( $variable, $variation, $other_variation ) = $this->create_variable_product();
+
+		$other    = $this->create_product();
+		$required = 'parent' === $listed ? $variable : $variation;
+		$product  = $this->create_product_requiring_products( $type, array( $required->get_id(), $other->get_id() ) );
+		$this->require_all( $product );
+
+		$this->add_variation_to_cart( $variation );
+		$this->assertFalse( $this->can_buy( $product ), 'One of two required products' );
+
+		$this->add_variation_to_cart( $other_variation );
+		$this->assertFalse( $this->can_buy( $product ), 'Two variations of the same required product' );
+
+		WC()->cart->add_to_cart( $other->get_id() );
+		$this->assertTrue( $this->can_buy( $product ), 'Both required products' );
+	}
+
+	/**
+	 * A variation in the cart meets both requirements of a rule that lists it and its parent.
+	 */
+	public function test_variation_in_cart_when_rule_lists_it_and_its_parent() {
+		list( $variable, $variation ) = $this->create_variable_product();
+		$product                      = $this->create_product_requiring_products( WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, array( $variable->get_id(), $variation->get_id() ) );
+		$this->require_all( $product );
+
+		$this->add_variation_to_cart( $variation );
+		$this->assertTrue( $this->can_buy( $product ) );
+	}
+
+	/**
+	 * Saved IDs can be text, even with leading zeros. They still match the products in the cart when all are needed.
+	 */
+	public function test_required_ids_saved_as_text_match_cart() {
+		$first   = $this->create_product();
+		$second  = $this->create_product();
+		$product = $this->create_product_requiring_products( WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, array( '00' . $first->get_id(), (string) $second->get_id() ) );
+		$this->require_all( $product );
+
+		WC()->cart->add_to_cart( $first->get_id() );
+		$this->assertFalse( $this->can_buy( $product ) );
+
+		WC()->cart->add_to_cart( $second->get_id() );
+		$this->assertTrue( $this->can_buy( $product ) );
+	}
+
+	/**
 	 * A variation belongs to the categories of its parent, in the cart and in past orders.
 	 */
 	public function test_variation_matches_required_category_of_its_parent() {

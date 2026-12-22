@@ -1,4 +1,5 @@
 **/build/**
 **/node_modules/**
+**/tests/e2e/test-results/**
 **/vendor/**
 CLAUDE.md

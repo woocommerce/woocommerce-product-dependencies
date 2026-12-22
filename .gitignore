@@ -43,3 +43,7 @@ Thumbs.db
 
 # Logs
 /logs
+
+# Browser tests: bin/link_plugins.js writes the site configuration
+.wp-env.e2e.json
+/tests/e2e/test-results/

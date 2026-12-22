@@ -44,7 +44,7 @@ pnpm run phpstan      # PHPStan level 8, against phpstan-baseline.neon
 pnpm run test         # test:php, test:php:isolated and test:build (build first)
 ```
 
-- `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
+- `check:php` checks PHP syntax. `check:js` checks `package.json` and runs ESLint with Prettier; warnings fail it, and `pnpm run lint:js:fix` fixes what it can. `lint:md:docs` checks Markdown.
 - `phpstan-baseline.neon` holds the PHPStan findings from before the checks were added. Fix new findings instead of adding to it. After fixing an old one, run `composer lint:phpstan:baseline:update`.
 - Pull request CI (`.github/workflows/ci.yml`) runs these checks, builds the ZIP, and checks spelling and workflow syntax. The package job, and the suites added later, run only when the pull request is ready for review, so `Required checks` always fails on a draft.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories. Dependabot (`.github/dependabot.yml`) opens weekly pull requests for GitHub Actions, and security updates only for npm and Composer. `dependabot-auto-merge.yml` merges its security updates that score 5.0 or higher once the required checks pass; the rest wait for a person.

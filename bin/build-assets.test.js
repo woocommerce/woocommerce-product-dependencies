@@ -43,7 +43,9 @@ nodeTest( 'the build writes both admin scripts the plugin registers', ( t ) => {
 
 	// A broken script fails the build and leaves the last good files alone.
 	fs.writeFileSync( source, 'function {' );
-	const failed = spawnSync( 'pnpm', [ 'run', 'build:webpack' ], { cwd: project } );
+	const failed = spawnSync( 'pnpm', [ 'run', 'build:webpack' ], {
+		cwd: project,
+	} );
 	assert.notEqual( failed.status, 0 );
 	assert.equal( fs.readFileSync( minified, 'utf8' ), output );
 } );

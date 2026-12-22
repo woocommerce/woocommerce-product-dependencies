@@ -10,9 +10,11 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 
 | Path | Purpose |
 | --- | --- |
-| `woocommerce-product-dependencies.php` | Plugin header and the `WC_Product_Dependencies` class: hooks, dependency checks, notices, the Dependencies tab, and saving. |
-| `class-wc-pd-helpers.php` | `WC_PD_Helpers`: builds the product and category names shown in notices and the Dependencies tab. |
-| `class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
+| `woocommerce-product-dependencies.php` | Plugin header and the `WC_Product_Dependencies` class: hooks, dependency checks and saving. All hooks stay on this class, so code that removes them keeps working. |
+| `includes/class-wc-pd-notices.php` | `WC_PD_Notices`: builds the default notices for restricted products. |
+| `includes/class-wc-pd-helpers.php` | `WC_PD_Helpers`: builds the product and category names shown in notices and the Dependencies tab. |
+| `includes/class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
+| `includes/admin/class-wc-pd-admin.php` | `WC_PD_Admin`: shows the Dependencies tab and reads the submitted settings. |
 | `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
 | `languages/` | Committed Galician translation. `pnpm run build` generates the POT file, which is not committed. |
 | `tests/_support/docker/bin/` | Seed scripts for the development site. |

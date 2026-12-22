@@ -32,13 +32,6 @@ class WC_Product_Dependencies {
 	protected static $_instance = null;
 
 	/**
-	 * Required WC version.
-	 *
-	 * @var string
-	 */
-	private $required = '8.2';
-
-	/**
 	 * Product Dependencies version.
 	 */
 	public $version = '2.0.3';
@@ -119,14 +112,17 @@ class WC_Product_Dependencies {
 	public function plugins_loaded() {
 
 		// Core compatibility functions.
-		require_once( 'class-wc-pd-core-compatibility.php' );
+		require_once __DIR__ . '/includes/class-wc-pd-core-compatibility.php';
 
 		if ( ! function_exists( 'WC' ) || ! WC_PD_Core_Compatibility::is_wc_version_gte_8_2() ) {
 			return;
 		}
 
 		// Helper functions.
-		require_once( 'class-wc-pd-helpers.php' );
+		require_once __DIR__ . '/includes/class-wc-pd-helpers.php';
+
+		// Default notices.
+		require_once __DIR__ . '/includes/class-wc-pd-notices.php';
 
 		// Declare HPOS compatibility.
 		add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
@@ -181,17 +177,7 @@ class WC_Product_Dependencies {
 	 * Include scripts.
 	 */
 	public function dependencies_admin_scripts() {
-
-		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-
-		wp_register_script( 'wc-pd-writepanels', $this->plugin_url() . '/assets/js/wc-pd-writepanels' . $suffix . '.js', array( 'jquery' ), $this->version );
-
-		$screen    = get_current_screen();
-		$screen_id = $screen ? $screen->id : '';
-
-		if ( in_array( $screen_id, array( 'product' ) ) ) {
-			wp_enqueue_script( 'wc-pd-writepanels' );
-		}
+		WC_PD_Admin::enqueue_scripts( $this );
 	}
 
 	/**
@@ -245,12 +231,35 @@ class WC_Product_Dependencies {
 			return;
 		}
 
+		$dependency_notice = $this->get_dependency_notice( $product );
+		$check             = $this->check_dependencies( $product, $product_id );
+
+		if ( false === $check['result'] ) {
+
+			if ( ! WC()->session->has_session() ) {
+				// Generate a random customer ID.
+				WC()->session->set_customer_session_cookie( true );
+			}
+
+			wc_add_notice( $dependency_notice ? $dependency_notice : WC_PD_Notices::get_default_notice( $product, $check ), 'error' );
+		}
+
+		return $check['result'];
+	}
+
+	/**
+	 * Checks the dependencies of a product against the cart and the orders of the customer.
+	 *
+	 * @param  WC_Product $product    Product.
+	 * @param  int        $product_id ID of the product.
+	 * @return array<string, mixed> The result, and what the default notice needs when the result is false.
+	 */
+	private function check_dependencies( $product, $product_id ) {
+
 		$tied_product_ids          = $this->get_tied_product_ids( $product );
 		$tied_category_ids         = $this->get_tied_category_ids( $product );
 		$dependency_selection_type = $this->get_dependency_selection_type( $product );
-		$dependency_notice         = $this->get_dependency_notice( $product );
 
-		$product_title      = $product->get_title();
 		$tied_products      = array();
 		$dependencies_exist = false;
 
@@ -290,10 +299,11 @@ class WC_Product_Dependencies {
 			$dependency_type         = $this->get_dependency_type( $product );
 			$dependency_relationship = $this->get_dependency_relationship( $product );
 
-			$tied_product_ids = array_keys( $tied_products );
-			$has_multiple     = 'product_ids' === $dependency_selection_type ? sizeof( $tied_products ) > 1 : sizeof( $tied_category_ids ) > 1;
-			$tied_ids         = 'product_ids' === $dependency_selection_type ? $tied_product_ids : $tied_category_ids;
-			$owned_ids        = array();
+			$tied_product_ids  = array_keys( $tied_products );
+			$has_multiple      = 'product_ids' === $dependency_selection_type ? count( $tied_products ) > 1 : count( $tied_category_ids ) > 1;
+			$tied_ids          = 'product_ids' === $dependency_selection_type ? $tied_product_ids : $tied_category_ids;
+			$owned_ids         = array();
+			$owned_product_ids = array();
 
 			// Check cart.
 			if ( in_array( $dependency_type, array( self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ) ) ) {
@@ -396,114 +406,20 @@ class WC_Product_Dependencies {
 				}
 			}
 
-			$result = $ownership_dependency_result || $purchase_dependency_result;
-
-			// Show notice.
-			if ( false === $result ) {
-
-				if ( ! WC()->session->has_session() ) {
-					// Generate a random customer ID.
-					WC()->session->set_customer_session_cookie( true );
-				}
-
-				if ( $dependency_notice ) {
-
-					wc_add_notice( $dependency_notice, 'error' );
-
-				} else {
-
-					if ( 'product_ids' === $dependency_selection_type ) {
-
-						$required_msg = WC_PD_Helpers::merge_product_titles( $tied_products, $dependency_relationship );
-
-						if ( $has_multiple ) {
-							if ( 'and' === $dependency_relationship ) {
-								$action_msg   = __( 'all required products', 'woocommerce-product-dependencies' );
-								$action_msg_2 = __( 'these products', 'woocommerce-product-dependencies' );
-							} else {
-								$action_msg = __( 'a required product', 'woocommerce-product-dependencies' );
-							}
-						} else {
-							$action_msg = $required_msg;
-						}
-					} else {
-
-						$merged_category_titles = WC_PD_Helpers::merge_category_titles( $tied_category_ids, $dependency_relationship );
-
-						if ( $has_multiple ) {
-							if ( 'and' === $dependency_relationship ) {
-								$required_msg = sprintf( __( 'one or more products from the %s categories', 'woocommerce-product-dependencies' ), $merged_category_titles );
-								$action_msg   = __( 'one or more products from all required categories', 'woocommerce-product-dependencies' );
-							} else {
-								$required_msg = sprintf( __( 'a product from the %s category', 'woocommerce-product-dependencies' ), $merged_category_titles );
-								$action_msg   = __( 'a qualifying product', 'woocommerce-product-dependencies' );
-							}
-						} else {
-							$required_msg = sprintf( __( 'a product from the %s category', 'woocommerce-product-dependencies' ), $merged_category_titles );
-							$action_msg   = $required_msg;
-						}
-					}
-
-					if ( $dependency_type === self::DEPENDENCY_TYPE_OWNERSHIP ) {
-
-						if ( is_user_logged_in() ) {
-							$msg = __( 'Access to &quot;%1$s&quot; is restricted to customers who have previously purchased %2$s.', 'woocommerce-product-dependencies' );
-						} else {
-							$msg = __( 'Access to &quot;%1$s&quot; is restricted to customers who have previously purchased %2$s. Please <a href="%3$s">log in</a> to validate ownership and try again.', 'woocommerce-product-dependencies' );
-						}
-
-						wc_add_notice( sprintf( $msg, $product_title, $required_msg, wp_login_url() ), 'error' );
-
-					} elseif ( $dependency_type === self::DEPENDENCY_TYPE_EITHER ) {
-
-						if ( is_user_logged_in() ) {
-
-							if ( 'and' === $dependency_relationship && $has_multiple && sizeof( $owned_ids ) ) {
-
-								if ( 'product_ids' === $dependency_selection_type ) {
-
-									$owned_msg  = WC_PD_Helpers::merge_product_titles( array_intersect_key( $tied_products, array_flip( $owned_product_ids ) ), 'and' );
-									$action_msg = WC_PD_Helpers::merge_product_titles( array_intersect_key( $tied_products, array_flip( array_diff( $tied_ids, $owned_product_ids ) ) ), 'and' );
-
-								} else {
-
-									$owned_category_titles = WC_PD_Helpers::merge_category_titles( $owned_ids, 'and' );
-									$owned_products_msg    = _n( 'a product', 'some products', sizeof( $owned_product_ids ), 'woocommerce-product-dependencies' );
-									$owned_msg             = sprintf( _n( '%1$s from the %2$s category', '%1$s from the %2$s categories', sizeof( $owned_category_titles ), 'woocommerce-product-dependencies' ), $owned_products_msg, $owned_category_titles );
-
-									$action_category_titles = WC_PD_Helpers::merge_category_titles( array_diff( $tied_ids, $owned_ids ), 'and' );
-									$action_msg             = sprintf( _n( 'one or more products from the %s category', 'one or more products from the %s categories', sizeof( $action_category_titles ), 'woocommerce-product-dependencies' ), $action_category_titles );
-								}
-
-								$msg = __( '&quot;%1$s&quot; requires purchasing %2$s. Please add %3$s to your cart and try again (you have already purchased %4$s).', 'woocommerce-product-dependencies' );
-
-								wc_add_notice( sprintf( $msg, $product_title, $required_msg, $action_msg, $owned_msg ), 'error' );
-
-							} else {
-
-								$msg = __( '&quot;%1$s&quot; requires purchasing %2$s. To get access to this product now, please add %3$s to your cart.', 'woocommerce-product-dependencies' );
-
-								wc_add_notice( sprintf( $msg, $product_title, $required_msg, $action_msg ), 'error' );
-							}
-						} else {
-
-							$msg = __( '&quot;%1$s&quot; requires purchasing %2$s. If you have previously purchased %3$s, please <a href="%5$s">log in</a> to verify ownership and try again. Alternatively, get access to &quot;%1$s&quot; now by adding %4$s to your cart.', 'woocommerce-product-dependencies' );
-
-							wc_add_notice( sprintf( $msg, $product_title, $required_msg, isset( $action_msg_2 ) ? $action_msg_2 : $action_msg, $action_msg, wp_login_url() ), 'error' );
-						}
-					} else {
-
-						$msg = __( '&quot;%1$s&quot; is only available in combination with %2$s. To purchase this product, please add %3$s to your cart.', 'woocommerce-product-dependencies' );
-
-						wc_add_notice( sprintf( $msg, $product_title, $required_msg, $action_msg ), 'error' );
-					}
-				}
-			}
-
-			return $result;
+			return array(
+				'result'            => $ownership_dependency_result || $purchase_dependency_result,
+				'selection_type'    => $dependency_selection_type,
+				'type'              => $dependency_type,
+				'relationship'      => $dependency_relationship,
+				'has_multiple'      => $has_multiple,
+				'tied_products'     => $tied_products,
+				'tied_ids'          => $tied_ids,
+				'owned_ids'         => $owned_ids,
+				'owned_product_ids' => $owned_product_ids,
+			);
 		}
 
-		return true;
+		return array( 'result' => true );
 	}
 
 	/**
@@ -675,6 +591,8 @@ class WC_Product_Dependencies {
 	/**
 	 * Add Product Data tab.
 	 *
+	 * @deprecated  x.x.x  Not used by the plugin. Use dependencies_product_data_tab().
+	 *
 	 * @return void
 	 */
 	public function dependencies_product_data_panel_tab() {
@@ -688,14 +606,7 @@ class WC_Product_Dependencies {
 	 * @return array
 	 */
 	public function dependencies_product_data_tab( $tabs ) {
-
-		$tabs['dependencies'] = array(
-			'label'  => __( 'Dependencies', 'woocommerce-product-dependencies' ),
-			'target' => 'tied_products_data',
-			'class'  => array( 'show_if_simple', 'show_if_variable', 'show_if_bundle', 'show_if_composite', 'linked_product_options', 'show_if_booking', 'show_if_phive_booking' )
-		);
-
-		return $tabs;
+		return WC_PD_Admin::add_tab( $tabs );
 	}
 
 	/**
@@ -704,113 +615,7 @@ class WC_Product_Dependencies {
 	 * @return void
 	 */
 	public function dependencies_product_data_panel() {
-
-		global $post, $product_object;
-
-		if ( empty( $product_object ) || ! is_a( $product_object, 'WC_Product' ) ) {
-			$product_object = wc_get_product( $post->ID );
-		}
-
-		if ( ! $product_object ) {
-			return;
-		}
-
-		$tied_products     = $this->get_tied_product_ids( $product_object );
-		$tied_categories   = $this->get_tied_category_ids( $product_object );
-		$dependency_type   = $this->get_dependency_type( $product_object );
-		$selection_type    = $this->get_dependency_selection_type( $product_object );
-		$dependency_notice = $this->get_dependency_notice( $product_object );
-
-		$product_id_options = array();
-		$product_categories = (array) get_terms( 'product_cat', array( 'get' => 'all' ) );
-		$selection_type     = in_array( $selection_type, array( 'product_ids', 'category_ids' ) ) ? $selection_type : 'product_ids';
-
-		if ( $tied_products ) {
-			foreach ( $tied_products as $item_id ) {
-
-				$title = WC_PD_Helpers::get_product_title( $item_id );
-
-				if ( $title ) {
-					$product_id_options[ $item_id ] = $title;
-				}
-			}
-		}
-
-		?>
-		<div id="tied_products_data" class="panel woocommerce_options_panel wc-metaboxes-wrapper">
-
-			<?php
-
-				woocommerce_wp_select(
-					array(
-						'id'      => 'product_dependencies_dropdown',
-						'label'   => __( 'Product dependencies', 'woocommerce-product-dependencies' ),
-						'options' => array(
-							'product_ids'  => __( 'Select products', 'woocommerce-product-dependencies' ),
-							'category_ids' => __( 'Select categories', 'woocommerce-product-dependencies' )
-						),
-						'value'   => $selection_type
-					)
-				);
-			?>
-
-			<label>
-				<?php esc_html_e( 'Product dependencies', 'woocommerce-product-dependencies' ); ?>
-			</label>
-
-			<div id="product_ids_dependencies_choice" class="form-field">
-				<p class="form-field">
-					<select id="tied_products" name="tied_products[]" class="wc-product-search" multiple="multiple" style="width: 80%;" data-limit="500" data-action="woocommerce_json_search_products_and_variations" data-placeholder="<?php esc_attr_e( 'Search for products and variations&hellip;', 'woocommerce-product-dependencies' ); ?>">
-						<?php
-						foreach ( $product_id_options as $product_id => $product_name ) {
-							echo '<option value="' . esc_attr( $product_id ) . '" selected="selected">' . esc_html( wp_strip_all_tags( $product_name ) ) . '</option>';
-						}
-						?>
-					</select>
-					<?php
-
-					echo wc_help_tip( __( 'Restrict product access based on the ownership or purchase of <strong>any</strong> product or variation added to this list.', 'woocommerce-product-dependencies' ) );
-
-					?>
-				</p>
-			</div>
-
-			<div id="category_ids_dependencies_choice" class="form-field" >
-				<p class="form-field">
-					<select id="tied_categories" name="tied_categories[]" style="width: 50%" class="multiselect wc-enhanced-select" multiple="multiple" data-placeholder="<?php esc_attr_e( 'Select product categories&hellip;', 'woocommerce-product-dependencies' ); ?>">
-						<?php
-						foreach ( $product_categories as $product_category ) {
-							echo '<option value="' . esc_attr( $product_category->term_id ) . '" ' . selected( in_array( $product_category->term_id, array_map( 'intval', $tied_categories ), true ), true, false ) . '>' . esc_html( $product_category->name ) . '</option>';
-						}
-						?>
-					</select>
-				</p>
-			</div>
-
-			<div class="form-field">
-				<p class="form-field">
-					<label><?php esc_html_e( 'Dependency type', 'woocommerce-product-dependencies' ); ?>
-					</label>
-					<select name="dependency_type" id="dependency_type" style="min-width:150px;">
-						<option value="1" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_OWNERSHIP ); ?>><?php esc_html_e( 'Ownership', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="2" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_PURCHASE ); ?>><?php esc_html_e( 'Purchase', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="3" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_EITHER ); ?>><?php esc_html_e( 'Either', 'woocommerce-product-dependencies' ); ?></option>
-					</select>
-				</p>
-			</div><?php
-
-				woocommerce_wp_textarea_input(
-					array(
-						'id'          => 'dependency_notice',
-						'value'       => $dependency_notice,
-						'label'       => __( 'Custom notice', 'woocommerce-product-dependencies' ),
-						'description' => __( 'Notice to display instead of the default one.', 'woocommerce-product-dependencies' ),
-						'desc_tip'    => true
-					)
-				);
-
-		?></div>
-	<?php
+		WC_PD_Admin::render_panel( $this );
 	}
 
 	/**
@@ -821,109 +626,32 @@ class WC_Product_Dependencies {
 	 */
 	public function process_product_data( $product ) {
 
-		if ( ! empty( $_POST['tied_categories'] ) && is_array( $_POST['tied_categories'] ) ) {
-
-			$tied_categories = array_map( 'intval', $_POST['tied_categories'] );
-
-			$product->update_meta_data( '_tied_categories', $tied_categories );
-
-		} else {
-
-			$product->delete_meta_data( '_tied_categories' );
-		}
-
-		if ( ! isset( $_POST['tied_products'] ) || empty( $_POST['tied_products'] ) ) {
-
-			$product->delete_meta_data( '_tied_products' );
-
-		} elseif ( isset( $_POST['tied_products'] ) && ! empty( $_POST['tied_products'] ) ) {
-
-			$tied_ids = $_POST['tied_products'];
-
-			if ( is_array( $tied_ids ) ) {
-				$tied_ids = array_map( 'intval', $tied_ids );
+		foreach ( WC_PD_Admin::get_posted_meta() as $key => $value ) {
+			if ( null === $value ) {
+				$product->delete_meta_data( $key );
 			} else {
-				$tied_ids = array_filter( array_map( 'intval', explode( ',', $tied_ids ) ) );
+				$product->update_meta_data( $key, $value );
 			}
-
-			$product->update_meta_data( '_tied_products', $tied_ids );
-		}
-
-		// WooCommerce checks the nonce before it saves a product.
-		$dependency_type = isset( $_POST['dependency_type'] ) ? wc_clean( wp_unslash( $_POST['dependency_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$selection_type  = isset( $_POST['product_dependencies_dropdown'] ) ? wc_clean( wp_unslash( $_POST['product_dependencies_dropdown'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-		if ( in_array( $dependency_type, array( '1', '2', '3' ), true ) ) {
-			$product->update_meta_data( '_dependency_type', $dependency_type );
-		}
-
-		if ( in_array( $selection_type, array( 'product_ids', 'category_ids' ), true ) ) {
-			$product->update_meta_data( '_dependency_selection_type', $selection_type );
-		}
-
-		if ( ! empty( $_POST['dependency_notice'] ) ) {
-			$product->update_meta_data( '_dependency_notice', wp_kses_post( stripslashes( $_POST['dependency_notice'] ) ) );
-		} else {
-			$product->delete_meta_data( '_dependency_notice' );
 		}
 	}
 
 	/**
 	 * Save dependencies meta. WC <= 2.6.
 	 *
+	 * @deprecated  x.x.x  Not used by the plugin. Use process_product_data().
+	 *
 	 * @param  int     $post_id
 	 * @param  WC_Post $post
 	 * @return void
 	 */
-	public function process_meta( $post_id, $post ) {
+	public function process_meta( $post_id, $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Public signature.
 
-		global $post;
-
-		if ( ! empty( $_POST['tied_categories'] ) && is_array( $_POST['tied_categories'] ) ) {
-
-			$tied_categories = array_map( 'intval', $_POST['tied_categories'] );
-
-			update_post_meta( $post_id, '_tied_categories', $tied_categories );
-
-		} else {
-
-			delete_post_meta( $post_id, '_tied_categories' );
-		}
-
-		if ( ! isset( $_POST['tied_products'] ) || empty( $_POST['tied_products'] ) ) {
-
-			delete_post_meta( $post_id, '_tied_products' );
-
-		} elseif ( isset( $_POST['tied_products'] ) && ! empty( $_POST['tied_products'] ) ) {
-
-			$tied_ids = $_POST['tied_products'];
-
-			if ( is_array( $tied_ids ) ) {
-				$tied_ids = array_map( 'intval', $tied_ids );
+		foreach ( WC_PD_Admin::get_posted_meta() as $key => $value ) {
+			if ( null === $value ) {
+				delete_post_meta( $post_id, $key );
 			} else {
-				$tied_ids = array_filter( array_map( 'intval', explode( ',', $tied_ids ) ) );
+				update_post_meta( $post_id, $key, $value );
 			}
-
-			update_post_meta( $post_id, '_tied_products', $tied_ids );
-		}
-
-		// WooCommerce checks the nonce before it saves a product.
-		$dependency_type = isset( $_POST['dependency_type'] ) ? wc_clean( wp_unslash( $_POST['dependency_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$selection_type  = isset( $_POST['product_dependencies_dropdown'] ) ? wc_clean( wp_unslash( $_POST['product_dependencies_dropdown'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-		if ( in_array( $dependency_type, array( '1', '2', '3' ), true ) ) {
-			update_post_meta( $post_id, '_dependency_type', $dependency_type );
-		}
-
-		if ( in_array( $selection_type, array( 'product_ids', 'category_ids' ), true ) ) {
-			update_post_meta( $post_id, '_dependency_selection_type', $selection_type );
-		}
-
-		if ( ! empty( $_POST['dependency_notice'] ) ) {
-			update_post_meta( $post_id, '_dependency_notice', wp_kses_post( stripslashes( $_POST['dependency_notice'] ) ) );
-		} else {
-
-			delete_post_meta( $post_id, '_dependency_notice' );
 		}
 	}
 
@@ -956,6 +684,9 @@ class WC_Product_Dependencies {
 function WC_Product_Dependencies() {
 	return WC_Product_Dependencies::instance();
 }
+
+// Always loaded: other code can call the public methods that use it at any time.
+require_once __DIR__ . '/includes/admin/class-wc-pd-admin.php';
 
 // Backwards compatibility with v1.0.
 $GLOBALS['woocommerce_restricted_access'] = WC_Product_Dependencies();

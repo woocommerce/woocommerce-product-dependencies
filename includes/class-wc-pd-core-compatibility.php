@@ -41,6 +41,8 @@ class WC_PD_Core_Compatibility {
 	/**
 	 * Returns true if the installed version of WooCommerce is greater than $version.
 	 *
+	 * @deprecated  x.x.x  Not used by the plugin.
+	 *
 	 * @param  string $version the version to compare
 	 * @return boolean true if the installed version of WooCommerce is > $version
 	 */

@@ -29,7 +29,7 @@ pnpm install --frozen-lockfile
 composer install
 pnpm run build       # Build the admin script and the translation template
 pnpm run build:zip   # Build deploy/woocommerce-product-dependencies.zip
-pnpm run lint        # PHP syntax, package.json and Markdown checks
+pnpm run lint        # PHP syntax, JavaScript, package.json and Markdown checks
 pnpm run phpstan     # Static analysis
 pnpm run test:build  # Check the asset build and the shared tooling version and checksum
 ```

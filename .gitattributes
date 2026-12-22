@@ -6,6 +6,7 @@
 .markdownlintignore export-ignore
 .npmpackagejsonlintrc.json export-ignore
 .nvmrc export-ignore
+.prettierrc.js export-ignore
 .wp-env.json export-ignore
 .wp-env.test.json export-ignore
 AGENTS.md export-ignore
@@ -19,6 +20,7 @@ tests export-ignore
 tools export-ignore
 composer.json export-ignore
 composer.lock export-ignore
+eslint.config.mjs export-ignore
 exclude.lst export-ignore
 package.json export-ignore
 phpstan-baseline.neon export-ignore

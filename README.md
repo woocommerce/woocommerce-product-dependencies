@@ -15,7 +15,7 @@ Features:
 
 ![Dependencies tab in the product editor](https://user-images.githubusercontent.com/1783726/35614868-27ad448c-0679-11e8-86f1-ce6970b5490a.png)
 
-**Important**: Requires WooCommerce 2.2+. WooCommerce 3.0+ or higher recommended.
+**Important**: Requires WordPress 6.2+, WooCommerce 8.2+ and PHP 7.4+.
 
 **Important**: The code in this plugin is provided "as is". Support via the WordPress.org forum is provided on a **voluntary** basis only.
 
@@ -32,8 +32,10 @@ pnpm run lint        # PHP syntax, package.json and Markdown checks
 pnpm run test:build  # Check the shared tooling version and checksum
 ```
 
+`pnpm install` also sets up a pre-commit hook that checks the staged files.
+
+Changes that users will notice need a changelog entry. Run `pnpm run changelog add` and commit the file it creates; `pnpm run changelog:check` checks it.
+
 `@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
 
-When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too.
-
-Development happens on the `trunk` branch. Open pull requests against it.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) to report a bug or send a change, and [AGENTS.md](AGENTS.md) for the code structure and the data and hooks that must stay compatible. Report security issues as described in [SECURITY.md](SECURITY.md).

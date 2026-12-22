@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Fixed a variation in the cart counting as two required products when all of them are needed. Carts that were accepted without all required products are now refused.

@@ -42,6 +42,8 @@
 	<!-- PHPUnit sets the test file names, and the tests call hooks that are documented where they are defined. -->
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>*/tests/*</exclude-pattern>
+		<!-- WordPress identifies the plugin by this name. -->
+		<exclude-pattern>/woocommerce-product-dependencies\.php$</exclude-pattern>
 	</rule>
 	<rule ref="WooCommerce.Commenting.CommentHooks">
 		<exclude-pattern>*/tests/*</exclude-pattern>

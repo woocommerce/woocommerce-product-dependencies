@@ -312,6 +312,25 @@ class WC_PD_Product_Data_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * An ID with leading zeros in the list matches the product in the cart.
+	 */
+	public function test_id_with_leading_zeros_matches_cart() {
+		$required = WC_Helper_Product::create_simple_product();
+		$product  = $this->create_product_with_meta_rows(
+			array(
+				'_dependency_type' => '2',
+				'_tied_products'   => serialize( array( '00' . $required->get_id() ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize
+			)
+		);
+
+		$this->assertFalse( WC_Product_Dependencies()->evaluate_dependencies( $product->get_id() ) );
+
+		WC()->cart->add_to_cart( $required->get_id() );
+
+		$this->assertTrue( WC_Product_Dependencies()->evaluate_dependencies( $product->get_id() ) );
+	}
+
+	/**
 	 * Text without any ID names no requirement, so the product isn't restricted, the same as when every required product is deleted.
 	 */
 	public function test_text_without_ids_does_not_restrict() {

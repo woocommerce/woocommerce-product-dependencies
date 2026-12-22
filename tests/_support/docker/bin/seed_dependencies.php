@@ -76,15 +76,15 @@ foreach ( $dependency_types as $label => $dependency_type ) {
 	);
 }
 
-$customer = new WC_Customer( get_user_by( 'login', 'customer' )->ID );
-$order    = wc_create_order( array( 'customer_id' => $customer->get_id() ) );
-$order->add_product( $membership );
-$order->add_product( $course );
-$order->set_address( $customer->get_billing(), 'billing' );
-$order->set_payment_method( 'dummy' );
-$order->calculate_totals();
-$order->payment_complete();
-$order->update_status( 'completed' );
+$customer   = new WC_Customer( get_user_by( 'login', 'customer' )->ID );
+$past_order = wc_create_order( array( 'customer_id' => $customer->get_id() ) );
+$past_order->add_product( $membership );
+$past_order->add_product( $course );
+$past_order->set_address( $customer->get_billing(), 'billing' );
+$past_order->set_payment_method( 'dummy' );
+$past_order->calculate_totals();
+$past_order->payment_complete();
+$past_order->update_status( 'completed' );
 
 WP_CLI::log( 'Restricted products: ' . get_term_link( $category_ids['Restricted'], 'product_cat' ) );
-WP_CLI::log( "Past order #{$order->get_id()} for customer: Membership and Beginner Course" );
+WP_CLI::log( "Past order #{$past_order->get_id()} for customer: Membership and Beginner Course" );

@@ -18,7 +18,18 @@
  *
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
- * @version  x.x.x
+ *
+ * @package WooCommerce Product Dependencies
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO.Mixed -- The function returns the only instance of the class.
+
+/**
+ * Main plugin class. It adds all hooks and checks the dependencies.
+ *
+ * @version x.x.x
  */
 class WC_Product_Dependencies {
 
@@ -29,7 +40,7 @@ class WC_Product_Dependencies {
 	 *
 	 * @since 1.1.0
 	 */
-	protected static $_instance = null;
+	protected static $_instance = null; // phpcs:ignore PSR2.Classes.PropertyDeclaration.Underscore -- Child classes can use the name.
 
 	/**
 	 * Product Dependencies version.
@@ -76,7 +87,7 @@ class WC_Product_Dependencies {
 	 * @since 1.1.0
 	 */
 	public function __clone() {
-		_doing_it_wrong( __FUNCTION__, __( 'Foul!', 'woocommerce-product-dependencies' ), '1.1.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Foul!', 'woocommerce-product-dependencies' ), '1.1.0' );
 	}
 
 	/**
@@ -85,7 +96,7 @@ class WC_Product_Dependencies {
 	 * @since 1.1.0
 	 */
 	public function __wakeup() {
-		_doing_it_wrong( __FUNCTION__, __( 'Foul!', 'woocommerce-product-dependencies' ), '1.1.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Foul!', 'woocommerce-product-dependencies' ), '1.1.0' );
 	}
 
 	/**
@@ -189,12 +200,12 @@ class WC_Product_Dependencies {
 	/**
 	 * Validates a product when adding to cart.
 	 *
-	 * @param  boolean $add
-	 * @param  int     $item_id
-	 * @param  int     $quantity
+	 * @param  boolean $add      Whether earlier checks allow the product.
+	 * @param  int     $item_id  Product ID.
+	 * @param  int     $quantity Not used.
 	 * @return boolean
 	 */
-	public function add_to_cart_validation( $add, $item_id, $quantity ) {
+	public function add_to_cart_validation( $add, $item_id, $quantity ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Public signature.
 		return $add && $this->evaluate_dependencies( $item_id );
 	}
 
@@ -216,7 +227,7 @@ class WC_Product_Dependencies {
 	/**
 	 * Check conditions.
 	 *
-	 * @param  mixed $item
+	 * @param  mixed $item Product or product ID.
 	 * @return boolean|null Null when there is no product.
 	 */
 	public function evaluate_dependencies( $item ) {
@@ -287,20 +298,17 @@ class WC_Product_Dependencies {
 					}
 				}
 			}
-		} else {
+		} elseif ( ! empty( $tied_category_ids ) ) {
 
-			if ( ! empty( $tied_category_ids ) ) {
-
-				$product_categories   = (array) get_terms(
-					array(
-						'taxonomy' => 'product_cat',
-						'get'      => 'all',
-					)
-				);
-				$product_category_ids = wp_list_pluck( $product_categories, 'term_id' );
-				$tied_category_ids    = array_intersect( $product_category_ids, $tied_category_ids );
-				$dependencies_exist   = sizeof( $tied_category_ids ) > 0;
-			}
+			$product_categories   = (array) get_terms(
+				array(
+					'taxonomy' => 'product_cat',
+					'get'      => 'all',
+				)
+			);
+			$product_category_ids = wp_list_pluck( $product_categories, 'term_id' );
+			$tied_category_ids    = array_intersect( $product_category_ids, $tied_category_ids );
+			$dependencies_exist   = count( $tied_category_ids ) > 0;
 		}
 
 		if ( $dependencies_exist ) {
@@ -321,7 +329,7 @@ class WC_Product_Dependencies {
 			$owned_product_ids = array();
 
 			// Check cart.
-			if ( in_array( $dependency_type, array( self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ) ) ) {
+			if ( in_array( (int) $dependency_type, array( self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ), true ) ) {
 
 				$cart_contents = WC()->cart->cart_contents;
 				$item_id       = $product_id;
@@ -337,6 +345,7 @@ class WC_Product_Dependencies {
 
 					if ( 'product_ids' === $dependency_selection_type ) {
 
+						// phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- Saved IDs can be text, such as '00123'.
 						if ( in_array( $product_id, $tied_product_ids ) || in_array( $variation_id, $tied_product_ids ) ) {
 
 							if ( 'or' === $dependency_relationship ) {
@@ -353,7 +362,7 @@ class WC_Product_Dependencies {
 
 						$matching_cat_ids = array_intersect( $cart_item_cat_ids, $tied_category_ids );
 
-						if ( sizeof( $matching_cat_ids ) ) {
+						if ( count( $matching_cat_ids ) ) {
 
 							if ( 'or' === $dependency_relationship ) {
 								$purchase_dependency_result = true;
@@ -369,14 +378,14 @@ class WC_Product_Dependencies {
 				$purchased_ids = 'product_ids' === $dependency_selection_type ? $purchased_product_ids : $purchased_cat_ids;
 
 				if ( 'and' === $dependency_relationship ) {
-					if ( sizeof( $purchased_ids ) >= sizeof( $tied_ids ) ) {
+					if ( count( $purchased_ids ) >= count( $tied_ids ) ) {
 						$purchase_dependency_result = true;
 					}
 				}
 			}
 
 			// Check ownership.
-			if ( in_array( $dependency_type, array( self::DEPENDENCY_TYPE_OWNERSHIP, self::DEPENDENCY_TYPE_EITHER ) ) ) {
+			if ( in_array( (int) $dependency_type, array( self::DEPENDENCY_TYPE_OWNERSHIP, self::DEPENDENCY_TYPE_EITHER ), true ) ) {
 
 				if ( is_user_logged_in() ) {
 
@@ -386,7 +395,7 @@ class WC_Product_Dependencies {
 						$tied_product_ids = $this->get_product_ids_in_categories( $tied_category_ids );
 					}
 
-					if ( $dependency_type === self::DEPENDENCY_TYPE_EITHER && $purchase_dependency_result ) {
+					if ( self::DEPENDENCY_TYPE_EITHER === $dependency_type && $purchase_dependency_result ) {
 
 						$ownership_dependency_result = true;
 
@@ -397,7 +406,7 @@ class WC_Product_Dependencies {
 						// Find all categories that these products belong to and then compare against the set of required categories.
 						if ( 'and' === $dependency_relationship && $has_multiple ) {
 
-							if ( $dependency_type === self::DEPENDENCY_TYPE_EITHER ) {
+							if ( self::DEPENDENCY_TYPE_EITHER === $dependency_type ) {
 								$owned_product_ids = array_unique( array_merge( $owned_product_ids, $purchased_product_ids ) );
 							}
 
@@ -410,13 +419,13 @@ class WC_Product_Dependencies {
 
 							$owned_ids = array_intersect( $owned_ids, $tied_ids );
 
-							$ownership_dependency_result = sizeof( $owned_ids ) >= sizeof( $tied_ids );
+							$ownership_dependency_result = count( $owned_ids ) >= count( $tied_ids );
 
 							if ( $ownership_dependency_result ) {
 								$purchase_dependency_result = true;
 							}
 						} else {
-							$ownership_dependency_result = sizeof( $owned_product_ids );
+							$ownership_dependency_result = count( $owned_product_ids );
 						}
 					}
 				}
@@ -443,10 +452,18 @@ class WC_Product_Dependencies {
 	 * - 'or':   Ownership/purchase of any product required.
 	 * - 'and':  Ownership/purhase of all products required.
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return string
 	 */
 	public function get_dependency_relationship( $product ) {
+		/**
+		 * Filters whether a customer needs any or all of the required products or categories.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param string     $relationship Either `or` or `and`.
+		 * @param WC_Product $product      Product with the dependencies.
+		 */
 		return apply_filters( 'wc_pd_dependency_relationship', 'or', $product );
 	}
 
@@ -455,7 +472,7 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return array<scalar>
 	 */
 	public function get_tied_product_ids( $product ) {
@@ -468,7 +485,7 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return array<scalar>
 	 */
 	public function get_tied_category_ids( $product ) {
@@ -503,7 +520,7 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return string      $selection_type
 	 */
 	public function get_dependency_selection_type( $product ) {
@@ -518,7 +535,7 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return string      $notice
 	 */
 	public function get_dependency_notice( $product ) {
@@ -531,12 +548,12 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return int         $type
 	 */
 	public function get_dependency_type( $product ) {
 		$type = absint( $product->get_meta( '_dependency_type', true ) );
-		$type = in_array( $type, array( self::DEPENDENCY_TYPE_OWNERSHIP, self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ) ) ? $type : self::DEPENDENCY_TYPE_EITHER;
+		$type = in_array( $type, array( self::DEPENDENCY_TYPE_OWNERSHIP, self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ), true ) ? $type : self::DEPENDENCY_TYPE_EITHER;
 
 		return $type;
 	}
@@ -553,14 +570,14 @@ class WC_Product_Dependencies {
 			array(
 				'post_type' => array( 'product', 'product_variation' ),
 				'fields'    => 'ids',
-				'tax_query' => array(
+				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Only this query finds products by category.
 					array(
 						'taxonomy' => 'product_cat',
 						'field'    => 'term_id',
 						'terms'    => $category_ids,
 						'operator' => 'IN',
-					)
-				)
+					),
+				),
 			)
 		);
 
@@ -581,6 +598,16 @@ class WC_Product_Dependencies {
 	 */
 	private function customer_bought_products( $customer_email, $user_id, $product_ids ) {
 
+		/**
+		 * Filters the required products that a customer has bought, before the plugin looks for them.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param array|null $results        Bought product IDs, or null to look for them.
+		 * @param string     $customer_email Email address.
+		 * @param int        $user_id        User ID.
+		 * @param array      $product_ids    Required product IDs.
+		 */
 		$results = apply_filters( 'wc_pd_pre_customer_bought_products', null, $customer_email, $user_id, $product_ids );
 
 		if ( null !== $results ) {
@@ -637,7 +664,7 @@ class WC_Product_Dependencies {
 	/**
 	 * Save dependencies data. WC >= 2.7.
 	 *
-	 * @param  WC_Product $product
+	 * @param  WC_Product $product Product.
 	 * @return void
 	 */
 	public function process_product_data( $product ) {
@@ -697,7 +724,7 @@ class WC_Product_Dependencies {
  * @since  1.1.0
  * @return WC_Product_Dependencies
  */
-function WC_Product_Dependencies() {
+function WC_Product_Dependencies() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- Public name.
 	return WC_Product_Dependencies::instance();
 }
 

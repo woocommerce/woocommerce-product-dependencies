@@ -15,65 +15,85 @@ Restrict access to any WooCommerce product, depending on the ownership and/or pu
 
 == Description ==
 
-Looking for a way to restrict product access in WooCommerce? Don't want to set up a full-fledged [memberships](https://woocommerce.com/products/woocommerce-memberships/) site?
+Sell a product only to customers who already own, or are buying, another one. For example, sell a refill only to customers who own the machine, or an advanced course only to customers who bought the first one.
 
-This tiny plugin allows you to restrict access to any WooCommerce product, depending on the ownership or purchase of other, required products.
+This free plugin adds a **Dependencies** tab to your products. Use it to choose which other products a customer needs before they can buy this one.
 
 Features:
 
-* **Conditional product access** based on the ownership and/or purchase of other required products.
-* Support for "ownership", "purchase" and "ownership/purchase" dependency types.
+* **Require products or categories**: Choose specific products and variations, or accept any product from the categories you select.
+* **Check past orders, the cart, or both**: The required product can be one the customer already owns, one that's in the cart, or either.
+* **Default or custom notices**: Customers see what they need to buy first. You can replace the default notice with your own for each product.
 
-Developers can checkout and contribute to the source code on the plugin's [GitHub Repository](https://github.com/woocommerce/woocommerce-product-dependencies/).
+Do you need plans, member pricing or restricted content? Take a look at [WooCommerce Memberships](https://woocommerce.com/products/woocommerce-memberships/).
 
-**Important**: Requires WooCommerce 2.2+. WooCommerce 3.0+ or higher recommended.
+The [source code](https://github.com/woocommerce/woocommerce-product-dependencies/) is available on GitHub.
 
-Like this plugin? You'll love our official WooCommerce Extensions:
+Like this plugin? Take a look at our other WooCommerce extensions:
 
-* [WooCommerce Product Bundles](https://woocommerce.com/products/product-bundles/)
-* [WooCommerce Composite Products](https://woocommerce.com/products/composite-products/)
-* [WooCommerce Conditional Shipping and Payments](https://woocommerce.com/products/conditional-shipping-and-payments/)
-* [WooCommerce Product Recommendations](https://woocommerce.com/products/product-recommendations/)
-* [All Products for WooCommerce Subscriptions](https://woocommerce.com/products/all-products-for-woocommerce-subscriptions/)
+* [Product Bundles](https://woocommerce.com/products/product-bundles/)
+* [Composite Products](https://woocommerce.com/products/composite-products/)
+* [Min/Max Quantities](https://woocommerce.com/products/minmax-quantities/)
+* [Conditional Shipping and Payments](https://woocommerce.com/products/conditional-shipping-and-payments/)
+* [Product Recommendations](https://woocommerce.com/products/product-recommendations/)
 
 
 == Installation ==
 
-1. Download the plugin.
-2. Go to your WordPress Dashboard and then click **Plugins > Add New**.
-3. Click **Upload Plugin** at the top.
-4. Click **Choose File** and select the .zip file you downloaded in **Step 1**.
-5. Click **Install Now** and **Activate** the plugin.
+1. Make sure that WooCommerce is installed and active.
+2. In your WordPress dashboard, go to **Plugins** and choose to add a new plugin.
+3. Search for **WooCommerce Product Dependencies**.
+4. Click **Install Now**, then **Activate**.
 
 
 == Documentation ==
 
-Dependencies are evaluated when customers attempt to add a product to their cart. If validation fails, the product cannot be added to the cart and a notice is displayed. In order to evaluate "Ownership"-type dependencies, customers are prompted to log in.
+The plugin checks dependencies when a customer adds a product to the cart, and again in the cart and at checkout. If a dependency isn't met, the customer sees a notice and can't buy the product.
 
 = Creating Dependencies =
 
 To add dependencies to a product:
 
-* Go to the **Product Data > Dependencies** tab.
-* Use the **Product Dependencies** field to search for and add some products and/or variations.
-* Choose a **Dependency Type**.
-* **Update** to save your changes.
+1. Edit the product and go to **Product data > Dependencies**.
+2. Under **Product dependencies**, choose **Select products** or **Select categories**, then add the products, variations or categories to require.
+3. Choose a **Dependency type**.
+4. If you want to replace the default notice, enter a **Custom notice**.
+5. **Update** the product to save your changes.
 
-The "Ownership" dependency type is evaluated by checking if the customer has purchased a required product in a previous order. The "Purchase" dependency type requires the customer to have a required product in the cart in order to purchase the dependent one.
+= Dependency Types =
 
-= Ownership vs Purchase =
+* **Ownership**: The customer must have bought a required product in a past order.
+* **Purchase**: A required product must be in the cart. Past orders don't count.
+* **Either**: The customer must have bought a required product, or have one in the cart.
 
-The plugin allows you to select between 3 different dependency types:
 
-* **Ownership**: Access is granted only to customers that already own any of the products added to the Product Dependencies field.
-* **Purchase**: The product can be purchased only in combination with any of the items added to the Product Dependencies field. Ownership is not taken into account.
-* **Either**: Access is granted with ownership or purchase of any item added to the Product Dependencies field.
+== Frequently Asked Questions ==
+
+= Which past orders count as ownership? =
+
+Paid orders, which are orders with the **Processing** or **Completed** status by default. The order must belong to the customer's account or use the account's email address as the billing email. Orders that are pending payment, on hold, cancelled or fully refunded don't count.
+
+= Can guests buy products with dependencies? =
+
+It depends on the dependency type. With **Purchase**, guests only need a required product in the cart. With **Either**, they can add a required product to the cart, or log in so that the plugin can check their past orders. With **Ownership**, they must log in.
+
+= Does it work with variations? =
+
+Yes. You can require a specific variation, or require a variable product and accept any of its variations. Dependencies that you add to a variable product apply to all of its variations.
+
+= If I add several products or categories, does the customer need all of them? =
+
+No, any one of them is enough.
+
+= Is this the same as Product Dependencies for WooCommerce? =
+
+No. [Product Dependencies for WooCommerce](https://woocommerce.com/products/product-dependencies/) is a separate, paid extension by W7S. It has more kinds of rules, such as user roles, product tags and total spend. This plugin is free, and checks only past orders and the cart.
 
 
 == Screenshots ==
 
-1. Product dependencies can be created from the **Dependencies** tab, found under **Product Data**, and adding products/variations to the **Product Dependencies** field.
-2. If the ownership and/or purchase conditions are not met, products with dependencies cannot be added to the cart and a notification is displayed.
+1. The **Dependencies** tab, under **Product data**, where you choose the required products or categories.
+2. The notice that customers see when they don't have a required product.
 
 
 == Changelog ==

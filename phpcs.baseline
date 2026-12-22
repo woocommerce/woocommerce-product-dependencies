@@ -627,13 +627,6 @@
             "severity": "error"
         },
         {
-            "lineNumber": 557,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
-            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
-            "severity": "warning"
-        },
-        {
             "lineNumber": 567,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
@@ -711,13 +704,6 @@
             "severity": "error"
         },
         {
-            "lineNumber": 659,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
-            "severity": "error"
-        },
-        {
             "lineNumber": 665,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
@@ -760,101 +746,10 @@
             "severity": "error"
         },
         {
-            "lineNumber": 736,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
-            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 741,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.CodeAnalysis.EmptyPHPStatement.EmptyPHPOpenCloseTagsDetected",
-            "message": "Empty PHP open\/close tag combination detected.",
-            "severity": "warning"
-        },
-        {
-            "lineNumber": 741,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.Empty",
-            "message": "Empty embedded PHP tag found",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 743,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 743,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
-            "message": "Opening PHP tag must be on a line by itself",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 745,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 0 tabs, found 6",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 747,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 1 tabs, found 7",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 748,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_id'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 748,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_name'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 749,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 1 tabs, found 7",
-            "severity": "error"
-        },
-        {
             "lineNumber": 750,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
             "message": "Line indented incorrectly; expected 0 tabs, found 6",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 752,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 0 tabs, found 6",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 752,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.ContentAfterEnd",
-            "message": "Closing PHP tag must be on a line by itself",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 752,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
-            "message": "Opening PHP tag must be on a line by itself",
             "severity": "error"
         },
         {
@@ -865,143 +760,10 @@
             "severity": "error"
         },
         {
-            "lineNumber": 762,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 762,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
-            "message": "Opening PHP tag must be on a line by itself",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 764,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 5 tabs, found 6",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 766,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 6 tabs, found 7",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 767,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_category'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 767,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
-            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
-            "severity": "warning"
-        },
-        {
-            "lineNumber": 767,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
-            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_category'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 768,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
-            "message": "Line indented incorrectly; expected 6 tabs, found 7",
-            "severity": "error"
-        },
-        {
             "lineNumber": 769,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
             "message": "Line indented incorrectly; expected 5 tabs, found 6",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 771,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.PHP.EmbeddedPhp.ContentAfterEnd",
-            "message": "Closing PHP tag must be on a line by itself",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 777,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
-            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 780,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Universal.Operators.StrictComparisons.LooseEqual",
-            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
-            "severity": "warning"
-        },
-        {
-            "lineNumber": 780,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.PHP.YodaConditions.NotYoda",
-            "message": "Use Yoda Condition checks, you must.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 780,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
-            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 781,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Universal.Operators.StrictComparisons.LooseEqual",
-            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
-            "severity": "warning"
-        },
-        {
-            "lineNumber": 781,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.PHP.YodaConditions.NotYoda",
-            "message": "Use Yoda Condition checks, you must.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 781,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
-            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 782,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Universal.Operators.StrictComparisons.LooseEqual",
-            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
-            "severity": "warning"
-        },
-        {
-            "lineNumber": 782,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.PHP.YodaConditions.NotYoda",
-            "message": "Use Yoda Condition checks, you must.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 782,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
-            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
             "severity": "error"
         },
         {
@@ -1124,62 +886,6 @@
             "severity": "error"
         },
         {
-            "lineNumber": 837,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 838,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
-            "message": "$_POST['dependency_type'] not unslashed before sanitization. Use wp_unslash() or similar",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 838,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
-            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_type']",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 838,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 841,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 842,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
-            "message": "$_POST['product_dependencies_dropdown'] not unslashed before sanitization. Use wp_unslash() or similar",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 842,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
-            "message": "Detected usage of a non-sanitized input variable: $_POST['product_dependencies_dropdown']",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 842,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
             "lineNumber": 845,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "WordPress.Security.NonceVerification.Missing",
@@ -1286,62 +992,6 @@
         },
         {
             "lineNumber": 880,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 891,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 892,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
-            "message": "$_POST['dependency_type'] not unslashed before sanitization. Use wp_unslash() or similar",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 892,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
-            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_type']",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 892,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 895,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.NonceVerification.Missing",
-            "message": "Processing form data without nonce verification.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 896,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
-            "message": "$_POST['product_dependencies_dropdown'] not unslashed before sanitization. Use wp_unslash() or similar",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 896,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
-            "message": "Detected usage of a non-sanitized input variable: $_POST['product_dependencies_dropdown']",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 896,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "WordPress.Security.NonceVerification.Missing",
             "message": "Processing form data without nonce verification.",

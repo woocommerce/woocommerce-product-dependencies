@@ -138,6 +138,36 @@ class WC_PD_Notices_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Product and category names, and a custom notice from an import, can't add scripts to the page. Safe HTML in them still shows.
+	 */
+	public function test_printed_notice_has_no_scripts() {
+		global $wpdb;
+
+		$category = $this->factory->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$unsafe   = '<em>Item</em><img src=x onerror="alert(1)"><script>alert(1)</script>';
+		$wpdb->update( $wpdb->terms, array( 'name' => $unsafe ), array( 'term_id' => $category ) );
+		clean_term_cache( $category, 'product_cat' );
+
+		$by_product  = $this->create_dependent_product( 2, 'product_ids', array( $this->create_product( $unsafe )->get_id() ) );
+		$by_category = $this->create_dependent_product( 2, 'category_ids', array( $category ) );
+		$custom      = $this->create_dependent_product( 2, 'category_ids', array( $category ) );
+		$custom->update_meta_data( '_dependency_notice', $unsafe );
+		$custom->save();
+		$by_category->set_name( $unsafe );
+		$by_category->save();
+
+		foreach ( array( $by_product, $by_category, $custom ) as $product ) {
+			wc_clear_notices();
+			$this->get_blocked_notices( $product );
+			$html = wc_print_notices( true );
+
+			$this->assertStringContainsString( '<em>Item</em>', $html );
+			$this->assertStringNotContainsString( '<script', $html );
+			$this->assertStringNotContainsString( 'onerror', $html );
+		}
+	}
+
+	/**
 	 * A custom notice replaces the default for every dependency type and keeps its HTML.
 	 *
 	 * @testWith [1]

@@ -195,6 +195,49 @@ class WC_PD_Product_Data_Tests extends WC_PD_Test_Case {
 			'unknown type'           => array( array( '_dependency_type' => '4' ), array( array(), array(), 'product_ids', 3, '' ) ),
 			'text as type'           => array( array( '_dependency_type' => 'purchase' ), array( array(), array(), 'product_ids', 3, '' ) ),
 			'unknown selection type' => array( array( '_dependency_selection_type' => 'tags' ), array( array(), array(), 'product_ids', 3, '' ) ),
+			'one ID as text'         => array(
+				array(
+					'_tied_products'   => '12',
+					'_tied_categories' => '56',
+				),
+				array( array( 12 ), array( 56 ), 'product_ids', 3, '' ),
+			),
+			'IDs as text'            => array(
+				array(
+					'_tied_products'   => '12, 34,12',
+					'_tied_categories' => '56,78',
+				),
+				array( array( 12, 34 ), array( 56, 78 ), 'product_ids', 3, '' ),
+			),
+			'text without IDs'       => array(
+				array(
+					'_tied_products'   => 'none',
+					'_tied_categories' => 'none',
+				),
+				array( array(), array(), 'product_ids', 3, '' ),
+			),
+			'objects'                => array(
+				array(
+					'_tied_products'     => 'O:8:"stdClass":0:{}',
+					'_tied_categories'   => 'O:8:"stdClass":0:{}',
+					'_dependency_notice' => 'O:8:"stdClass":0:{}',
+				),
+				array( array(), array(), 'product_ids', 3, '' ),
+			),
+			'lists with bad items'   => array(
+				array(
+					'_tied_products'   => 'a:3:{i:0;O:8:"stdClass":0:{}i:1;i:12;i:2;a:1:{i:0;i:34;}}',
+					'_tied_categories' => 'a:3:{i:0;O:8:"stdClass":0:{}i:1;i:56;i:2;a:1:{i:0;i:78;}}',
+				),
+				array( array( 1 => 12 ), array( 1 => 56 ), 'product_ids', 3, '' ),
+			),
+			'lists instead of text'  => array(
+				array(
+					'_dependency_selection_type' => 'a:1:{i:0;s:12:"category_ids";}',
+					'_dependency_notice'         => 'a:1:{i:0;s:6:"Notice";}',
+				),
+				array( array(), array(), 'product_ids', 3, '' ),
+			),
 			'repeated IDs'           => array(
 				array(
 					'_tied_products'   => 'a:3:{i:0;i:12;i:1;i:12;i:2;i:34;}',
@@ -236,6 +279,101 @@ class WC_PD_Product_Data_Tests extends WC_PD_Test_Case {
 				$plugin->get_dependency_notice( $product ),
 			)
 		);
+	}
+
+	/**
+	 * A single ID saved as text, such as by an import, still blocks the cart and shows in the settings.
+	 *
+	 * @testWith ["product_ids"]
+	 *           ["category_ids"]
+	 *
+	 * @param string $selection_type Either `product_ids` or `category_ids`.
+	 */
+	public function test_id_saved_as_text_still_restricts( $selection_type ) {
+		$category = $this->create_category( 'Courses' );
+		$required = WC_Helper_Product::create_simple_product( true, array( 'category_ids' => array( $category ) ) );
+		$product  = $this->create_product_with_meta_rows(
+			array(
+				'_dependency_type'           => '2',
+				'_dependency_selection_type' => $selection_type,
+				'_tied_products'             => (string) $required->get_id(),
+				'_tied_categories'           => (string) $category,
+			)
+		);
+		$form     = $this->get_form_values( $product );
+
+		$this->assertSame( array( (string) $required->get_id() ), $form['tied_products'] );
+		$this->assertSame( array( (string) $category ), $form['tied_categories'] );
+		$this->assertFalse( WC_Product_Dependencies()->evaluate_dependencies( $product->get_id() ) );
+
+		WC()->cart->add_to_cart( $required->get_id() );
+
+		$this->assertTrue( WC_Product_Dependencies()->evaluate_dependencies( $product->get_id() ) );
+	}
+
+	/**
+	 * Text without any ID names no requirement, so the product isn't restricted, the same as when every required product is deleted.
+	 */
+	public function test_text_without_ids_does_not_restrict() {
+		$product = $this->create_product_with_meta_rows(
+			array(
+				'_dependency_type' => '2',
+				'_tied_products'   => 'none',
+			)
+		);
+
+		$this->assertTrue( WC_Product_Dependencies()->evaluate_dependencies( $product->get_id() ) );
+		$this->assertSame( array(), $this->get_form_values( $product )['tied_products'] );
+	}
+
+	/**
+	 * Unknown values for the two dropdowns aren't saved, and the earlier ones stay.
+	 */
+	public function test_ignores_unknown_dropdown_values() {
+		$product = $this->create_product_with_meta_rows(
+			array(
+				'_dependency_selection_type' => 'category_ids',
+				'_dependency_type'           => '1',
+			)
+		);
+
+		foreach ( array( array( '4', 'tags' ), array( '1abc', '<b>' ), array( array( '2' ), array( 'product_ids' ) ) ) as list( $type, $selection_type ) ) {
+			$this->save_settings(
+				$product,
+				array(
+					'dependency_type'               => $type,
+					'product_dependencies_dropdown' => $selection_type,
+				)
+			);
+
+			$this->assertSame(
+				array(
+					'_dependency_selection_type' => 'category_ids',
+					'_dependency_type'           => '1',
+				),
+				$this->get_meta_rows( $product )
+			);
+		}
+	}
+
+	/**
+	 * Product and category names can't add markup to the panel. Variations show their attributes, without the HTML around them.
+	 */
+	public function test_panel_escapes_names() {
+		global $wpdb;
+
+		$category = $this->create_category( 'Courses' );
+		$wpdb->update( $wpdb->terms, array( 'name' => 'Tom &amp; Jerry</option></select><script>alert(1)</script>' ), array( 'term_id' => $category ) );
+		$required  = WC_Helper_Product::create_simple_product( true, array( 'name' => 'Kids &amp; <em>Teens</em></option></select><script>alert(1)</script>' ) );
+		$variation = wc_get_product( WC_Helper_Product::create_variation_product()->get_children()[0] );
+		$product   = $this->create_product_with_meta_rows( $this->get_2_0_3_rows( array( $required->get_id(), $variation->get_id() ), array( $category ) ) );
+		$html      = $this->get_panel_html( $product );
+
+		$this->assertStringNotContainsString( '<script', $html );
+		$this->assertStringContainsString( '>Kids &amp; Teens', $html );
+		$this->assertStringContainsString( '>' . esc_html( wp_strip_all_tags( $variation->get_formatted_name() ) ) . '</option>', $html );
+		$this->assertStringNotContainsString( '&lt;span', $html );
+		$this->assertStringContainsString( '>Tom &amp; Jerry&lt;/option&gt;', $html );
 	}
 
 	/**
@@ -362,21 +500,29 @@ class WC_PD_Product_Data_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Show the panel.
+	 *
+	 * @param WC_Product $product Product.
+	 * @return string
+	 */
+	private function get_panel_html( $product ) {
+		$GLOBALS['post']           = get_post( $product->get_id() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$GLOBALS['product_object'] = wc_get_product( $product->get_id() );
+
+		ob_start();
+		do_action( 'woocommerce_product_data_panels' );
+		return ob_get_clean();
+	}
+
+	/**
 	 * Show the panel and read the values that the browser would send.
 	 *
 	 * @param WC_Product $product Product.
 	 * @return array
 	 */
 	private function get_form_values( $product ) {
-		$GLOBALS['post']           = get_post( $product->get_id() ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-		$GLOBALS['product_object'] = wc_get_product( $product->get_id() );
-
-		ob_start();
-		do_action( 'woocommerce_product_data_panels' );
-		$html = ob_get_clean();
-
 		$dom = new DOMDocument();
-		$dom->loadHTML( '<?xml encoding="utf-8"?>' . $html, LIBXML_NOERROR );
+		$dom->loadHTML( '<?xml encoding="utf-8"?>' . $this->get_panel_html( $product ), LIBXML_NOERROR );
 		$xpath  = new DOMXPath( $dom );
 		$values = array();
 

@@ -59,7 +59,6 @@
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound",
 					"WordPress.Security.EscapeOutput.OutputNotEscaped",
-					"WordPress.Security.EscapeOutput.UnsafePrintingFunction",
 					"WordPress.Security.NonceVerification.Missing",
 					"WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
 					"WordPress.Security.ValidatedSanitizedInput.MissingUnslash",

@@ -8,12 +8,11 @@ project.properties
 sftp-config.json
 .idea
 
-# Grunt
+# Build tools
 /node_modules/
 /vendor/
 /deploy/
 npm-debug.log
-package-lock.json
 
 # Sass
 .sass-cache/
@@ -28,7 +27,6 @@ Thumbs.db
 /wc-apidocs/
 
 # Unit tests
-/tmp
 /tests/coverage/
 
 # Logs

@@ -87,7 +87,8 @@ module.exports = function( grunt ) {
 					exclude: [
 						'languages/.*',
 						'assets/.*',
-						'node-modules/.*',
+						'node_modules/.*',
+						'vendor/.*',
 						'woo-includes/.*'
 					]
 				}
@@ -120,7 +121,8 @@ module.exports = function( grunt ) {
 					'**/*.php', // Include all files
 					'!apigen/**', // Exclude apigen/
 					'!deploy/**', // Exclude deploy/
-					'!node_modules/**' // Exclude node_modules/
+					'!node_modules/**', // Exclude node_modules/
+					'!vendor/**' // Exclude vendor/
 				],
 				expand: true
 			}

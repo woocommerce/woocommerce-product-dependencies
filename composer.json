@@ -1,0 +1,44 @@
+{
+    "name": "woocommerce/woocommerce-product-dependencies",
+    "description": "Restrict access to WooCommerce products, depending on the ownership and/or purchase of other, required products.",
+    "homepage": "https://wordpress.org/plugins/woocommerce-product-dependencies/",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://github.com/woocommerce/.github/releases/download/v1.0.0",
+            "only": [
+                "woocommerce/extension-checks"
+            ]
+        }
+    ],
+    "require-dev": {
+        "woocommerce/extension-changelogger": "1.1.1",
+        "woocommerce/extension-checks": "1.0.0",
+        "woocommerce/woocommerce-sniffs": "1.0.1",
+        "phpunit/phpunit": "^9.6",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "php-stubs/woocommerce-stubs": "^11.3",
+        "yoast/phpunit-polyfills": "^1.1",
+        "automattic/jetpack-changelogger": "^6.0"
+    },
+    "scripts": {
+        "lint:php:syntax": [
+            "Composer\\Config::disableProcessTimeout",
+            "bash bin/extension-tooling.sh phplint.sh"
+        ],
+        "check:php": [
+            "@lint:php:syntax"
+        ]
+    },
+    "config": {
+        "platform": {
+            "php": "7.4"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

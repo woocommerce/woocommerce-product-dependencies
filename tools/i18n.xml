@@ -8,6 +8,7 @@
 	<exclude-pattern type="relative">^node_modules/*</exclude-pattern>
 	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
 	<exclude-pattern type="relative">^tests/*</exclude-pattern>
+	<exclude-pattern type="relative">^tools/*</exclude-pattern>
 	<rule ref="WordPress.WP.I18n">
 		<severity>0</severity>
 		<properties>

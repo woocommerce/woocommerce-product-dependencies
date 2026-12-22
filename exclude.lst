@@ -41,6 +41,7 @@
 /package-lock.json
 /package.json
 /phpcs.baseline
+/phpcs-compat.xml.dist
 /phpcs.xml.dist
 /phpstan-baseline.neon
 /phpstan-bootstrap.php

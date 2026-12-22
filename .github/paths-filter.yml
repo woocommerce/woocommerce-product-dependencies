@@ -10,6 +10,7 @@ php:
   - 'phpunit.xml*'
   - 'tests/isolated/**'
   - 'tools/i18n.xml'
+  - 'tools/php-quality/**'
   - 'bin/hooks/php-*.sh'
   # config.woo in package.json declares the PHP lint and PHPUnit legs.
   - 'package.json'

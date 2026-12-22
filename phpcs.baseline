@@ -1,0 +1,1414 @@
+{
+    "historyAnalyser": "git",
+    "historyMarker": "9e806af5f8ab8015adb83d437d73525178019fe6",
+    "resultsParser": "phpcodesniffer-json",
+    "analysisResults": [
+        {
+            "lineNumber": 5,
+            "fileName": "class-wc-pd-core-compatibility.php",
+            "type": "WooCommerce.Commenting.CommentTags.AuthorTag",
+            "message": "@author tags are prohibited",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 44,
+            "fileName": "class-wc-pd-core-compatibility.php",
+            "type": "Squiz.Commenting.FunctionComment.ParamCommentFullStop",
+            "message": "Parameter comment must end with a full stop",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 5,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WooCommerce.Commenting.CommentTags.AuthorTag",
+            "message": "@author tags are prohibited",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 28,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 29,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 30,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 35,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 36,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 36,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.NoEmptyStrings",
+            "message": "The $text text string should have translatable content. Found: '%s'",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 38,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 38,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 40,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 49,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 50,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 84,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound",
+            "message": "Stand-alone post-increment statement found. Use pre-increment instead: ++$loop.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 100,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 101,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 117,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Generic.CodeAnalysis.AssignmentInCondition.Found",
+            "message": "Variable assignment found within a condition. Did you mean to do a comparison ?",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 117,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure",
+            "message": "Assignments must be the first block of code on a line",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 131,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound",
+            "message": "Stand-alone post-increment statement found. Use pre-increment instead: ++$loop.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 145,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 146,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 149,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed",
+            "message": "The method parameter $title is never used",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 165,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 166,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 167,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 168,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 175,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 177,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 181,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 183,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 187,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 189,
+            "fileName": "class-wc-pd-helpers.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _x() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 80,
+            "fileName": "tests\/_support\/docker\/bin\/seed_dependencies.php",
+            "type": "WordPress.WP.GlobalVariablesOverride.Prohibited",
+            "message": "Overriding WordPress globals is prohibited. Found assignment to $order",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 1,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Files.FileName.InvalidClassFileName",
+            "message": "Class file names should be based on the class name with \"class-\" prepended. Expected class-wc-product-dependencies.php, but found woocommerce-product-dependencies.php.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 1,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FileComment.Missing",
+            "message": "Missing file doc comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 21,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.Commenting.DocComment.SpacingBeforeTags",
+            "message": "There must be exactly one blank line before the tags in a doc comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 32,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "PSR2.Classes.PropertyDeclaration.Underscore",
+            "message": "Property name \"$_instance\" should not be prefixed with an underscore to indicate visibility",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 43,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.VariableComment.MissingVar",
+            "message": "Missing @var tag in member variable comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 84,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 93,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 122,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "PEAR.Files.IncludingFile.BracketsNotRequired",
+            "message": "\"require_once\" is a statement not a function; no parentheses are required",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 129,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "PEAR.Files.IncludingFile.BracketsNotRequired",
+            "message": "\"require_once\" is a statement not a function; no parentheses are required",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 187,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.EnqueuedResourceParameters.NotInFooter",
+            "message": "In footer ($in_footer) is not set explicitly wp_register_script; It is recommended to load scripts in the footer. Please set this value to `true` to load it in the footer, or explicitly `false` if it should be loaded in the header.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 192,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 200,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 201,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 202,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 205,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed",
+            "message": "The method parameter $quantity is never used",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 225,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 271,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Universal.ControlStructures.DisallowLonelyIf.Found",
+            "message": "If control structure block found as the only statement within an \"else\" block. Use elseif instead.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 275,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.DeprecatedParameters.Get_termsParam2Found",
+            "message": "The parameter \"array( 'get' => 'all' )\" at position #2 of get_terms() has been deprecated since WordPress version 4.5.0. Instead do not pass the parameter.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 278,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 294,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 294,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 299,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 315,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 315,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 331,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 347,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 347,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 354,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 364,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 375,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 387,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 387,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 393,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 435,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 438,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 442,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 447,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 450,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 452,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 457,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 461,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 471,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 472,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _n() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 472,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 475,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to _n() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 475,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.PHP.ForbiddenFunctions.FoundWithAlternative",
+            "message": "The use of function sizeof() is forbidden; use count() instead",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 478,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 484,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 490,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 496,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.I18n.MissingTranslatorsComment",
+            "message": "A function call to __() with texts containing placeholders was found, but was not accompanied by a \"translators:\" comment on the line above to clarify the meaning of the placeholders.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 514,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 518,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WooCommerce.Commenting.CommentHooks.MissingHookComment",
+            "message": "A hook was found, but was not accompanied by a docblock comment on the line above to clarify the meaning of the hook.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 526,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 539,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 552,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 557,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 567,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 580,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 585,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 593,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 602,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+            "message": "Detected usage of tax_query, possible slow query.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 608,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 609,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 623,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 624,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 625,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 630,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WooCommerce.Commenting.CommentHooks.MissingHookComment",
+            "message": "A hook was found, but was not accompanied by a docblock comment on the line above to clarify the meaning of the hook.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 659,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 665,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 673,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 703,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.WP.DeprecatedParameters.Get_termsParam2Found",
+            "message": "The parameter \"array( 'get' => 'all' )\" at position #2 of get_terms() has been deprecated since WordPress version 4.5.0. Instead do not pass the parameter.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 704,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 728,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 730,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 736,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 741,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.CodeAnalysis.EmptyPHPStatement.EmptyPHPOpenCloseTagsDetected",
+            "message": "Empty PHP open\/close tag combination detected.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 741,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.Empty",
+            "message": "Empty embedded PHP tag found",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 743,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 743,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
+            "message": "Opening PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 745,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 0 tabs, found 6",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 747,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 1 tabs, found 7",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 748,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_id'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 748,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_name'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 749,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 1 tabs, found 7",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 750,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 0 tabs, found 6",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 752,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 0 tabs, found 6",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 752,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentAfterEnd",
+            "message": "Closing PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 752,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
+            "message": "Opening PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 756,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 0 tabs, found 5",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 762,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '__'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 762,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
+            "message": "Opening PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 764,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 5 tabs, found 6",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 766,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 6 tabs, found 7",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 767,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_category'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 767,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.StrictInArray.MissingTrueStrict",
+            "message": "Not using strict comparison for in_array; supply true for $strict argument.",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 767,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+            "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found '$product_category'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 768,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 6 tabs, found 7",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 769,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 5 tabs, found 6",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 771,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentAfterEnd",
+            "message": "Closing PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 777,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 780,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Universal.Operators.StrictComparisons.LooseEqual",
+            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 780,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 780,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 781,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Universal.Operators.StrictComparisons.LooseEqual",
+            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 781,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 781,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 782,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Universal.Operators.StrictComparisons.LooseEqual",
+            "message": "Loose comparisons are not allowed. Expected: \"===\"; Found: \"==\"",
+            "severity": "warning"
+        },
+        {
+            "lineNumber": 782,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.PHP.YodaConditions.NotYoda",
+            "message": "Use Yoda Condition checks, you must.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 782,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+            "message": "All output should be run through an escaping function (like esc_html_e() or esc_attr_e()), found '_e'.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 785,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentBeforeOpen",
+            "message": "Opening PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 793,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "NormalizedArrays.Arrays.CommaAfterLast.MissingMultiLine",
+            "message": "There should be a comma after the last array item in a multi-line array.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 795,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.Incorrect",
+            "message": "Line indented incorrectly; expected at least 4 tabs, found 4",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 797,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.IncorrectExact",
+            "message": "Line indented incorrectly; expected 5 tabs, found 2",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 797,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.PHP.EmbeddedPhp.ContentAfterEnd",
+            "message": "Closing PHP tag must be on a line by itself",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 798,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Generic.WhiteSpace.ScopeIndent.Incorrect",
+            "message": "Line indented incorrectly; expected at least 2 tabs, found 1",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 804,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 809,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 809,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 811,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 820,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 820,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 824,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 824,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 826,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['tied_products'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 826,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['tied_products']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 826,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 837,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 838,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['dependency_type'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 838,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_type']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 838,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 841,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 842,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['product_dependencies_dropdown'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 842,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['product_dependencies_dropdown']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 842,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 845,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 846,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['dependency_notice'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 846,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_notice']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 846,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 855,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 856,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 863,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 863,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 865,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 874,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 874,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 878,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 878,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 880,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['tied_products'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 880,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['tied_products']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 880,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 891,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 892,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['dependency_type'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 892,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_type']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 892,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 895,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 896,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['product_dependencies_dropdown'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 896,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['product_dependencies_dropdown']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 896,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 899,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 900,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+            "message": "$_POST['dependency_notice'] not unslashed before sanitization. Use wp_unslash() or similar",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 900,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+            "message": "Detected usage of a non-sanitized input variable: $_POST['dependency_notice']",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 900,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.Security.NonceVerification.Missing",
+            "message": "Processing form data without nonce verification.",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 913,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamTag",
+            "message": "Doc comment for parameter \"$id\" missing",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 918,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
+            "message": "Missing parameter comment",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 918,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Squiz.Commenting.FunctionComment.ParamNameNoMatch",
+            "message": "Doc comment for parameter $item_id does not match actual variable name $id",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 933,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "Universal.Files.SeparateFunctionsFromOO.Mixed",
+            "message": "A file should either contain function declarations or OO structure declarations, but not both. Found 1 function declaration(s) and 1 OO structure declaration(s). The first function declaration was found on line 933; the first OO declaration was found on line 23",
+            "severity": "error"
+        },
+        {
+            "lineNumber": 933,
+            "fileName": "woocommerce-product-dependencies.php",
+            "type": "WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid",
+            "message": "Function name \"WC_Product_Dependencies\" is not in snake case format, try \"w_c_product_dependencies\"",
+            "severity": "error"
+        }
+    ]
+}

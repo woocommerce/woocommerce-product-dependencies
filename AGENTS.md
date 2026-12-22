@@ -36,6 +36,7 @@ Pass tool arguments to individual scripts, such as `pnpm run lint:php:syntax`.
 nvm use
 pnpm install --frozen-lockfile   # Also installs the pre-commit hook
 composer install
+composer --working-dir=tools/php-quality install   # For the PHPCS baseline and the pre-commit hook
 pnpm run build        # Build the admin script, check text domains and generate the POT file
 pnpm run build:zip    # Build, then package deploy/woocommerce-product-dependencies.zip
 pnpm run watch:build  # Rebuild the admin script on change
@@ -44,7 +45,10 @@ pnpm run phpstan      # PHPStan level 8, against phpstan-baseline.neon
 pnpm run test         # test:php, test:php:isolated and test:build (build first)
 ```
 
-- `check:php` checks PHP syntax. `check:js` checks `package.json` and runs ESLint with Prettier; warnings fail it, and `pnpm run lint:js:fix` fixes what it can. `lint:md:docs` checks Markdown.
+- `check:php` checks PHP syntax and coding standards. `check:js` checks `package.json` and runs ESLint with Prettier; warnings fail it, and `pnpm run lint:js:fix` fixes what it can. `lint:md:docs` checks Markdown.
+- `phpcs.baseline` holds the PHPCS findings from before the check was added, so `check:php` reports only new ones. `pnpm run lint:php` lists them all and `pnpm run lint:php:fix` fixes what it can. An old finding on a line you edit counts as new: fix it. Run `composer lint:phpcs:baseline:update` only after fixing old findings, and create the baseline on a commit that is already on `trunk`, because pull requests are squashed.
+- `pnpm run phpcompat` builds the ZIP and checks it against PHP 7.4 to 8.5 with `phpcs-compat.xml.dist`. CI does the same.
+- CI runs Plugin Check on the ZIP, with warnings on. `config.woo.pluginCheck.ignoreCodes` lists the codes of existing findings. It also hides new ones, so remove a code once its findings are fixed. New `WordPress.Security` and `WordPress.WP.I18n` findings still fail PHPCS. The `trademarked_term` and `PrefixAllGlobals` codes stay: the plugin and hook names must not change.
 - `phpstan-baseline.neon` holds the PHPStan findings from before the checks were added. Fix new findings instead of adding to it. After fixing an old one, run `composer lint:phpstan:baseline:update`.
 - Pull request CI (`.github/workflows/test-the-build.yml`) runs these checks, builds the ZIP, and checks spelling and workflow syntax. The package job, and the suites added later, run only when the pull request is ready for review, so `Required checks` always fails on a draft. The same workflow posts a "Test the build" comment with a [WordPress Playground preview](tests/playground/README.md) of the ZIP, on drafts too. Keep its name: the preview link contains it.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories. Dependabot (`.github/dependabot.yml`) opens weekly pull requests for GitHub Actions, and security updates only for npm and Composer. `dependabot-auto-merge.yml` merges its security updates that score 5.0 or higher once the required checks pass; the rest wait for a person.
@@ -102,7 +106,7 @@ To run the same suite in Docker, start the tests site with `pnpm run env:test:st
 
 ### Pre-commit hook
 
-Husky runs lint-staged on commit. Staged PHP files get a syntax check and the `@version x.x.x` check, and `composer.json` is validated. Never bypass it to force a commit through.
+Husky runs lint-staged on commit. Staged PHP files get a syntax check, the PHPCS baseline check and the `@version x.x.x` check, and `composer.json` is validated. Never bypass it to force a commit through.
 
 ### Changelog
 
@@ -152,8 +156,8 @@ New admin screens and changes to existing ones follow the WordPress Design Syste
 
 The scripts in `bin/` and the caller workflows in `.github/workflows/` are shared across the extension repositories. Keep them in sync with the other callers. The following vary by extension.
 
-- `package.json` `config.woo`. The [packaged schema](https://github.com/woocommerce/woocommerce/blob/ab5dbabc83be66f4e1c338c0c240a348ad2f8dcb/packages/js/extension-tooling/bin/woo-config.schema.json) documents every key. Run `bash bin/woo-config.sh` to validate the configuration and print it with defaults applied. Here it holds the PHP range the ZIP is checked against, the paths the POT build skips, the capabilities, the version string in `versionPatterns`, and the WordPress.org release target with its `readme.txt` changelog. Turn a capability on together with the suite it runs.
-- The data files the shared files read: `exclude.lst`, `.github/paths-filter.yml`, `.github/product-filter.yml`, `.github/typos.toml` and the PHPStan config.
+- `package.json` `config.woo`. The [packaged schema](https://github.com/woocommerce/woocommerce/blob/ab5dbabc83be66f4e1c338c0c240a348ad2f8dcb/packages/js/extension-tooling/bin/woo-config.schema.json) documents every key. Run `bash bin/woo-config.sh` to validate the configuration and print it with defaults applied. Here it holds the ruleset for the PHP compatibility check of the ZIP, the Plugin Check settings, the paths the POT build skips, the capabilities, the version string in `versionPatterns`, and the WordPress.org release target with its `readme.txt` changelog. Turn a capability on together with the suite it runs.
+- The data files the shared files read: `exclude.lst`, `.github/paths-filter.yml`, `.github/product-filter.yml`, `.github/typos.toml`, and the PHPCS and PHPStan configs.
 - The version number appears in the plugin header, the `$version` property of `WC_Product_Dependencies`, `package.json` and the `Stable tag` in `readme.txt`. The release tools bump them, so don't change them by hand.
 - When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too.
 

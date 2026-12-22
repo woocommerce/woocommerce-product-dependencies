@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<ruleset name="WooCommerce Product Dependencies">
+	<description>WooCommerce coding standards for the plugin.</description>
+
+	<!-- Files to check -->
+	<arg name="extensions" value="php"/>
+	<file>.</file>
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/deploy/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+	<!-- Test sites and their data. -->
+	<exclude-pattern>*/tests/_output/*</exclude-pattern>
+
+	<!-- Show the error codes and the progress. -->
+	<arg value="ps"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="minimum_wp_version" value="6.2"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WooCommerce-Core"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<!-- "woocommerce" covers strings that reuse a core translation. -->
+			<property name="text_domain" type="array">
+				<element value="woocommerce-product-dependencies"/>
+				<element value="woocommerce"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WooCommerce.Commenting">
+		<!-- It wants @since to contain a defined version and rejects x.x.x. -->
+		<exclude name="WooCommerce.Commenting.CommentHooks.MissingSinceVersionComment"/>
+	</rule>
+
+	<!-- PHPUnit sets the test file names, and the tests call hooks that are documented where they are defined. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WooCommerce.Commenting.CommentHooks">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+</ruleset>

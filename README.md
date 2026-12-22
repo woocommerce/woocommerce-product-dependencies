@@ -27,9 +27,10 @@ Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4
 nvm use
 pnpm install --frozen-lockfile
 composer install
+composer --working-dir=tools/php-quality install
 pnpm run build       # Build the admin script and the translation template
 pnpm run build:zip   # Build deploy/woocommerce-product-dependencies.zip
-pnpm run lint        # PHP syntax, JavaScript, package.json and Markdown checks
+pnpm run lint        # PHP, JavaScript, package.json and Markdown checks
 pnpm run phpstan     # Static analysis
 pnpm run test:build  # Check the asset build and the shared tooling version and checksum
 ```

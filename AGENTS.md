@@ -17,6 +17,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `languages/` | Committed Galician translation. `pnpm run build` generates the POT file, which is not committed. |
 | `tests/_support/docker/bin/` | Seed scripts for the development site. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
+| `tests/unit/`, `tests/isolated/` | PHPUnit tests with WordPress and WooCommerce, and tooling tests that need only Composer. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
 
 ### How a dependency is checked
@@ -40,7 +41,7 @@ pnpm run build:zip    # Build, then package deploy/woocommerce-product-dependenc
 pnpm run watch:build  # Rebuild the admin script on change
 pnpm run lint         # check:php, check:js and lint:md:docs
 pnpm run phpstan      # PHPStan level 8, against phpstan-baseline.neon
-pnpm run test         # Tests of the asset build and the shared tooling launcher
+pnpm run test         # test:php, test:php:isolated and test:build (build first)
 ```
 
 - `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
@@ -50,7 +51,7 @@ pnpm run test         # Tests of the asset build and the shared tooling launcher
 - The build needs WP-CLI 2.12.0 on `PATH` for the POT file, and `build:zip` needs `zip`. `pnpm run build:webpack` builds only the admin script.
 - `exclude.lst` lists the paths that stay out of the ZIP, one `zip -x` wildcard per line. Add every new development file or folder at the root to it, and check the ZIP contents.
 - Edit `src/js/wc-pd-writepanels.js` and run the build; don't edit files in `assets/`. A checkout has no admin script until you build it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
-- There are no PHPUnit or browser tests yet. Test behavior changes on the [development site](#wp-env), and say what you tested.
+- There are no browser tests yet. Try changes to the admin screen or the storefront on the [development site](#wp-env), and say what you tested.
 
 ### wp-env
 
@@ -81,6 +82,23 @@ export WP_ENV_PORT=8890 WP_ENV_TESTS_PORT=8891
 ```
 
 Before you remove a worktree, destroy both sites with the same ports exported.
+
+### PHP tests
+
+PHPUnit runs the plugin with real WordPress and WooCommerce. Follow the [setup](README.md#php-tests) with a dedicated database: the installer drops and recreates it.
+
+```bash
+pnpm run test:php                                 # Orders stored as posts
+WC_PD_TEST_ORDER_STORAGE=hpos pnpm run test:php   # Orders in HPOS tables, sync off
+pnpm run test:php --filter ownership              # Tests whose name matches
+pnpm run test:php:isolated                        # Changelog and version checks, no WordPress
+```
+
+To run the same suite in Docker, start the tests site with `pnpm run env:test:start`, then use `pnpm run test:php:env`. The first run installs WordPress and WooCommerce. Set `WC_ORDER_DATASTORE=hpos` for HPOS; `pnpm run test:php:env:help` lists the options.
+
+- `tests/bootstrap.php` stops the run if the requested order storage isn't active.
+- Extend `WC_PD_Test_Case` in `tests/framework/`. It starts every test as a guest with an empty cart. Use real products and orders, not mocks.
+- `config.woo.phpunit.legs` in `package.json` lists the PHP, WordPress and WooCommerce versions for CI. The minimum leg reads its versions from the plugin header.
 
 ### Pre-commit hook
 

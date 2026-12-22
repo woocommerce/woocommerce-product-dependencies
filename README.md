@@ -65,3 +65,5 @@ pnpm run test:php:isolated                        # Tooling tests, no WordPress 
 ```
 
 The installer uses `/tmp/wordpress`, `/tmp/wordpress-tests-lib` and `/tmp/woocommerce`. To use other directories, set `WP_CORE_DIR`, `WP_TESTS_DIR` and `WC_CORE_DIR` for both commands. Arguments after the script name go to PHPUnit, for example `pnpm run test:php --filter ownership`.
+
+With Docker, `pnpm run env:test:start` and `pnpm run test:php:env` run the same suite without a local database.

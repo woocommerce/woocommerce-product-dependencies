@@ -1,0 +1,20 @@
+name: Release Smoke Test CI
+
+on:
+  push:
+    branches:
+      - 'release/**'
+
+permissions:
+  contents: read
+
+jobs:
+
+    # The versions in the plugin files, PHP lint and JavaScript lint on the release branch.
+    smoke:
+        name: Smoke test
+        uses: woocommerce/.github/.github/workflows/plugin-release-smoke-test.yml@1535e14bc4c08280297770f428672f935eea68ca # shared @ 2026-12-16
+        with:
+          slack-channel: '#team-somewherewarm-releases'
+        secrets:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

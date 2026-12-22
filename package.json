@@ -26,6 +26,7 @@
 		}
 	},
 	"config": {
+		"wp_org_slug": "woocommerce-product-dependencies",
 		"woo": {
 			"zip": {
 				"phpCompatibility": {

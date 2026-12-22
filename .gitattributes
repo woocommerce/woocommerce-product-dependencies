@@ -6,6 +6,8 @@
 .markdownlintignore export-ignore
 .npmpackagejsonlintrc.json export-ignore
 .nvmrc export-ignore
+.wp-env.json export-ignore
+.wp-env.test.json export-ignore
 AGENTS.md export-ignore
 CLAUDE.md export-ignore
 README.md export-ignore

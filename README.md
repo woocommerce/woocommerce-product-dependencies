@@ -32,6 +32,15 @@ pnpm run lint        # PHP syntax, package.json and Markdown checks
 pnpm run test:build  # Check the asset build and the shared tooling version and checksum
 ```
 
+With Docker running, start a local store with every kind of dependency set up:
+
+```bash
+pnpm run env:dev:start  # Start the development site at http://localhost:8888
+pnpm run env:dev:seed   # Add store settings, sample products and restricted products
+```
+
+See [AGENTS.md](AGENTS.md#wp-env) for the logins, the seeded products and how to use other ports.
+
 `pnpm install` also sets up a pre-commit hook that checks the staged files.
 
 Changes that users will notice need a changelog entry. Run `pnpm run changelog add` and commit the file it creates; `pnpm run changelog:check` checks it.

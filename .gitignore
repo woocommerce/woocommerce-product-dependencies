@@ -8,6 +8,10 @@ project.properties
 sftp-config.json
 .idea
 
+# Local wp-env settings
+.wp-env.override.json
+.wp-env.test.override.json
+
 # Build tools
 /node_modules/
 /vendor/
@@ -31,6 +35,8 @@ Thumbs.db
 
 # Unit tests
 /tests/coverage/
+/tests/_output/*
+!/tests/_output/.gitkeep
 
 # Logs
 /logs

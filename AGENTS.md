@@ -39,10 +39,13 @@ pnpm run build        # Build the admin script, check text domains and generate 
 pnpm run build:zip    # Build, then package deploy/woocommerce-product-dependencies.zip
 pnpm run watch:build  # Rebuild the admin script on change
 pnpm run lint         # check:php, check:js and lint:md:docs
+pnpm run phpstan      # PHPStan level 8, against phpstan-baseline.neon
 pnpm run test         # Tests of the asset build and the shared tooling launcher
 ```
 
 - `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
+- `phpstan-baseline.neon` holds the PHPStan findings from before the checks were added. Fix new findings instead of adding to it. After fixing an old one, run `composer lint:phpstan:baseline:update`.
+- Pull request CI (`.github/workflows/ci.yml`) runs these checks, builds the ZIP, and checks spelling and workflow syntax. The package job, and the suites added later, run only when the pull request is ready for review, so `Required checks` always fails on a draft.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories.
 - The build needs WP-CLI 2.12.0 on `PATH` for the POT file, and `build:zip` needs `zip`. `pnpm run build:webpack` builds only the admin script.
 - `exclude.lst` lists the paths that stay out of the ZIP, one `zip -x` wildcard per line. Add every new development file or folder at the root to it, and check the ZIP contents.
@@ -132,6 +135,7 @@ New admin screens and changes to existing ones follow the WordPress Design Syste
 The scripts in `bin/` and the caller workflows in `.github/workflows/` are shared across the extension repositories. Keep them in sync with the other callers. The following vary by extension.
 
 - `package.json` `config.woo`. The [packaged schema](https://github.com/woocommerce/woocommerce/blob/ab5dbabc83be66f4e1c338c0c240a348ad2f8dcb/packages/js/extension-tooling/bin/woo-config.schema.json) documents every key. Run `bash bin/woo-config.sh` to validate the configuration and print it with defaults applied. Here it holds the PHP range the ZIP is checked against, the paths the POT build skips, the capabilities, the version string in `versionPatterns`, and the WordPress.org release target with its `readme.txt` changelog. Turn a capability on together with the suite it runs.
+- The data files the shared files read: `exclude.lst`, `.github/paths-filter.yml`, `.github/product-filter.yml`, `.github/typos.toml` and the PHPStan config.
 - The version number appears in the plugin header, the `$version` property of `WC_Product_Dependencies`, `package.json` and the `Stable tag` in `readme.txt`. The release tools bump them, so don't change them by hand.
 - When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too.
 

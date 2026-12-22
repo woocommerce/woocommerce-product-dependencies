@@ -83,6 +83,7 @@
 		"lint:pkg-json": "wp-scripts lint-pkg-json",
 		"lint:md:docs": "wp-scripts lint-md-docs --dot",
 		"lint:php:syntax": "composer run lint:php:syntax --",
+		"phpstan": "composer run phpstan --",
 		"check:js": "pnpm run lint:pkg-json",
 		"check:php": "composer run check:php --",
 		"lint": "pnpm run check:php && pnpm run check:js && pnpm run lint:md:docs",

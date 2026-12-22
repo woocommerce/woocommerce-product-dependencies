@@ -31,7 +31,9 @@
         ],
         "check:php": [
             "@lint:php:syntax"
-        ]
+        ],
+        "phpstan": "bash bin/extension-tooling.sh phpstan analyse --configuration=phpstan.neon.dist --no-progress --memory-limit=2G",
+        "lint:phpstan:baseline:update": "@phpstan --generate-baseline=phpstan-baseline.neon --allow-empty-baseline"
     },
     "config": {
         "platform": {

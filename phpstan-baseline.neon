@@ -1,0 +1,247 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method WC_PD_Core_Compatibility\:\:get_wc_version\(\) should return string but returns string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: class-wc-pd-core-compatibility.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: class-wc-pd-core-compatibility.php
+
+		-
+			message: '#^Cannot call method is_viewable\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Default value of the parameter \#4 \$paren \(false\) of method WC_PD_Helpers\:\:format_product_title\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Method WC_PD_Helpers\:\:get_product_title\(\) should return string but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Method WC_PD_Helpers\:\:merge_category_titles\(\) has parameter \$category_ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Method WC_PD_Helpers\:\:merge_product_titles\(\) has parameter \$products with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Parameter \#1 \$url of function esc_url expects string, string\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: class-wc-pd-helpers.php
+
+		-
+			message: '#^Action callback returns array but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:has_session\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Call to an undefined method WC_Session\:\:set_customer_session_cookie\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Call to function is_null\(\) with WC_Product_Dependencies will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:check_cart_items\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:customer_bought_products\(\) has parameter \$product_ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:customer_bought_products\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:declare_hpos_compatibility\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:dependencies_admin_scripts\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:dependencies_product_data_tab\(\) has parameter \$tabs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:dependencies_product_data_tab\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:evaluate_dependencies\(\) should return bool but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_dependency_type\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_product_ids_in_categories\(\) has parameter \$category_ids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_product_ids_in_categories\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_product_ids_in_categories\(\) should return array but returns array\<int\|WP_Post\>\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_tied_category_ids\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:get_tied_product_ids\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Method WC_Product_Dependencies\:\:woo_tied_evaluate_access\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Offset ''tied_products'' on non\-empty\-array\<mixed\> in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.offset
+			count: 2
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Offset ''tied_products'' on non\-empty\-array\<mixed\> in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 2
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$item_id$#'
+			identifier: parameter.notFound
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_terms expects array\{taxonomy\?\: array\<string\>\|string, object_ids\?\: array\<int\>\|int, orderby\?\: string, order\?\: string, hide_empty\?\: bool\|int, include\?\: array\<int\>\|string, exclude\?\: array\<int\>\|string, exclude_tree\?\: array\<int\>\|string, \.\.\.\}, ''product_cat'' given\.$#'
+			identifier: argument.type
+			count: 2
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_unique expects array, list\<int\>\|WP_Error given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int\<1, max\>, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \#1 \$var of function sizeof expects array\|Countable, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \#2 \$deprecated of function get_terms expects '''', array\{get\: ''all''\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Parameter \$post of method WC_Product_Dependencies\:\:process_meta\(\) has invalid type WC_Post\.$#'
+			identifier: class.notFound
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Property WC_Product_Dependencies\:\:\$required is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Property WC_Product_Dependencies\:\:\$version has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 1 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: woocommerce-product-dependencies.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 3 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 3
+			path: woocommerce-product-dependencies.php

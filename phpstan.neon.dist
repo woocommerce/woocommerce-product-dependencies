@@ -7,8 +7,7 @@ parameters:
     phpVersion: 70400
     paths:
         - woocommerce-product-dependencies.php
-        - class-wc-pd-core-compatibility.php
-        - class-wc-pd-helpers.php
+        - includes
     scanFiles:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
         - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php

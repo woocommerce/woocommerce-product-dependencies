@@ -162,6 +162,8 @@ class WC_PD_Helpers {
 	/**
 	 * Format a product title.
 	 *
+	 * @deprecated  x.x.x  Not used by the plugin. Use get_product_title().
+	 *
 	 * @param  string $title
 	 * @param  string $identifier
 	 * @param  string $meta

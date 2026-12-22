@@ -7,8 +7,7 @@
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
     <coverage includeUncoveredFiles="true">
         <include>
-            <file>./class-wc-pd-core-compatibility.php</file>
-            <file>./class-wc-pd-helpers.php</file>
+            <directory suffix=".php">./includes</directory>
             <file>./woocommerce-product-dependencies.php</file>
         </include>
     </coverage>

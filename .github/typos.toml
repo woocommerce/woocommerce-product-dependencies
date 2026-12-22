@@ -8,3 +8,5 @@ Automattic = "Automattic"
 [default.extend-identifiers]
 # WooCommerce core post type of the placeholder posts for HPOS orders.
 shop_order_placehold = "shop_order_placehold"
+# WordPress core function.
+get_post_stati = "get_post_stati"

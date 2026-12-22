@@ -430,7 +430,7 @@ class WC_Product_Dependencies {
 					} else {
 
 						$cart_item_product = $cart_item['data']->is_type( 'variation' ) ? wc_get_product( $cart_item['data']->get_parent_id() ) : $cart_item['data'];
-						$cart_item_cat_ids = $cart_item_product->get_category_ids();
+						$cart_item_cat_ids = $this->add_parent_category_ids( $cart_item_product->get_category_ids() );
 
 						$matching_cat_ids = array_intersect( $cart_item_cat_ids, $tied_category_ids );
 
@@ -486,7 +486,7 @@ class WC_Product_Dependencies {
 								$owned_ids = $owned_product_ids;
 							} else {
 								$owned_term_ids = wp_get_object_terms( $owned_product_ids, 'product_cat', array( 'fields' => 'ids' ) );
-								$owned_ids      = is_wp_error( $owned_term_ids ) ? array() : array_unique( $owned_term_ids );
+								$owned_ids      = is_wp_error( $owned_term_ids ) ? array() : $this->add_parent_category_ids( $owned_term_ids );
 							}
 
 							$owned_ids = array_intersect( $owned_ids, $tied_ids );
@@ -631,7 +631,22 @@ class WC_Product_Dependencies {
 	}
 
 	/**
-	 * Get all product IDs that belong to the specified categories.
+	 * Adds the parents of categories, at every level. A product in a child category also counts for its parents.
+	 *
+	 * @param  array<mixed> $category_ids Category IDs.
+	 * @return array<mixed>
+	 */
+	private function add_parent_category_ids( $category_ids ) {
+
+		foreach ( $category_ids as $category_id ) {
+			$category_ids = array_merge( $category_ids, get_ancestors( $category_id, 'product_cat', 'taxonomy' ) );
+		}
+
+		return array_unique( $category_ids );
+	}
+
+	/**
+	 * Get all product IDs that belong to the specified categories, including their child categories.
 	 *
 	 * @param  array<scalar> $category_ids Category IDs.
 	 * @return array<mixed>

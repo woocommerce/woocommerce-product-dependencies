@@ -1,0 +1,20 @@
+{
+    "name": "woocommerce/woocommerce-product-dependencies-phpcs-tools",
+    "description": "Development tools for the PHP coding standards baseline.",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "require-dev": {
+        "dave-liddament/sarb": "1.10.0",
+        "dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+        "phpcompatibility/php-compatibility": "10.0.0-alpha2"
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

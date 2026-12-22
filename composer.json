@@ -25,12 +25,24 @@
         "automattic/jetpack-changelogger": "^6.0"
     },
     "scripts": {
+        "lint:php": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpcs"
+        ],
+        "lint:php:fix": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpcbf"
+        ],
+        "lint:phpcs:baseline": "bash bin/extension-tooling.sh phpcs.sh",
+        "lint:phpcs:baseline:update": "bash bin/extension-tooling.sh phpcs-baseline.sh",
         "lint:php:syntax": [
             "Composer\\Config::disableProcessTimeout",
             "bash bin/extension-tooling.sh phplint.sh"
         ],
         "check:php": [
-            "@lint:php:syntax"
+            "@composer --working-dir=tools/php-quality install --no-interaction --prefer-dist --no-progress",
+            "@lint:php:syntax",
+            "@lint:phpcs:baseline"
         ],
         "phpstan": "bash bin/extension-tooling.sh phpstan analyse --configuration=phpstan.neon.dist --no-progress --memory-limit=2G",
         "lint:phpstan:baseline:update": "@phpstan --generate-baseline=phpstan-baseline.neon --allow-empty-baseline",

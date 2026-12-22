@@ -29,14 +29,15 @@
 		"woo": {
 			"zip": {
 				"phpCompatibility": {
-					"testVersion": "7.4-8.5"
+					"ruleset": "phpcs-compat.xml.dist"
 				}
 			},
 			"makepot": {
 				"exclude": [
 					"tests",
 					"src",
-					"deploy"
+					"deploy",
+					"tools"
 				]
 			},
 			"capabilities": {
@@ -45,7 +46,32 @@
 				"phpunit": true,
 				"isolated": true,
 				"qit": false,
-				"pluginCheck": false
+				"pluginCheck": true
+			},
+			"pluginCheck": {
+				"strict": true,
+				"ignoreCodes": [
+					"PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound",
+					"WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound",
+					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound",
+					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",
+					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound",
+					"WordPress.Security.EscapeOutput.OutputNotEscaped",
+					"WordPress.Security.EscapeOutput.UnsafePrintingFunction",
+					"WordPress.Security.NonceVerification.Missing",
+					"WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+					"WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+					"WordPress.WP.DeprecatedParameters.Get_termsParam2Found",
+					"WordPress.WP.EnqueuedResourceParameters.NotInFooter",
+					"WordPress.WP.I18n.MissingTranslatorsComment",
+					"WordPress.WP.I18n.NoEmptyStrings",
+					"license_mismatch",
+					"missing_direct_file_access_protection",
+					"outdated_tested_upto_header",
+					"plugin_header_tested_up_to_not_allowed",
+					"trademarked_term"
+				]
 			},
 			"versionPatterns": [
 				{
@@ -113,15 +139,18 @@
 		"i18n": "pnpm run i18n:check && pnpm run makepot",
 		"i18n:check": "php vendor/bin/phpcs --standard=tools/i18n.xml",
 		"makepot": "woo-extension-tooling makepot",
+		"phpcompat": "woo-extension-tooling phpcompat",
 		"watch:build": "wp-scripts start",
 		"changelog": "composer install --quiet && composer exec -- changelogger",
 		"changelog:check": "bash bin/check_changelog.sh",
 		"audit:npm": "pnpm audit --audit-level=high",
-		"audit:composer": "composer audit --locked --no-plugins --no-scripts --abandoned=report --ignore-severity=low --ignore-severity=medium",
+		"audit:composer": "composer audit --locked --no-plugins --no-scripts --abandoned=report --ignore-severity=low --ignore-severity=medium && composer --working-dir=tools/php-quality audit --locked --no-plugins --no-scripts --abandoned=report --ignore-severity=low --ignore-severity=medium",
 		"lint:js": "wp-scripts lint-js --max-warnings 0",
 		"lint:js:fix": "pnpm run lint:js --fix",
 		"lint:pkg-json": "wp-scripts lint-pkg-json",
 		"lint:md:docs": "wp-scripts lint-md-docs --dot",
+		"lint:php": "composer run lint:php --",
+		"lint:php:fix": "composer run lint:php:fix --",
 		"lint:php:syntax": "composer run lint:php:syntax --",
 		"phpstan": "composer run phpstan --",
 		"check:js": "pnpm run lint:pkg-json && pnpm run lint:js",
@@ -155,8 +184,9 @@
 	"lint-staged": {
 		"*.php": [
 			"bash ./bin/extension-tooling.sh phplint.sh",
+			"bash ./bin/extension-tooling.sh phpcs.sh",
 			"bash ./bin/version_updated.sh"
 		],
-		"composer.json": "composer validate --no-check-all --no-check-publish"
+		"./composer.json": "composer validate --no-check-all --no-check-publish"
 	}
 }

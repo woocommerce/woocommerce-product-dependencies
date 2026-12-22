@@ -15,6 +15,7 @@ sftp-config.json
 # Build tools
 /node_modules/
 /vendor/
+/tools/php-quality/vendor/
 /deploy/
 npm-debug.log
 

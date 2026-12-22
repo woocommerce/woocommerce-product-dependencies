@@ -84,7 +84,7 @@ The plugin allows you to select between 3 different dependency types:
 = 2.0.2 =
 * Fix - Prevent unpublished dependency names from appearing in customer notices.
 
-= 2.0.0 =
+= 2.0.1 =
 * Tweak - Updated author links.
 
 = 2.0.0 =

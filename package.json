@@ -49,6 +49,10 @@
 				"qit": false,
 				"pluginCheck": true
 			},
+			"qit": {
+				"apiFuzz": false,
+				"timeoutMinutes": 55
+			},
 			"pluginCheck": {
 				"strict": true,
 				"ignoreCodes": [

@@ -1,0 +1,59 @@
+# Paths that stay out of deploy/woocommerce-product-dependencies.zip (pnpm run build:zip): one zip -x
+# wildcard per line, matched against woocommerce-product-dependencies/<path>; a leading / anchors it
+# at the plugin root.
+# Development folders.
+/.claude/*
+/.cursor/*
+/.github/*
+/.husky/*
+/.idea/*
+/.playwright-mcp/*
+/.vscode/*
+/bin/*
+/changelog/*
+/coverage/*
+/node_modules/*
+/src/*
+/tests/*
+/tools/*
+/vendor/*
+# Development files.
+/*.zip
+/.editorconfig
+/.gitattributes
+/.gitignore
+/.markdownlintignore
+/.npmpackagejsonlintrc.json
+/.nvmrc
+/.phpunit.result.cache
+/.prettierrc.js
+/.wp-env*.json
+/AGENTS.md
+/CLAUDE.md
+/CLAUDE.local.md
+/README.md
+/SECURITY.md
+/composer.json
+/composer.lock
+/eslint.config.mjs
+/exclude.lst
+/package-lock.json
+/package.json
+/phpcs.baseline
+/phpcs.xml.dist
+/phpstan-baseline.neon
+/phpstan-bootstrap.php
+/phpstan-tooling-neon.php
+/phpstan.neon.dist
+/phpunit.xml
+/phpunit.xml.dist
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/webpack.config.js
+# Anywhere.
+*/.git
+*/.git/*
+*/.DS_Store
+*/Thumbs.db
+*/.buildpath
+*/.project

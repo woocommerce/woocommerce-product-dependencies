@@ -20,6 +20,7 @@ npm-debug.log
 
 # Built assets
 /assets/
+/languages/*.pot
 
 # Sass
 .sass-cache/

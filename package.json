@@ -27,6 +27,18 @@
 	},
 	"config": {
 		"woo": {
+			"zip": {
+				"phpCompatibility": {
+					"testVersion": "7.4-8.5"
+				}
+			},
+			"makepot": {
+				"exclude": [
+					"tests",
+					"src",
+					"deploy"
+				]
+			},
 			"capabilities": {
 				"js": true,
 				"buildTests": true,
@@ -57,7 +69,12 @@
 		"uglify-js": "3.19.3"
 	},
 	"scripts": {
-		"build": "wp-scripts build",
+		"build": "pnpm run build:webpack && pnpm run i18n",
+		"build:webpack": "wp-scripts build",
+		"build:zip": "woo-extension-tooling build-zip",
+		"i18n": "pnpm run i18n:check && pnpm run makepot",
+		"i18n:check": "php vendor/bin/phpcs --standard=tools/i18n.xml",
+		"makepot": "woo-extension-tooling makepot",
 		"watch:build": "wp-scripts start",
 		"changelog": "composer install --quiet && composer exec -- changelogger",
 		"changelog:check": "bash bin/check_changelog.sh",

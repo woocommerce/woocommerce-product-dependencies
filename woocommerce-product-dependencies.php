@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: WooCommerce Product Dependencies
- * Plugin URI: https://woocommerce.com/
+ * Plugin URI: https://github.com/woocommerce/woocommerce-product-dependencies
  * Description: Restrict access to WooCommerce products, depending on the ownership and/or purchase of other, required products.
  * Version: 2.0.3
  * Author: WooCommerce

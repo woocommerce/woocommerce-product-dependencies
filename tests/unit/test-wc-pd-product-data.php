@@ -396,6 +396,33 @@ class WC_PD_Product_Data_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Every field in the panel has its own label.
+	 */
+	public function test_panel_labels_every_field() {
+		$dom = new DOMDocument();
+		$dom->loadHTML( '<?xml encoding="utf-8"?>' . $this->get_panel_html( WC_Helper_Product::create_simple_product() ), LIBXML_NOERROR );
+		$xpath  = new DOMXPath( $dom );
+		$labels = array();
+
+		foreach ( $xpath->query( '//select | //textarea' ) as $field ) {
+			$id            = $field->getAttribute( 'id' );
+			$labels[ $id ] = trim( $xpath->evaluate( "string(//label[@for='$id'])" ) );
+		}
+
+		$this->assertSame(
+			array(
+				'product_dependencies_dropdown' => 'Product dependencies',
+				'tied_products'                 => 'Required products',
+				'tied_categories'               => 'Required categories',
+				'dependency_type'               => 'Dependency type',
+				'dependency_notice'             => 'Custom notice',
+			),
+			$labels
+		);
+		$this->assertSame( 5, $xpath->query( '//label' )->length );
+	}
+
+	/**
 	 * The panel leaves out required products that no longer exist, so the next save drops them.
 	 */
 	public function test_panel_leaves_out_deleted_products() {

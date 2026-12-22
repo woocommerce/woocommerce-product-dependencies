@@ -46,8 +46,8 @@ class WC_PD_Helpers {
 	/**
 	 * Merges product titles.
 	 *
-	 * @param  array  $products
-	 * @param  string $relationship
+	 * @param  WC_Product[] $products     Products.
+	 * @param  string       $relationship Either `or` or `and`.
 	 * @return string
 	 */
 	public static function merge_product_titles( $products, $relationship ) {
@@ -62,6 +62,7 @@ class WC_PD_Helpers {
 
 				$part_to_merge = self::get_part_to_merge_expression( $loop, count( $products ), $relationship );
 
+				/* @phpstan-ignore function.alreadyNarrowedType (WooCommerce 11.1 added the method. The stubs are for a newer version.) */
 				if ( method_exists( $product, 'is_viewable' ) ) {
 					$product_viewable = $product->is_viewable();
 				} else {
@@ -97,7 +98,7 @@ class WC_PD_Helpers {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  array  $category_ids
+	 * @param  int[]  $category_ids Category IDs.
 	 * @param  string $relationship
 	 * @return string
 	 */
@@ -120,7 +121,7 @@ class WC_PD_Helpers {
 					continue;
 				}
 
-				if ( $category_permalink ) {
+				if ( $category_permalink && ! is_wp_error( $category_permalink ) ) {
 					$part_to_merge = sprintf( $part_to_merge, sprintf( '&quot;<a href="%1$s">%2$s</a>&quot;', esc_url( $category_permalink ), $category_title ) );
 				} else {
 					$part_to_merge = sprintf( $part_to_merge, sprintf( '&quot;%s&quot;', $category_title ) );
@@ -142,9 +143,9 @@ class WC_PD_Helpers {
 	/**
 	 * Return a formatted product title.
 	 *
-	 * @param  WC_Product|int $product
-	 * @param  string         $title
-	 * @return string
+	 * @param  WC_Product|scalar $product Product or ID.
+	 * @param  string            $title   Not used.
+	 * @return string|false
 	 */
 	public static function get_product_title( $product, $title = '' ) {
 
@@ -167,7 +168,7 @@ class WC_PD_Helpers {
 	 * @param  string $title
 	 * @param  string $identifier
 	 * @param  string $meta
-	 * @param  string $paren
+	 * @param  bool   $paren Whether to put the last part in parentheses.
 	 * @return string
 	 */
 	public static function format_product_title( $title, $identifier = '', $meta = '', $paren = false ) {

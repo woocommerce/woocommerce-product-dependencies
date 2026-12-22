@@ -88,32 +88,11 @@
             "severity": "error"
         },
         {
-            "lineNumber": 49,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 50,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 84,
             "fileName": "class-wc-pd-helpers.php",
             "type": "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound",
             "message": "Stand-alone post-increment statement found. Use pre-increment instead: ++$loop.",
             "severity": "warning"
-        },
-        {
-            "lineNumber": 100,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
         },
         {
             "lineNumber": 101,
@@ -144,20 +123,6 @@
             "severity": "warning"
         },
         {
-            "lineNumber": 145,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 146,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 149,
             "fileName": "class-wc-pd-helpers.php",
             "type": "Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed",
@@ -180,13 +145,6 @@
         },
         {
             "lineNumber": 167,
-            "fileName": "class-wc-pd-helpers.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 168,
             "fileName": "class-wc-pd-helpers.php",
             "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
             "message": "Missing parameter comment",
@@ -270,13 +228,6 @@
             "severity": "warning"
         },
         {
-            "lineNumber": 43,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.VariableComment.MissingVar",
-            "message": "Missing @var tag in member variable comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 84,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "WordPress.Security.EscapeOutput.OutputNotEscaped",
@@ -330,13 +281,6 @@
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Universal.ControlStructures.DisallowLonelyIf.Found",
             "message": "If control structure block found as the only statement within an \"else\" block. Use elseif instead.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 275,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "WordPress.WP.DeprecatedParameters.Get_termsParam2Found",
-            "message": "The parameter \"array( 'get' => 'all' )\" at position #2 of get_terms() has been deprecated since WordPress version 4.5.0. Instead do not pass the parameter.",
             "severity": "error"
         },
         {
@@ -487,13 +431,6 @@
             "severity": "warning"
         },
         {
-            "lineNumber": 593,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 602,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
@@ -515,38 +452,10 @@
             "severity": "error"
         },
         {
-            "lineNumber": 623,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 624,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 625,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 630,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "WooCommerce.Commenting.CommentHooks.MissingHookComment",
             "message": "A hook was found, but was not accompanied by a docblock comment on the line above to clarify the meaning of the hook.",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 665,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
             "severity": "error"
         },
         {
@@ -557,38 +466,10 @@
             "severity": "error"
         },
         {
-            "lineNumber": 855,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 856,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
             "lineNumber": 913,
             "fileName": "woocommerce-product-dependencies.php",
             "type": "Squiz.Commenting.FunctionComment.MissingParamTag",
             "message": "Doc comment for parameter \"$id\" missing",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 918,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.MissingParamComment",
-            "message": "Missing parameter comment",
-            "severity": "error"
-        },
-        {
-            "lineNumber": 918,
-            "fileName": "woocommerce-product-dependencies.php",
-            "type": "Squiz.Commenting.FunctionComment.ParamNameNoMatch",
-            "message": "Doc comment for parameter $item_id does not match actual variable name $id",
             "severity": "error"
         },
         {

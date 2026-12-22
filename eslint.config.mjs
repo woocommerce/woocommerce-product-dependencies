@@ -17,7 +17,7 @@ export default [
 		},
 	},
 	{
-		files: [ '*.js', '.*.js', 'bin/*.js' ],
+		files: [ '*.js', '.*.js', 'bin/*.js', 'tests/e2e/**/*.js' ],
 		languageOptions: {
 			sourceType: 'commonjs',
 		},

@@ -16,6 +16,8 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
 | `languages/` | Committed Galician translation. `pnpm run build` generates the POT file, which is not committed. |
 | `tests/_support/docker/bin/` | Seed scripts for the development site. |
+| `tests/_support/docker/mu-plugins/` | Seeds the browser test site and switches it between classic and block checkout. |
+| `tests/e2e/` | Playwright specs, fixture and configuration. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
 | `tests/unit/`, `tests/isolated/` | PHPUnit tests with WordPress and WooCommerce, and tooling tests that need only Composer. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
@@ -55,7 +57,7 @@ pnpm run test         # test:php, test:php:isolated and test:build (build first)
 - The build needs WP-CLI 2.12.0 on `PATH` for the POT file, and `build:zip` needs `zip`. `pnpm run build:webpack` builds only the admin script.
 - `exclude.lst` lists the paths that stay out of the ZIP, one `zip -x` wildcard per line. Add every new development file or folder at the root to it, and check the ZIP contents.
 - Edit `src/js/wc-pd-writepanels.js` and run the build; don't edit files in `assets/`. A checkout has no admin script until you build it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
-- There are no browser tests yet. Try changes to the admin screen or the storefront on the [development site](#wp-env), and say what you tested.
+- Run the [PHP tests](#php-tests) and [browser tests](#browser-tests) that cover a behavior change, try what they don't cover on the [development site](#wp-env), and say what you tested.
 
 ### wp-env
 
@@ -85,7 +87,27 @@ Each worktree needs its own port pair. Export the ports in every new shell befor
 export WP_ENV_PORT=8890 WP_ENV_TESTS_PORT=8891
 ```
 
-Before you remove a worktree, destroy both sites with the same ports exported.
+Before you remove a worktree, destroy both sites and the [browser test site](#browser-tests) with the same ports exported.
+
+### Browser tests
+
+Playwright runs the production ZIP on a third wp-env site, the browser test site. `bin/link_plugins.js` writes its config, `.wp-env.e2e.json`, from `.wp-env.test.json`. It uses the tests site's port, so stop the tests site first or export another `WP_ENV_TESTS_PORT`.
+
+```bash
+pnpm run test:e2e:install              # Install the browser (once)
+pnpm run test:e2e:setup                # Package the plugin, then start, reset and seed the site
+pnpm run test:e2e                      # Run every test; arguments go to `playwright test`
+E2E_FILTER=<regex> pnpm run test:e2e   # Tests whose title matches
+pnpm run test:e2e:reset                # Reset the database and seed it again
+pnpm run test:e2e:with-env             # What CI runs: setup, the suite, then stop the site
+pnpm run test:e2e:report               # Open the last HTML report
+pnpm run wp-env:e2e destroy            # Remove the site and its data
+```
+
+- The site runs the packaged copy in `deploy/e2e-plugin/`, so run `test:e2e:setup` again after a plugin change. Set `E2E_PLUGIN_ZIP` to test a ZIP you already have.
+- The `legacy` project uses the classic cart and checkout with Storefront, and `blocks` uses the block versions with Twenty Twenty-Five. `warnings` runs last and fails if the plugin logged a PHP warning.
+- The specs cover the Dependencies tab, refused products, both ways to meet a dependency, and a required product removed before checkout. Keep the suite small; rule combinations belong in PHPUnit.
+- `provision.php` in `tests/_support/docker/mu-plugins/` adds the products the specs use. Reset the site after you edit it.
 
 ### PHP tests
 

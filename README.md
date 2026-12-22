@@ -44,6 +44,16 @@ pnpm run env:dev:seed   # Add store settings, sample products and restricted pro
 
 See [AGENTS.md](AGENTS.md#wp-env) for the logins, the seeded products and how to use other ports.
 
+Run the browser tests against the packaged plugin, also with Docker:
+
+```bash
+pnpm run test:e2e:install  # Install the browser (once)
+pnpm run test:e2e:setup    # Package the plugin and start a seeded site at http://localhost:8889
+pnpm run test:e2e          # Test the classic and block cart and checkout
+```
+
+See [AGENTS.md](AGENTS.md#browser-tests) for the other commands.
+
 `pnpm install` also sets up a pre-commit hook that checks the staged files.
 
 Changes that users will notice need a changelog entry. Run `pnpm run changelog add` and commit the file it creates; `pnpm run changelog:check` checks it.

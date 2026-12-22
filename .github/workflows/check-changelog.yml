@@ -1,0 +1,43 @@
+name: Changelog
+
+# Change files under changelog/ supply the release entries. The 'no changelog'
+# label waives the change-file requirement when an entry is unnecessary.
+#
+# This runs as its own workflow rather than a job in ci.yml so that adding or
+# removing the 'no changelog' label re-runs the check on its own, without
+# replaying the whole pipeline.
+#
+# The label is read live through the API rather than from the event payload.
+# The payload freezes the labels at trigger time, so a run queued before the
+# label was added would not see it. Concurrency cancels by dispatch order, so
+# that stale run can be the one that survives and fails a labeled pull request.
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+
+    check-changelog:
+        name: Check changelog
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+          contents: read
+          pull-requests: read
+
+        # The job always runs to completion so it can be a required check:
+        # a job skipped by a condition reports as skipped, not as passing.
+        steps:
+            - uses: woocommerce/.github/actions/check-changelog@15d42fb30b57d39079902afb550d8a48751fa654 # extension-checks 1.0.0, matches composer.lock

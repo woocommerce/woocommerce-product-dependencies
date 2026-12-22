@@ -40,5 +40,25 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
+    },
+    "extra": {
+        "changelogger": {
+            "changelog": "changelog.txt",
+            "changes-dir": "changelog",
+            "types": {
+                "add": "Add",
+                "fix": "Fix",
+                "tweak": "Tweak",
+                "dev": "Dev"
+            },
+            "ordering": [
+                "subheading"
+            ],
+            "formatter": {
+                "class": "Automattic\\WooCommerce\\ExtensionTools\\Changelogger\\Changelog_Formatter",
+                "title": "*** WooCommerce Product Dependencies Changelog ***"
+            },
+            "versioning": "semver"
+        }
     }
 }

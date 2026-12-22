@@ -1,0 +1,85 @@
+*** WooCommerce Product Dependencies Changelog ***
+
+= 2.0.3 - 2026-11-10 =
+* Fix - Ownership dependencies now recognize past purchases on stores using High-Performance Order Storage (HPOS).
+
+= 2.0.2 - 2026-11-07 =
+* Fix - Prevent unpublished dependency names from appearing in customer notices.
+
+= 2.0.1 - 2024-09-19 =
+* Tweak - Updated author links.
+
+= 2.0.0 - 2024-07-30 =
+* Important - New: PHP 7.4+ is now required.
+* Important - New: WooCommerce 8.2+ is now required.
+* Important - New: WordPress 6.2+ is now required.
+
+= 1.2.8 - 2023-08-16 =
+* Feature - Declared compatibility with the new High-Performance Order Tables.
+
+= 1.2.7 - 2021-06-17 =
+* Fix - Prevent products from satisfying their own dependencies.
+
+= 1.2.6 - 2021-02-11 =
+* Tweak - Declared support for WooCommerce 5.0.
+
+= 1.2.5 - 2020-05-21 =
+* Tweak - Declared support for WooCommerce 4.2.
+
+= 1.2.4 - 2020-04-13 =
+* Tweak - Declared support for WC 4.1 and WP 5.4.
+
+= 1.2.3 - 2020-01-27 =
+* Tweak - Updated plugin headers to declare support for WC 3.9 and WP 5.3.
+
+= 1.2.2 - 2019-06-14 =
+* Fix - Remove esc_html when rendering custom notices.
+
+= 1.2.1 - 2018-02-25 =
+* Fix - Products with "Purchase"-type category dependencies cannot be added to the cart although a variation of a product that belongs to the required category has been added to the cart.
+
+= 1.2.0 - 2018-01-31 =
+* Feature - Introduced category-based dependencies.
+* Feature - Added custom dependency notices.
+* Feature - Added AND/OR dependency relationship. Can be activated for specific products using the 'wc_pd_dependency_relationship' filter.
+* Tweak - Tweaked default notices.
+
+= 1.1.3 - 2017-12-04 =
+* Tweak - Updated description.
+* Tweak - Added WooCommerce version headers.
+
+= 1.1.2 - 2017-06-22 =
+* Fix - Variable product dependencies not validated correctly in the cart.
+
+= 1.1.1 - 2017-03-17 =
+* Fix - Dependencies not working under WC < 3.0 after last update. Fixed!
+
+= 1.1.0 - 2017-03-13 =
+* Refactored and cleaned up plugin.
+* Fix - Added support for WooCommerce 3.0.
+* Tweak - Add links to dependent products in notices.
+
+= 1.0.7 - 2016-08-16 =
+* Fix - Stray "or" in dependent products list when only one dependency is present.
+* Localization - Added Brazilian Portuguese translation.
+
+= 1.0.6 - 2015-04-16 =
+* Fix - PHP array_values warning.
+
+= 1.0.5 - 2015-03-05 =
+* Fix - WC 2.3 support.
+
+= 1.0.4 - 2014-06-09 =
+* Localization - Added Brazilian translation (robertopc)
+
+= 1.0.3 - 2014-01-13 =
+* Fix - Saving bug
+
+= 1.0.2 - 2012-12-29 =
+* Fix - WC detection fix
+
+= 1.0.1 - 2012-12-29 =
+* Tweak - Styling support for WooCommerce v2 write-panels
+
+= 1.0 - 2012-10-16 =
+* Initial release

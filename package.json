@@ -54,11 +54,15 @@
 		"grunt-contrib-jshint": "~1.1.0",
 		"grunt-contrib-uglify": "~3.0.0",
 		"grunt-contrib-watch": "^1.1.0",
-		"grunt-wp-i18n": "~0.5.4"
+		"grunt-wp-i18n": "~0.5.4",
+		"husky": "^9.1.6",
+		"lint-staged": "^15.2.10"
 	},
 	"scripts": {
 		"build": "grunt dev",
 		"watch:build": "grunt watch",
+		"changelog": "composer install --quiet && composer exec -- changelogger",
+		"changelog:check": "bash bin/check_changelog.sh",
 		"audit:npm": "pnpm audit --audit-level=high",
 		"audit:composer": "composer audit --locked --no-plugins --no-scripts --abandoned=report --ignore-severity=low --ignore-severity=medium",
 		"lint:pkg-json": "wp-scripts lint-pkg-json",
@@ -68,6 +72,14 @@
 		"check:php": "composer run check:php --",
 		"lint": "pnpm run check:php && pnpm run check:js && pnpm run lint:md:docs",
 		"test:build": "node --test bin/*.test.js",
-		"test": "pnpm run test:build"
+		"test": "pnpm run test:build",
+		"prepare": "husky"
+	},
+	"lint-staged": {
+		"*.php": [
+			"bash ./bin/extension-tooling.sh phplint.sh",
+			"bash ./bin/version_updated.sh"
+		],
+		"composer.json": "composer validate --no-check-all --no-check-publish"
 	}
 }

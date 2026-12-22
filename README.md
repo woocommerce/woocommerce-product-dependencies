@@ -27,14 +27,16 @@ Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4
 nvm use
 pnpm install --frozen-lockfile
 composer install
-pnpm run build       # Check text domains and minify the admin script
+pnpm run build       # Copy and minify the admin script into assets/
 pnpm run lint        # PHP syntax, package.json and Markdown checks
-pnpm run test:build  # Check the shared tooling version and checksum
+pnpm run test:build  # Check the asset build and the shared tooling version and checksum
 ```
 
 `pnpm install` also sets up a pre-commit hook that checks the staged files.
 
 Changes that users will notice need a changelog entry. Run `pnpm run changelog add` and commit the file it creates; `pnpm run changelog:check` checks it.
+
+Edit the admin script in `src/js/`. `assets/` is generated and not committed, so run `pnpm run build` before you use the plugin from a checkout.
 
 `@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
 

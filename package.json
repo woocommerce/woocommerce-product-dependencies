@@ -49,18 +49,15 @@
 	"devDependencies": {
 		"@woocommerce/extension-tooling": "1.6.0",
 		"@wordpress/scripts": "36.1.0",
-		"grunt": "^1.6.3",
-		"grunt-checktextdomain": "~1.0.0",
-		"grunt-contrib-jshint": "~1.1.0",
-		"grunt-contrib-uglify": "~3.0.0",
-		"grunt-contrib-watch": "^1.1.0",
-		"grunt-wp-i18n": "~0.5.4",
+		"copy-webpack-plugin": "10.2.4",
 		"husky": "^9.1.6",
-		"lint-staged": "^15.2.10"
+		"lint-staged": "^15.2.10",
+		"terser-webpack-plugin": "5.6.1",
+		"uglify-js": "3.19.3"
 	},
 	"scripts": {
-		"build": "grunt dev",
-		"watch:build": "grunt watch",
+		"build": "wp-scripts build",
+		"watch:build": "wp-scripts start",
 		"changelog": "composer install --quiet && composer exec -- changelogger",
 		"changelog:check": "bash bin/check_changelog.sh",
 		"audit:npm": "pnpm audit --audit-level=high",

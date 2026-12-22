@@ -14,6 +14,9 @@ sftp-config.json
 /deploy/
 npm-debug.log
 
+# Built assets
+/assets/
+
 # Sass
 .sass-cache/
 

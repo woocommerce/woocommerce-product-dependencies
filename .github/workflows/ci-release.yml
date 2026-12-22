@@ -1,0 +1,44 @@
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Release branch (release/X.Y.Z)'
+        required: true
+        type: string
+
+concurrency:
+  group: publish-release
+
+permissions:
+  contents: read
+
+jobs:
+
+    # Run from trunk: resolves the ready release pull request and pins its commit, runs the checks
+    # on it, builds the ZIP once, publishes it to config.woo.release.target and merges the release
+    # pull request at the pinned commit.
+    publish:
+        name: Publish
+        permissions:
+          actions: write
+          checks: read
+          contents: write
+          id-token: write
+          issues: write
+          pull-requests: read
+          statuses: read
+        uses: woocommerce/.github/.github/workflows/plugin-release.yml@1535e14bc4c08280297770f428672f935eea68ca # shared @ 2026-12-16
+        with:
+          branch: ${{ inputs.branch }}
+          slack-channel: '#team-somewherewarm-releases'
+        secrets:
+          ORG_PARTNER_USER: ${{ secrets.ORG_PARTNER_USER }}
+          ORG_PARTNER_SECRET: ${{ secrets.ORG_PARTNER_SECRET }}
+          ORG_PARTNER_DEPLOY_SECRET: ${{ secrets.ORG_PARTNER_DEPLOY_SECRET }}
+          ORG_DEPLOY_SECRET: ${{ secrets.ORG_DEPLOY_SECRET }}
+          WPORG_USERNAME: ${{ secrets.WPORG_USERNAME }}
+          WPORG_PASSWORD: ${{ secrets.WPORG_PASSWORD }}
+          RELEASE_TOKEN: ${{ secrets.SWW_REVIEW_RELEASE_TOKEN }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

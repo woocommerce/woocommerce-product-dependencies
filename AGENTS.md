@@ -21,7 +21,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 ### How a dependency is checked
 
 - `add_to_cart_validation()` runs on `woocommerce_add_to_cart_validation` and blocks the product. `check_cart_items()` runs on `woocommerce_check_cart_items` at priority 1 and checks every cart item again, so an error notice stops checkout. Both call `evaluate_dependencies()`.
-- A variation uses the dependencies of its parent product. The data lives on the parent only.
+- The data lives on the parent product only. `evaluate_dependencies()` finds the parent when it gets a variation object. It doesn't for a variation ID, so pass the parent ID or the object.
 - "Purchase" looks at the cart, "Ownership" at past orders of logged-in customers through `wc_customer_bought_product()`, and "Either" accepts both. A product never satisfies its own dependency in the cart.
 - With several required products or categories, one is enough. The `wc_pd_dependency_relationship` filter can require all of them.
 - Below the minimum WooCommerce version the plugin adds none of its hooks, so restricted products become purchasable without a warning. Treat every change to the minimum as an upgrade risk.
@@ -76,7 +76,7 @@ Count every product in a required category when checking past purchases.
 | --- | --- | --- |
 | `Significance` | `patch`, `minor`, `major` | Only `patch` may have an empty entry. Versions are set at release time, so this does not pick the next version. |
 | `Type` | `add`, `fix`, `tweak`, `dev` | Becomes the `* Fix - ...` prefix in `changelog.txt`. Entries are grouped by type in that order. |
-| Entry | One line | Multi-line entries are rejected: every line after the first is re-read as its own entry when the changelog is next parsed. Put extra detail in a `Comment:` header instead, which is not compiled into `changelog.txt`. |
+| Entry | One line | The shared check rejects multi-line entries. Put extra detail in a `Comment:` header instead, which is not compiled into `changelog.txt`. |
 
 The `Check changelog` CI job requires a change file unless the pull request has the **`no changelog`** label, which applies to changes that need no entry (CI, tooling, docs). The job still validates any change file added by a labeled pull request. Release branches and Dependabot pull requests skip the check.
 
@@ -107,13 +107,15 @@ The plugin runs on thousands of stores. Updates must not cause a fatal error, lo
 
 **Saved product meta.** The dependencies of a product are stored on the product (the parent, for variations). There is no migration and no stored plugin version. Keep the keys, value shapes and defaults, and keep reading values saved by older versions.
 
-| Meta key | Value | When missing or invalid |
+| Meta key | Value | When missing or empty |
 | --- | --- | --- |
 | `_tied_products` | Array of product and variation IDs | No product dependencies |
 | `_tied_categories` | Array of `product_cat` term IDs | No category dependencies |
 | `_dependency_selection_type` | `product_ids` or `category_ids`; only the chosen list is checked | `product_ids` |
 | `_dependency_type` | `1` ownership, `2` purchase, `3` either; saved as a string | `3` |
-| `_dependency_notice` | Custom notice, HTML allowed by `wp_kses_post()` | The default notice |
+| `_dependency_notice` | Custom notice, filtered by `wp_kses_post()` on save | The default notice |
+
+Unknown selection types and dependency types also fall back to these defaults. The two ID lists are not checked on read: a non-empty value that isn't an array is a fatal error on PHP 8.
 
 `process_product_data()` deletes `_tied_products`, `_tied_categories` and `_dependency_notice` when their fields are missing from the product form. A change to the tab must keep submitting all its fields, or saving a product removes its restrictions.
 

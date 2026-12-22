@@ -15,6 +15,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
 | `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
 | `languages/` | Committed POT file and Galician translation. |
+| `tests/_support/docker/bin/` | Seed scripts for the development site. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
 
@@ -43,7 +44,37 @@ pnpm run test         # Tests of the asset build and the shared tooling launcher
 - `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories.
 - Edit `src/js/wc-pd-writepanels.js` and run the build; don't edit files in `assets/`. A checkout has no admin script until you build it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
-- There are no PHPUnit or browser tests yet. Test behavior changes on a WordPress site with WooCommerce, and say what you tested.
+- There are no PHPUnit or browser tests yet. Test behavior changes on the [development site](#wp-env), and say what you tested.
+
+### wp-env
+
+wp-env (requires Docker) runs two sites, each from its own config: the **development** site (`.wp-env.json`, `http://localhost:$WP_ENV_PORT/`, default 8888) for manual testing, and an unseeded **tests** site (`.wp-env.test.json`, `http://localhost:$WP_ENV_TESTS_PORT/`, default 8889). Both run the checkout with the latest stable WordPress and WooCommerce, so run `pnpm run build` first or the Dependencies tab has no script.
+
+```bash
+pnpm run env:dev:start     # Start the development site
+pnpm run env:dev:seed      # Seed a browsable store (runs once)
+pnpm run env:dev:reset     # Wipe the development site and seed it again
+pnpm run env:dev:stop      # Stop its containers (preserves data)
+pnpm run env:dev:destroy   # Remove its containers and data
+pnpm run env:test:start    # Start the tests site
+pnpm run env:test:stop     # Stop its containers (preserves data)
+pnpm run env:test:destroy  # Remove its containers and data
+```
+
+`env:start`, `env:stop`, `env:restart` and `env:destroy` are short forms of the `env:dev:*` commands. `pnpm run wp-env:test <command>` runs a wp-env command against the tests site, for example `pnpm run wp-env:test run cli wp plugin list`.
+
+- Logins: `admin` / `password`. The seed adds `customer` / `password`.
+- The seed adds store settings, Dummy payments, shipping, tax, WooCommerce sample products and a "Restricted" category. That category holds one product for each dependency type, by product ("Membership" or "Day Pass") and by category ("Courses").
+- The customer has a completed order for "Membership" and "Beginner Course", so the ownership and either rules pass for them. To see those rules block, use a guest or `admin`.
+- Edit the seeded products in `tests/_support/docker/bin/seed_dependencies.php`.
+
+Each worktree needs its own port pair. Export the ports in every new shell before any `env:*` command:
+
+```bash
+export WP_ENV_PORT=8890 WP_ENV_TESTS_PORT=8891
+```
+
+Before you remove a worktree, destroy both sites with the same ports exported.
 
 ### Pre-commit hook
 

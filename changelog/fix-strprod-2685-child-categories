@@ -1,4 +1,4 @@
 Significance: patch
 Type: fix
 
-Fixed products in child categories not counting for a required parent category when they are in the cart, or when all categories are required. More customers can buy the restricted products.
+Fixed products in child categories not counting for a required parent category when they are in the cart, or when all categories are required. More customers can buy the restricted products. In the cart, a product that has its own dependencies still counts only for the categories it is in.

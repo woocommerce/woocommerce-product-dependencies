@@ -2,7 +2,6 @@
 /**
  * WC_PD_Helpers class
  *
- * @author   WooCommerce
  * @package  WooCommerce Product Dependencies
  * @since    1.1.0
  */
@@ -25,18 +24,21 @@ class WC_PD_Helpers {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  int    $loop
-	 * @param  int    $count
-	 * @param  string $relationship
+	 * @param  int    $loop         Position of the part, from 0.
+	 * @param  int    $count        Number of parts.
+	 * @param  string $relationship Either `or` or `and`.
 	 * @return string
 	 */
 	private static function get_part_to_merge_expression( $loop, $count, $relationship ) {
 
-		if ( $loop === 0 ) {
-			$part_to_merge = __( '%s', 'woocommerce-product-dependencies' );
+		if ( 0 === $loop ) {
+			/* translators: %s: product or category name */
+			$part_to_merge = __( '%s', 'woocommerce-product-dependencies' ); // phpcs:ignore WordPress.WP.I18n.NoEmptyStrings -- Translations and filters can change how the name shows.
 		} elseif ( $count - 1 === $loop ) {
+			/* translators: %s: product or category name */
 			$part_to_merge = 'and' === $relationship ? __( ' and %s', 'woocommerce-product-dependencies' ) : __( ' or %s', 'woocommerce-product-dependencies' );
 		} else {
+			/* translators: %s: product or category name */
 			$part_to_merge = __( ', %s', 'woocommerce-product-dependencies' );
 		}
 
@@ -82,7 +84,7 @@ class WC_PD_Helpers {
 
 				$parts_to_merge[] = $part_to_merge;
 
-				$loop++;
+				++$loop;
 			}
 		}
 
@@ -99,7 +101,7 @@ class WC_PD_Helpers {
 	 * @since  1.2.0
 	 *
 	 * @param  int[]  $category_ids Category IDs.
-	 * @param  string $relationship
+	 * @param  string $relationship Either `or` or `and`.
 	 * @return string
 	 */
 	public static function merge_category_titles( $category_ids, $relationship ) {
@@ -115,7 +117,9 @@ class WC_PD_Helpers {
 				$part_to_merge      = self::get_part_to_merge_expression( $loop, count( $category_ids ), $relationship );
 				$category_permalink = get_term_link( $category_id, 'product_cat' );
 
-				if ( $term = get_term_by( 'id', $category_id, 'product_cat' ) ) {
+				$term = get_term_by( 'id', $category_id, 'product_cat' );
+
+				if ( $term ) {
 					$category_title = $term->name;
 				} else {
 					continue;
@@ -129,7 +133,7 @@ class WC_PD_Helpers {
 
 				$parts_to_merge[] = $part_to_merge;
 
-				$loop++;
+				++$loop;
 			}
 		}
 
@@ -147,7 +151,7 @@ class WC_PD_Helpers {
 	 * @param  string            $title   Not used.
 	 * @return string|false
 	 */
-	public static function get_product_title( $product, $title = '' ) {
+	public static function get_product_title( $product, $title = '' ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Public signature.
 
 		if ( ! is_object( $product ) ) {
 			$product = wc_get_product( $product );
@@ -165,30 +169,36 @@ class WC_PD_Helpers {
 	 *
 	 * @deprecated  x.x.x  Not used by the plugin. Use get_product_title().
 	 *
-	 * @param  string $title
-	 * @param  string $identifier
-	 * @param  string $meta
-	 * @param  bool   $paren Whether to put the last part in parentheses.
+	 * @param  string $title      Product title.
+	 * @param  string $identifier SKU or ID.
+	 * @param  string $meta       Variation attributes.
+	 * @param  bool   $paren      Whether to put the last part in parentheses.
 	 * @return string
 	 */
 	public static function format_product_title( $title, $identifier = '', $meta = '', $paren = false ) {
 
 		if ( $identifier && $meta ) {
 			if ( $paren ) {
+				/* translators: 1: product title, 2: attributes, 3: SKU or ID */
 				$title = sprintf( _x( '%1$s &ndash; %2$s (%3$s)', 'product title followed by meta and sku in parenthesis', 'woocommerce-product-dependencies' ), $title, $meta, $identifier );
 			} else {
+				/* translators: 1: SKU or ID, 2: product title, 3: attributes */
 				$title = sprintf( _x( '%1$s &ndash; %2$s &ndash; %3$s', 'sku followed by product title and meta', 'woocommerce-product-dependencies' ), $identifier, $title, $meta );
 			}
 		} elseif ( $identifier ) {
 			if ( $paren ) {
+				/* translators: 1: product title, 2: SKU or ID */
 				$title = sprintf( _x( '%1$s (%2$s)', 'product title followed by sku in parenthesis', 'woocommerce-product-dependencies' ), $title, $identifier );
 			} else {
+				/* translators: 1: SKU or ID, 2: product title */
 				$title = sprintf( _x( '%1$s &ndash; %2$s', 'sku followed by product title', 'woocommerce-product-dependencies' ), $identifier, $title );
 			}
 		} elseif ( $meta ) {
 			if ( $paren ) {
+				/* translators: 1: product title, 2: attributes */
 				$title = sprintf( _x( '%1$s (%2$s)', 'product title followed by meta in parenthesis', 'woocommerce-product-dependencies' ), $title, $meta );
 			} else {
+				/* translators: 1: product title, 2: attributes */
 				$title = sprintf( _x( '%1$s &ndash; %2$s', 'product title followed by meta', 'woocommerce-product-dependencies' ), $title, $meta );
 			}
 		}

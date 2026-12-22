@@ -57,17 +57,11 @@
 				"strict": true,
 				"ignoreCodes": [
 					"PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound",
-					"WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound",
-					"WordPress.Security.EscapeOutput.OutputNotEscaped",
-					"WordPress.WP.DeprecatedParameters.Get_termsParam2Found",
-					"WordPress.WP.I18n.MissingTranslatorsComment",
-					"WordPress.WP.I18n.NoEmptyStrings",
 					"license_mismatch",
-					"missing_direct_file_access_protection",
 					"outdated_tested_upto_header",
 					"plugin_header_tested_up_to_not_allowed",
 					"trademarked_term"

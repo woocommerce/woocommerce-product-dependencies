@@ -2,7 +2,6 @@
 /**
  * WC_PD_Core_Compatibility class
  *
- * @author   WooCommerce
  * @package  WooCommerce Product Dependencies
  * @since    1.1.0
  */
@@ -43,7 +42,7 @@ class WC_PD_Core_Compatibility {
 	 *
 	 * @deprecated  x.x.x  Not used by the plugin.
 	 *
-	 * @param  string $version the version to compare
+	 * @param  string $version The version to compare.
 	 * @return boolean true if the installed version of WooCommerce is > $version
 	 */
 	public static function is_wc_version_gt( $version ) {

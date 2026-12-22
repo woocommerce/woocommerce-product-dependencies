@@ -122,6 +122,49 @@ class WC_PD_Notices_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * A customer who already bought from some of the required categories is told which ones are left.
+	 *
+	 * @testWith [1, 2, "a product from the %1$s category", "one or more products from the %2$s category"]
+	 *           [2, 4, "some products from the %1$s and %2$s categories", "one or more products from the %3$s and %4$s categories"]
+	 *
+	 * @param int    $bought Number of categories the customer bought from.
+	 * @param int    $count  Number of required categories.
+	 * @param string $owned  How the notice names the categories the customer bought from.
+	 * @param string $action How the notice names the other categories.
+	 */
+	public function test_notice_names_categories_already_purchased( $bought, $count, $owned, $action ) {
+		$ids   = array();
+		$links = array();
+		$user  = $this->factory->user->create( array( 'role' => 'customer' ) );
+		$order = wc_create_order( array( 'customer_id' => $user ) );
+
+		foreach ( array_slice( array( 'A', 'B', 'C', 'D' ), 0, $count ) as $index => $letter ) {
+			$ids[]   = $this->factory->term->create(
+				array(
+					'taxonomy' => 'product_cat',
+					'name'     => "Item $letter",
+				)
+			);
+			$links[] = '&quot;<a href="' . esc_url( get_term_link( $ids[ $index ], 'product_cat' ) ) . '">Item ' . $letter . '</a>&quot;';
+
+			if ( $index < $bought ) {
+				$order->add_product( WC_Helper_Product::create_simple_product( true, array( 'category_ids' => array( $ids[ $index ] ) ) ) );
+			}
+		}
+
+		$order->set_status( 'completed' );
+		$order->save();
+
+		$product = $this->create_dependent_product( WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER, 'category_ids', $ids );
+		wp_set_current_user( $user );
+		$this->require_all();
+
+		$notices = $this->get_blocked_notices( $product );
+		$this->assertCount( 1, $notices );
+		$this->assertStringEndsWith( vsprintf( ". Please add $action to your cart and try again (you have already purchased $owned).", $links ), $notices[0] );
+	}
+
+	/**
 	 * A required product that is hidden from the catalog is named without a link.
 	 */
 	public function test_hidden_required_product_has_no_link() {

@@ -93,11 +93,11 @@ class WC_PD_Notices {
 						$owned_category_titles = WC_PD_Helpers::merge_category_titles( $check['owned_ids'], 'and' );
 						$owned_products_msg    = _n( 'a product', 'some products', count( $check['owned_product_ids'] ), 'woocommerce-product-dependencies' );
 						/* translators: 1: "a product" or "some products", 2: category names */
-						$owned_msg = sprintf( _n( '%1$s from the %2$s category', '%1$s from the %2$s categories', count( $owned_category_titles ), 'woocommerce-product-dependencies' ), $owned_products_msg, $owned_category_titles );
+						$owned_msg = sprintf( _n( '%1$s from the %2$s category', '%1$s from the %2$s categories', count( $check['owned_ids'] ), 'woocommerce-product-dependencies' ), $owned_products_msg, $owned_category_titles );
 
 						$action_category_titles = WC_PD_Helpers::merge_category_titles( array_diff( $check['tied_ids'], $check['owned_ids'] ), 'and' );
 						/* translators: %s: category names */
-						$action_msg = sprintf( _n( 'one or more products from the %s category', 'one or more products from the %s categories', count( $action_category_titles ), 'woocommerce-product-dependencies' ), $action_category_titles );
+						$action_msg = sprintf( _n( 'one or more products from the %s category', 'one or more products from the %s categories', count( $check['tied_ids'] ) - count( $check['owned_ids'] ), 'woocommerce-product-dependencies' ), $action_category_titles );
 					}
 
 					/* translators: 1: product name, 2: required products or categories, 3: products or categories to add, 4: products or categories already purchased */

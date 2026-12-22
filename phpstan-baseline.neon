@@ -1,7 +1,2 @@
 parameters:
-	ignoreErrors:
-		-
-			message: '#^Parameter \#1 \$var of function count expects array\|Countable, string given\.$#'
-			identifier: argument.type
-			count: 2
-			path: includes/class-wc-pd-notices.php
+	ignoreErrors: []

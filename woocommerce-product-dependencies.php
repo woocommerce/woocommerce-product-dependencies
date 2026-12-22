@@ -153,9 +153,6 @@ class WC_Product_Dependencies {
 		// Declare HPOS compatibility.
 		add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
 
-		// Init textdomain.
-		add_action( 'init', array( $this, 'init' ) );
-
 		// Validate add-to-cart action.
 		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'add_to_cart_validation' ), 10, 3 );
 
@@ -214,13 +211,13 @@ class WC_Product_Dependencies {
 	}
 
 	/**
-	 * Init textdomain.
+	 * Does nothing. WordPress loads the translations.
+	 *
+	 * @deprecated  x.x.x  Not used by the plugin.
 	 *
 	 * @return void
 	 */
-	public function init() {
-		load_plugin_textdomain( 'woocommerce-product-dependencies', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-	}
+	public function init() {}
 
 	/**
 	 * Declare HPOS( Custom Order tables) compatibility.

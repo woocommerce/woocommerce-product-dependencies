@@ -57,7 +57,6 @@
 			"pluginCheck": {
 				"strict": true,
 				"ignoreCodes": [
-					"PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",

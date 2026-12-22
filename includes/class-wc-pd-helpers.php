@@ -35,10 +35,10 @@ class WC_PD_Helpers {
 			/* translators: %s: product or category name */
 			$part_to_merge = __( '%s', 'woocommerce-product-dependencies' ); // phpcs:ignore WordPress.WP.I18n.NoEmptyStrings -- Translations and filters can change how the name shows.
 		} elseif ( $count - 1 === $loop ) {
-			/* translators: %s: product or category name */
+			/* translators: last item in a list. Keep the space at the start. %s: product or category name */
 			$part_to_merge = 'and' === $relationship ? __( ' and %s', 'woocommerce-product-dependencies' ) : __( ' or %s', 'woocommerce-product-dependencies' );
 		} else {
-			/* translators: %s: product or category name */
+			/* translators: item in the middle of a list. %s: product or category name */
 			$part_to_merge = __( ', %s', 'woocommerce-product-dependencies' );
 		}
 
@@ -88,10 +88,6 @@ class WC_PD_Helpers {
 			}
 		}
 
-		if ( is_rtl() ) {
-			$parts_to_merge = array_reverse( $parts_to_merge );
-		}
-
 		return implode( '', $parts_to_merge );
 	}
 
@@ -135,10 +131,6 @@ class WC_PD_Helpers {
 
 				++$loop;
 			}
-		}
-
-		if ( is_rtl() ) {
-			$parts_to_merge = array_reverse( $parts_to_merge );
 		}
 
 		return implode( '', $parts_to_merge );

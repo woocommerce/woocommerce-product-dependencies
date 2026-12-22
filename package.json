@@ -1,14 +1,54 @@
 {
 	"name": "woocommerce-product-dependencies",
 	"title": "WooCommerce Product Dependencies",
+	"version": "2.0.3",
+	"packageManager": "pnpm@12.22.0",
+	"description": "Restrict access to WooCommerce products, depending on the ownership and/or purchase of other, required products.",
+	"author": "WooCommerce",
+	"license": "GPL-3.0-or-later",
+	"keywords": [],
+	"homepage": "https://wordpress.org/plugins/woocommerce-product-dependencies/",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/woocommerce/woocommerce-product-dependencies.git"
 	},
-	"license": "GPL-3.0+",
-	"version": "2.0.3",
-	"main": "Gruntfile.js",
+	"bugs": {
+		"url": "https://github.com/woocommerce/woocommerce-product-dependencies/issues"
+	},
+	"engines": {
+		"node": "^24.22.3"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "24.22.3",
+			"onFail": "error"
+		}
+	},
+	"config": {
+		"woo": {
+			"capabilities": {
+				"js": true,
+				"buildTests": true,
+				"phpunit": false,
+				"qit": false,
+				"pluginCheck": false
+			},
+			"versionPatterns": [
+				{
+					"pattern": "public $version = '%s'"
+				}
+			],
+			"release": {
+				"target": "wordpress.org",
+				"readmeChangelog": true,
+				"wpOrgSlug": "woocommerce-product-dependencies"
+			}
+		}
+	},
 	"devDependencies": {
+		"@woocommerce/extension-tooling": "1.6.0",
+		"@wordpress/scripts": "36.1.0",
 		"grunt": "^1.6.3",
 		"grunt-checktextdomain": "~1.0.0",
 		"grunt-contrib-jshint": "~1.1.0",
@@ -16,8 +56,18 @@
 		"grunt-contrib-watch": "^1.1.0",
 		"grunt-wp-i18n": "~0.5.4"
 	},
-	"engines": {
-		"node": ">=24",
-		"npm": ">=1.1.0"
+	"scripts": {
+		"build": "grunt dev",
+		"watch:build": "grunt watch",
+		"audit:npm": "pnpm audit --audit-level=high",
+		"audit:composer": "composer audit --locked --no-plugins --no-scripts --abandoned=report --ignore-severity=low --ignore-severity=medium",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"lint:md:docs": "wp-scripts lint-md-docs --dot",
+		"lint:php:syntax": "composer run lint:php:syntax --",
+		"check:js": "pnpm run lint:pkg-json",
+		"check:php": "composer run check:php --",
+		"lint": "pnpm run check:php && pnpm run check:js && pnpm run lint:md:docs",
+		"test:build": "node --test bin/*.test.js",
+		"test": "pnpm run test:build"
 	}
 }

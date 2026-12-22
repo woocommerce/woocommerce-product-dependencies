@@ -1,0 +1,45 @@
+nodeLinker: hoisted
+
+overrides:
+  "minimatch@>=7 <11.0.10": "11.0.10"
+  "glob@>=9 <14.0.6": "14.0.6"
+  "@wp-playground/storage>isomorphic-git": "1.44.11"
+  "fast-xml-parser": "5.12.1"
+  "serialize-javascript": "^7.1.3"
+  "markdownlint-cli": "0.49.1"
+  "markdownlint-cli>js-yaml": "5.4.2"
+  "qs": "6.16.1"
+  "uuid@8": "11.1.1"
+  "postcss-selector-parser": "7.1.6"
+  "smol-toml": "1.9.0"
+  "katex": "0.18.2"
+  "sockjs>websocket-driver": "0.8.3"
+  "@php-wasm/node>ws": "8.23.1"
+  "@php-wasm/xdebug-bridge>ws": "8.23.1"
+  "css-select@5>css-what": "8.1.0"
+  "svgo@3>css-what": "8.1.0"
+
+# Let new releases age 24 hours before installing (same as the WooCommerce monorepo).
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - "@automattic/*"
+  - "@woocommerce/*"
+  - "@wordpress/*"
+
+# Every dependency with an install script in any SWW lockfile; one absent from this lockfile stays listed.
+# Allow one only when the build or tests fail without it.
+# @parcel/watcher and fs-ext-extra-prebuilt load their prebuilt binaries without running a script.
+strictDepBuilds: true
+allowBuilds:
+  "@parcel/watcher": false
+  "fs-ext-extra-prebuilt": false
+  "@swc/core": false
+  "core-js": false
+  "core-js-pure": false
+  "unrs-resolver": false
+
+# The locked dependency graph uses registry packages throughout.
+blockExoticSubdeps: true
+
+# Keep installs explicit when running project scripts.
+verifyDepsBeforeRun: false

@@ -13,7 +13,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `woocommerce-product-dependencies.php` | Plugin header and the `WC_Product_Dependencies` class: hooks, dependency checks, notices, the Dependencies tab, and saving. |
 | `class-wc-pd-helpers.php` | `WC_PD_Helpers`: builds the product and category names shown in notices and the Dependencies tab. |
 | `class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
-| `assets/js/` | Admin script for the Dependencies tab. `wc-pd-writepanels.min.js` is generated and committed. |
+| `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
 | `languages/` | Committed POT file and Galician translation. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
@@ -34,15 +34,15 @@ Pass tool arguments to individual scripts, such as `pnpm run lint:php:syntax`.
 nvm use
 pnpm install --frozen-lockfile   # Also installs the pre-commit hook
 composer install
-pnpm run build        # Check text domains and minify the admin script
-pnpm run watch:build  # Minify the admin script on change
+pnpm run build        # Copy and minify the admin script into assets/
+pnpm run watch:build  # Rebuild the admin script on change
 pnpm run lint         # check:php, check:js and lint:md:docs
-pnpm run test         # Tests of the shared tooling launcher
+pnpm run test         # Tests of the asset build and the shared tooling launcher
 ```
 
 - `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories.
-- Edit `assets/js/wc-pd-writepanels.js`, run the build, and commit the minified file with it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
+- Edit `src/js/wc-pd-writepanels.js` and run the build; don't edit files in `assets/`. A checkout has no admin script until you build it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
 - There are no PHPUnit or browser tests yet. Test behavior changes on a WordPress site with WooCommerce, and say what you tested.
 
 ### Pre-commit hook

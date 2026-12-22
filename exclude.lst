@@ -19,6 +19,7 @@
 /vendor/*
 # Development files.
 /*.zip
+/.coderabbit.yaml
 /.editorconfig
 /.gitattributes
 /.gitignore

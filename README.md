@@ -51,4 +51,6 @@ Edit the admin script in `src/js/`. `assets/` is generated and not committed, so
 
 `@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
 
+[CodeRabbit](https://docs.coderabbit.ai/platforms/github-com) reviews pull requests against the default branch once its GitHub App has access to this repository. `.coderabbit.yaml` holds its settings. Comment `@coderabbitai review` to ask for a review, or add `@coderabbitai ignore` to the pull request description to skip it.
+
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md) to report a bug or send a change, and [AGENTS.md](AGENTS.md) for the code structure and the data and hooks that must stay compatible. Report security issues as described in [SECURITY.md](SECURITY.md).

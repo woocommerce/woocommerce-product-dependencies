@@ -96,6 +96,14 @@ class WC_Docker_Provision_Manager {
 				'_tied_products'   => array( $membership ),
 			)
 		);
+		self::add_product(
+			'Course Workshop',
+			array(
+				'_dependency_selection_type' => 'category_ids',
+				'_dependency_type'           => (string) WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER,
+				'_tied_categories'           => array( $courses['term_id'] ),
+			)
+		);
 
 		WP_CLI::success( 'Provision done.' );
 	}

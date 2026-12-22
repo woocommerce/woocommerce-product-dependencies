@@ -8,6 +8,8 @@ const purchaseError =
 	/.Members Event. is only available in combination with .Membership.\. To purchase this product, please add .Membership. to your cart\./;
 const ownershipError =
 	/Access to .Alumni Event. is restricted to customers who have previously purchased .Membership.\./;
+const categoryError =
+	/.Course Workshop. requires purchasing a product from the .Courses. category\. If you have previously purchased a product from the .Courses. category, please log in to verify ownership and try again\./;
 
 test( 'a customer without the required product is refused and sees why', async ( {
 	storefront: store,
@@ -55,6 +57,31 @@ test( 'a customer who bought the required product before can check out', async (
 	await store.expectCart( [ 'Alumni Event' ] );
 	await store.openCheckout();
 	await store.fillCheckout( email );
+	await store.submitOrder();
+	await store.expectOrderReceived();
+} );
+
+test( 'a product from the required category unlocks checkout', async ( {
+	storefront: store,
+} ) => {
+	await store.addFromProductPage( 'course-workshop' );
+	await store.expectError( categoryError );
+	await store.expectCart( [] );
+
+	await store.addFromProductPage( 'beginner-course' );
+	await store.expectCart( [ 'Beginner Course' ] );
+	await store.addFromProductPage( 'course-workshop' );
+	await store.expectCart( [ 'Beginner Course', 'Course Workshop' ] );
+
+	await store.openCheckout();
+	await store.fillCheckout();
+	await store.removeInAnotherTab( 'Beginner Course' );
+	await store.expectOrderRefused( categoryError );
+	await store.expectCart( [ 'Course Workshop' ] );
+
+	await store.addFromProductPage( 'beginner-course' );
+	await store.openCheckout();
+	await store.fillCheckout();
 	await store.submitOrder();
 	await store.expectOrderReceived();
 } );

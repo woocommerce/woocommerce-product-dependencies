@@ -174,6 +174,67 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Every product in a required category counts, not only the newest ones that fit on a page of posts.
+	 */
+	public function test_past_order_of_oldest_product_in_large_category() {
+		$category = $this->create_category();
+		$oldest   = $this->create_product( array( $category ) );
+		$oldest->set_date_created( '2020-01-01' );
+		$oldest->save();
+		$product = $this->create_product_requiring_categories( WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP, array( $category ) );
+		$owner   = $this->create_customer();
+		$this->create_order( $oldest, array( 'customer_id' => $owner ) );
+		update_option( 'posts_per_page', 2 );
+
+		$this->create_product( array( $category ) );
+		$this->create_product( array( $category ) );
+
+		wp_set_current_user( $owner );
+		$this->assertTrue( $this->can_buy( $product ) );
+
+		wp_set_current_user( $this->create_customer() );
+		$this->assertFalse( $this->can_buy( $product ) );
+	}
+
+	/**
+	 * A past order still counts for a required category after the product is no longer published, as it does for a required product.
+	 *
+	 * @testWith ["draft"]
+	 *           ["pending"]
+	 *           ["private"]
+	 *           ["trash"]
+	 *           ["pd-archived"]
+	 *
+	 * @param string $status Status of the purchased product.
+	 */
+	public function test_past_order_of_unpublished_product( $status ) {
+		register_post_status( 'pd-archived' );
+		$category  = $this->create_category();
+		$purchased = $this->create_product( array( $category ) );
+		$owner     = $this->create_customer();
+		$products  = array(
+			'by product'  => $this->create_product_requiring_products( WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP, array( $purchased->get_id() ) ),
+			'by category' => $this->create_product_requiring_categories( WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP, array( $category ) ),
+		);
+		$this->create_order( $purchased, array( 'customer_id' => $owner ) );
+		wp_update_post(
+			array(
+				'ID'          => $purchased->get_id(),
+				'post_status' => $status,
+			)
+		);
+		$this->assertSame( $status, get_post_status( $purchased->get_id() ) );
+
+		foreach ( $products as $label => $product ) {
+			wp_set_current_user( $owner );
+			$this->assertTrue( $this->can_buy( $product ), "Owner, $label" );
+
+			wp_set_current_user( $this->create_customer() );
+			$this->assertFalse( $this->can_buy( $product ), "Customer who bought nothing, $label" );
+		}
+	}
+
+	/**
 	 * One product that is in all required categories meets the whole rule, in the cart and in past orders.
 	 */
 	public function test_one_product_in_all_required_categories() {

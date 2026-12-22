@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Category rules now also count past purchases of products that are no longer published, as product rules already do. More customers can buy the restricted products.

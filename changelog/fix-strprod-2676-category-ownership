@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Fixed past purchases not counting when a required category has more than 10 products. Only the newest products in the category were checked.

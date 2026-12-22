@@ -1,4 +1,4 @@
 Significance: patch
 Type: fix
 
-Fixed a fatal error on PHP 8 when the saved required products or categories are not a list, and escaped names in the product settings.
+Fixed a fatal error on PHP 8 when the saved required products or categories are not a list, and escaped names in the product settings. A list saved as text, such as 12,34, was ignored on PHP 7.4 and now restricts the product.

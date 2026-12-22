@@ -613,9 +613,11 @@ class WC_Product_Dependencies {
 
 		$query_results = new WP_Query(
 			array(
-				'post_type' => array( 'product', 'product_variation' ),
-				'fields'    => 'ids',
-				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Only this query finds products by category.
+				'post_type'      => array( 'product', 'product_variation' ),
+				'fields'         => 'ids',
+				'post_status'    => get_post_stati(), // A past order counts even if the product is no longer published.
+				'posts_per_page' => -1,
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Only this query finds products by category.
 					array(
 						'taxonomy' => 'product_cat',
 						'field'    => 'term_id',

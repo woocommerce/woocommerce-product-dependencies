@@ -153,6 +153,9 @@ class WC_Product_Dependencies {
 		// Declare HPOS compatibility.
 		add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
 
+		// Declare compatibility with the cart and checkout blocks.
+		add_action( 'before_woocommerce_init', array( $this, 'declare_blocks_compatibility' ) );
+
 		// Validate add-to-cart action.
 		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'add_to_cart_validation' ), 10, 3 );
 
@@ -231,6 +234,22 @@ class WC_Product_Dependencies {
 		}
 
 		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', plugin_basename( __FILE__ ), true );
+	}
+
+	/**
+	 * Declare compatibility with the cart and checkout blocks.
+	 *
+	 * @since x.x.x
+	 *
+	 * @return void
+	 */
+	public function declare_blocks_compatibility() {
+
+		if ( ! class_exists( 'Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			return;
+		}
+
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', plugin_basename( __FILE__ ), true );
 	}
 
 	/**

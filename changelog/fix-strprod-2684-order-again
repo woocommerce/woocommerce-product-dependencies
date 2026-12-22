@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Fixed "Order again" leaving out a product that depends on another product from the same order.

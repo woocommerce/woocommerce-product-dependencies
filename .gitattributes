@@ -21,6 +21,9 @@ composer.json export-ignore
 composer.lock export-ignore
 exclude.lst export-ignore
 package.json export-ignore
+phpstan-baseline.neon export-ignore
+phpstan-tooling-neon.php export-ignore
+phpstan.neon.dist export-ignore
 pnpm-lock.yaml export-ignore
 pnpm-workspace.yaml export-ignore
 webpack.config.js export-ignore

@@ -1,0 +1,6 @@
+[files]
+extend-exclude = ["languages/", "*.min.js", "*.min.css", "pnpm-lock.yaml", "composer.lock", "phpstan-baseline.neon", "changelog.txt", "phpcs.baseline", "phpcs*.baseline", "vendor/", "node_modules/", "build/", "assets/dist/"]
+
+[default.extend-words]
+# Automattic is the correct spelling of the company name (Automattic Inc.).
+Automattic = "Automattic"

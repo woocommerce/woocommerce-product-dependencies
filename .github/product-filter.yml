@@ -1,0 +1,15 @@
+# Data for the shared plugin-pr-ci.yml workflow, read from this checkout (dorny/paths-filter, picomatch globs).
+# A file must match EVERY pattern to count as a product change.
+product:
+  # Anything that can affect the build or browser behavior:
+  # everything except PHPUnit tests, docs, and tooling config.
+  - '**'
+  - '!tests/phpunit/**'
+  - '!phpunit.xml*'
+  - '!bin/install.sh'
+  - '!**/*.md'
+  - '!.markdownlintignore'
+  - '!changelog.txt'
+  - '!changelog/**'
+  - '!.editorconfig'
+  - '!.husky/**'

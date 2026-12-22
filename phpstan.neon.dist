@@ -1,0 +1,14 @@
+includes:
+    - phpstan-tooling-neon.php
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    phpVersion: 70400
+    paths:
+        - woocommerce-product-dependencies.php
+        - class-wc-pd-core-compatibility.php
+        - class-wc-pd-helpers.php
+    scanFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php

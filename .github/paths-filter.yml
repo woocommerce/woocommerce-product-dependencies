@@ -1,0 +1,33 @@
+# Data for the shared plugin-pr-ci.yml workflow, read from this checkout (dorny/paths-filter, picomatch globs).
+# A file that matches any pattern of a category marks that category as changed.
+php:
+  - '**/*.php'
+  - 'composer.json'
+  - 'composer.lock'
+  - 'phpcs*.xml*'
+  - 'phpcs.baseline'
+  - 'phpstan*.neon*'
+  - 'phpunit.xml*'
+  - 'tools/i18n.xml'
+  - 'bin/hooks/php-*.sh'
+  # config.woo in package.json declares the PHP lint and PHPUnit legs.
+  - 'package.json'
+  # The PHP-only CI jobs use these launchers to run the published package.
+  - 'bin/extension-tooling.sh'
+  - 'bin/install.sh'
+  - 'bin/woo-config.sh'
+frontend:
+  - '**/*.{js,jsx,ts,tsx,mjs,cjs,scss,css}'
+  - 'package.json'
+  - 'pnpm-lock.yaml'
+  - 'pnpm-workspace.yaml'
+  - '.nvmrc'
+  - '.npmpackagejsonlintrc.json'
+docs:
+  - '**/*.md'
+  - '.markdownlint*'
+  - 'package.json'
+  - 'pnpm-lock.yaml'
+  - 'pnpm-workspace.yaml'
+workflows:
+  - '.github/**'

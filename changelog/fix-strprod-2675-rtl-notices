@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+Fixed the order of required products and categories in notices in right-to-left languages.

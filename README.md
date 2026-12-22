@@ -52,3 +52,16 @@ Edit the admin script in `src/js/`. `assets/` is generated and not committed, so
 `@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md) to report a bug or send a change, and [AGENTS.md](AGENTS.md) for the code structure and the data and hooks that must stay compatible. Report security issues as described in [SECURITY.md](SECURITY.md).
+
+### PHP tests
+
+PHPUnit runs the plugin with real WordPress and WooCommerce. Install both with an empty MySQL database. The installer needs Subversion and the `mysql` client, and it **drops and recreates the database you name**. Then run the suite:
+
+```bash
+bash bin/install.sh <db-name> <db-user> <db-pass> [db-host] [wp-version] [wc-version]
+pnpm run test:php                                 # Orders stored as posts
+WC_PD_TEST_ORDER_STORAGE=hpos pnpm run test:php   # Orders in HPOS tables, sync off
+pnpm run test:php:isolated                        # Tooling tests, no WordPress needed
+```
+
+The installer uses `/tmp/wordpress`, `/tmp/wordpress-tests-lib` and `/tmp/woocommerce`. To use other directories, set `WP_CORE_DIR`, `WP_TESTS_DIR` and `WC_CORE_DIR` for both commands. Arguments after the script name go to PHPUnit, for example `pnpm run test:php --filter ownership`.

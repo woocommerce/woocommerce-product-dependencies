@@ -1,0 +1,29 @@
+{
+	"package": "woocommerce-product-dependencies/e2e",
+	"package_type": "test",
+	"test_type": "e2e",
+	"requires": {
+		"plugins": [
+			"woocommerce"
+		],
+		"themes": [
+			"twentytwentyfive"
+		]
+	},
+	"test": {
+		"phases": {
+			"globalSetup": [
+				"host: chmod +x ./shim/pnpm",
+				"host: bash ./support/prepare-fixtures.sh",
+				"./setup.sh"
+			],
+			"run": [
+				"host: bash ./run.sh"
+			]
+		},
+		"results": {
+			"ctrf-json": "./results/ctrf.json",
+			"blob-dir": "./results/blob"
+		}
+	}
+}

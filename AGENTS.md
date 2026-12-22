@@ -18,6 +18,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `tests/_support/docker/bin/` | Seed scripts for the development site. |
 | `tests/_support/docker/mu-plugins/` | Seeds the browser test site and switches it between classic and block checkout. |
 | `tests/e2e/` | Playwright specs, fixture and configuration. |
+| `tests/qit/` | Packages the browser tests for QIT. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
 | `tests/unit/`, `tests/isolated/` | PHPUnit tests with WordPress and WooCommerce, and tooling tests that need only Composer. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
@@ -109,6 +110,7 @@ pnpm run wp-env:e2e destroy            # Remove the site and its data
 - The `legacy` project uses the classic cart and checkout with Storefront, and `blocks` uses the block versions with Twenty Twenty-Five. `warnings` runs last and fails if the plugin logged a PHP warning.
 - The specs cover the Dependencies tab, refused products, both ways to meet a dependency, and a required product removed before checkout. Keep the suite small; rule combinations belong in PHPUnit.
 - `provision.php` in `tests/_support/docker/mu-plugins/` adds the products the specs use. Reset the site after you edit it.
+- [`tests/qit`](tests/qit/README.md) runs the same specs on a QIT site. `config.woo.capabilities.qit` stays off until the plugin is registered in QIT and the repository has the QIT secrets, because the scheduled QIT runs would fail.
 
 ### PHP tests
 

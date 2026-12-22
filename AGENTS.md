@@ -54,7 +54,7 @@ pnpm run test         # test:php, test:php:isolated and test:build (build first)
 - `check:php` checks PHP syntax and coding standards. `check:js` checks `package.json` and runs ESLint with Prettier; warnings fail it, and `pnpm run lint:js:fix` fixes what it can. `lint:md:docs` checks Markdown.
 - PHPCS has no old findings left: `phpcs.baseline` is empty, and stays only because the shared scripts read it. Fix new findings instead of adding to it. `pnpm run lint:php` lists findings and `pnpm run lint:php:fix` fixes what it can.
 - `pnpm run phpcompat` builds the ZIP and checks it against PHP 7.4 to 8.5 with `phpcs-compat.xml.dist`. CI does the same.
-- CI runs Plugin Check on the ZIP, with warnings on. `config.woo.pluginCheck.ignoreCodes` hides findings that we accept, new ones included, so keep it short. The `trademarked_term` and `PrefixAllGlobals` codes stay: the plugin and hook names must not change. `load_plugin_textdomainFound` stays while the minimum WordPress version doesn't load the translations in `languages/` by itself.
+- CI runs Plugin Check on the ZIP, with warnings on. `config.woo.pluginCheck.ignoreCodes` hides findings that we accept, new ones included, so keep it short. The `trademarked_term` and `PrefixAllGlobals` codes stay: the plugin and hook names must not change.
 - `phpstan-baseline.neon` is empty. Fix new findings instead of adding to it.
 - Pull request CI (`.github/workflows/test-the-build.yml`) runs these checks, builds the ZIP, and checks spelling and workflow syntax. The package job, and the suites added later, run only when the pull request is ready for review, so `Required checks` always fails on a draft. The same workflow posts a "Test the build" comment with a [WordPress Playground preview](tests/playground/README.md) of the ZIP, on drafts too. Keep its name: the preview link contains it.
 - Cron CI (`ci-cron.yml`, Mondays) runs the same checks plus the dependency advisory check. Cron QIT (`ci-cron-qit.yml`, Wednesdays) runs QIT on the pre-release versions, and skips while `config.woo.capabilities.qit` is off. The Test Runner (`manual-ci.yml`) runs chosen suites on chosen versions. WooCommerce Core's pre-release test script starts it by file name, so keep its name, inputs and options.
@@ -216,7 +216,7 @@ Unknown selection types and dependency types also fall back to these defaults. T
 
 - The global function `WC_Product_Dependencies()` and `$GLOBALS['woocommerce_restricted_access']`, kept for code written for 1.0. Both hold the single `WC_Product_Dependencies` instance, and both exist as soon as the plugin file loads.
 - The `WC_Product_Dependencies`, `WC_PD_Helpers` and `WC_PD_Core_Compatibility` classes: their public and protected members, including the `DEPENDENCY_TYPE_*` constants and the public `$version`. Other code can call `evaluate_dependencies()` with a product or an ID, and unhook the callbacks through the instance, so keep the callback names and priorities.
-- `process_meta()`, `dependencies_product_data_panel_tab()` and the deprecated `woo_tied_evaluate_access()` have no caller in this plugin, but they are public.
+- `init()`, `process_meta()`, `dependencies_product_data_panel_tab()` and the deprecated `woo_tied_evaluate_access()` have no caller in this plugin, but they are public.
 
 **Admin surface.** The `wc-pd-writepanels` script handle, the `dependencies` product data tab with its `tied_products_data` panel, and the field names `tied_products`, `tied_categories`, `product_dependencies_dropdown`, `dependency_type` and `dependency_notice`.
 

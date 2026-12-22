@@ -219,7 +219,7 @@ msgstr "Buscar produtos&hellip;"
 
 #: woocommerce-product-dependencies.php:804
 msgid "Select categories"
-msgstr "Buscar caategorías"
+msgstr "Selecciona categorías"
 
 #: woocommerce-product-dependencies.php:861
 msgid "Select product categories&hellip;"

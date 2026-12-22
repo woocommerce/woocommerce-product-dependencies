@@ -272,6 +272,40 @@ class WC_PD_Notices_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Right-to-left languages keep the order of the required products and categories. The browser lays out the text.
+	 *
+	 * @testWith ["product_ids"]
+	 *           ["category_ids"]
+	 *
+	 * @param string $selection_type Either `product_ids` or `category_ids`.
+	 */
+	public function test_requirements_keep_their_order_in_rtl_languages( $selection_type ) {
+		global $wp_locale;
+
+		$ids = array();
+		foreach ( array( 'Item A', 'Item B', 'Item C' ) as $name ) {
+			$ids[] = 'product_ids' === $selection_type ? $this->create_product( $name )->get_id() : $this->factory->term->create(
+				array(
+					'taxonomy' => 'product_cat',
+					'name'     => $name,
+				)
+			);
+		}
+		$product   = $this->create_dependent_product( WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, $selection_type, $ids );
+		$direction = $wp_locale->text_direction;
+
+		$wp_locale->text_direction = 'rtl';
+		try {
+			$this->assertTrue( is_rtl() );
+			$notices = $this->get_blocked_notices( $product );
+		} finally {
+			$wp_locale->text_direction = $direction;
+		}
+
+		$this->assertStringContainsString( '&quot;Item A&quot;, &quot;Item B&quot; or &quot;Item C&quot;', wp_strip_all_tags( $notices[0] ) );
+	}
+
+	/**
 	 * Create the product that is blocked.
 	 *
 	 * @param int    $type           Dependency type.

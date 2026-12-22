@@ -4,7 +4,10 @@ product:
   # Anything that can affect the build or browser behavior:
   # everything except PHPUnit tests, docs, and tooling config.
   - '**'
-  - '!tests/phpunit/**'
+  - '!tests/unit/**'
+  - '!tests/isolated/**'
+  - '!tests/framework/**'
+  - '!tests/bootstrap.php'
   - '!phpunit.xml*'
   - '!bin/install.sh'
   - '!**/*.md'

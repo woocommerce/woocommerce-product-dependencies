@@ -33,7 +33,16 @@
             "@lint:php:syntax"
         ],
         "phpstan": "bash bin/extension-tooling.sh phpstan analyse --configuration=phpstan.neon.dist --no-progress --memory-limit=2G",
-        "lint:phpstan:baseline:update": "@phpstan --generate-baseline=phpstan-baseline.neon --allow-empty-baseline"
+        "lint:phpstan:baseline:update": "@phpstan --generate-baseline=phpstan-baseline.neon --allow-empty-baseline",
+        "test:php:unit": "@test:php",
+        "test:php": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit -c phpunit.xml.dist --fail-on-empty-test-suite"
+        ],
+        "test:php:isolated": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit -c tests/isolated/phpunit.xml.dist --fail-on-empty-test-suite"
+        ]
     },
     "config": {
         "platform": {

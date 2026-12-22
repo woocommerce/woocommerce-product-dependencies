@@ -8,6 +8,7 @@ php:
   - 'phpcs.baseline'
   - 'phpstan*.neon*'
   - 'phpunit.xml*'
+  - 'tests/isolated/**'
   - 'tools/i18n.xml'
   - 'bin/hooks/php-*.sh'
   # config.woo in package.json declares the PHP lint and PHPUnit legs.

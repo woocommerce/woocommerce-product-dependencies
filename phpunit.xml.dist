@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="./tests/bootstrap.php" backupGlobals="false"
+         colors="true" defaultTestSuite="unit" convertErrorsToExceptions="true" convertNoticesToExceptions="true"
+         convertWarningsToExceptions="true" convertDeprecationsToExceptions="true"
+         failOnRisky="true" failOnWarning="true" failOnEmptyTestSuite="true"
+         beStrictAboutTestsThatDoNotTestAnything="true" beStrictAboutOutputDuringTests="true"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
+    <coverage includeUncoveredFiles="true">
+        <include>
+            <file>./class-wc-pd-core-compatibility.php</file>
+            <file>./class-wc-pd-helpers.php</file>
+            <file>./woocommerce-product-dependencies.php</file>
+        </include>
+    </coverage>
+    <testsuites>
+        <testsuite name="unit">
+            <directory prefix="test-" suffix=".php">./tests/unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

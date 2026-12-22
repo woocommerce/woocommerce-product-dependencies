@@ -35,6 +35,8 @@ Thumbs.db
 /wc-apidocs/
 
 # Unit tests
+.phpunit.result.cache
+/coverage/
 /tests/coverage/
 /tests/_output/*
 !/tests/_output/.gitkeep

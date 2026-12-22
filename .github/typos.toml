@@ -4,3 +4,7 @@ extend-exclude = ["languages/", "*.min.js", "*.min.css", "pnpm-lock.yaml", "comp
 [default.extend-words]
 # Automattic is the correct spelling of the company name (Automattic Inc.).
 Automattic = "Automattic"
+
+[default.extend-identifiers]
+# WooCommerce core post type of the placeholder posts for HPOS orders.
+shop_order_placehold = "shop_order_placehold"

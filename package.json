@@ -59,6 +59,7 @@
 				]
 			},
 			"phpunit": {
+				"phpInput": "replace",
 				"legs": [
 					{
 						"php": "7.4",

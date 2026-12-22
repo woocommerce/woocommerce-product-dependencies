@@ -1,0 +1,83 @@
+name: Test Runner
+
+# WooCommerce core dispatches this workflow by file name with `wc-version`, `wp-version`,
+# `php-version` and the `qit-tests` option "WooCommerce Pre-Release Tests (includes Activation,
+# WooCommerce E2E and API tests)". Keep those names and that option.
+on:
+  workflow_dispatch:
+    inputs:
+      wp-version:
+        description: 'WordPress Version to be tested: `latest` or a specific version number.'
+        type: string
+        default: 'latest'
+      wc-version:
+        description: 'WooCommerce Version to be tested: `latest`, `nightly` or a specific version number.'
+        type: string
+        default: 'latest'
+      php-version:
+        description: 'PHP version. Default is `8.4`.'
+        type: string
+        default: '8.4'
+      extension-tests:
+        description: 'Extension Tests'
+        type: choice
+        default: 'All'
+        options:
+          - 'E2E Tests'
+          - 'Unit Tests'
+          - 'Plugin Check'
+          - 'All'
+          - 'None'
+      qit-tests:
+        description: 'QIT Tests (skipped for plugins without QIT)'
+        type: choice
+        options:
+          - 'WooCommerce Pre-Release Tests (includes Activation, WooCommerce E2E and API tests)'
+          - 'Code Quality Checks (includes Security, Validation, Malware, and PHP Compatibility tests)'
+          - 'Activation'
+          - 'Security'
+          - 'Validation'
+          - 'Malware'
+          - 'PHP Compatibility'
+          - 'PHPStan'
+          - 'WooCommerce E2E and API tests'
+          - 'Plugin Checks (for dotOrg metadata)'
+          - 'REST fuzzing'
+          - 'None'
+      qit-wait:
+        description: 'Wait for QIT? Requires additional time for the QIT tests to complete within GHA.'
+        type: boolean
+        default: true
+      options:
+        description: 'QIT Additional options for `qit` command, like `--optional_features=hpos`.'
+        type: string
+        default: ''
+
+run-name: Tests with WP-${{ inputs.wp-version }} - WC-${{ inputs.wc-version }} - PHP ${{ inputs.php-version }} - Tests ${{ inputs.extension-tests }} - QIT ${{ inputs.qit-tests }}
+
+permissions:
+  contents: read
+
+jobs:
+
+    # PHPUnit and the integration suite, the production ZIP, Plugin Check, QIT and E2E on the
+    # requested versions.
+    tests:
+        name: Tests
+        permissions:
+          contents: read
+          actions: read
+        uses: woocommerce/.github/.github/workflows/plugin-test-runner.yml@1535e14bc4c08280297770f428672f935eea68ca # shared @ 2026-12-16
+        with:
+          wp-version: ${{ inputs.wp-version }}
+          wc-version: ${{ inputs.wc-version }}
+          php-version: ${{ inputs.php-version }}
+          extension-tests: ${{ inputs.extension-tests }}
+          qit-tests: ${{ inputs.qit-tests }}
+          qit-wait: ${{ inputs.qit-wait }}
+          options: ${{ inputs.options }}
+          slack-channel: '#team-somewherewarm-ci'
+        secrets:
+          ORG_PARTNER_USER: ${{ secrets.ORG_PARTNER_USER }}
+          ORG_PARTNER_SECRET: ${{ secrets.ORG_PARTNER_SECRET }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

@@ -1,0 +1,4 @@
+Significance: patch
+Type: tweak
+
+Show the fields in the Dependencies tab like other WooCommerce product fields, with a label for each field and help text for the dependency types.

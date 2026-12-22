@@ -80,7 +80,18 @@ class WC_PD_Admin {
 		$selection_type    = $plugin->get_dependency_selection_type( $product_object );
 		$dependency_notice = $plugin->get_dependency_notice( $product_object );
 
-		$product_id_options = array();
+		$product_options  = array();
+		$category_options = array();
+
+		foreach ( $tied_products as $item_id ) {
+
+			$title = WC_PD_Helpers::get_product_title( $item_id );
+
+			if ( $title ) {
+				$product_options[ $item_id ] = wp_strip_all_tags( $title );
+			}
+		}
+
 		$product_categories = (array) get_terms(
 			array(
 				'taxonomy' => 'product_cat',
@@ -88,22 +99,17 @@ class WC_PD_Admin {
 			)
 		);
 
-		if ( $tied_products ) {
-			foreach ( $tied_products as $item_id ) {
-
-				$title = WC_PD_Helpers::get_product_title( $item_id );
-
-				if ( $title ) {
-					$product_id_options[ $item_id ] = $title;
-				}
-			}
+		foreach ( $product_categories as $product_category ) {
+			$category_options[ $product_category->term_id ] = $product_category->name;
 		}
 
+		// Select2 needs an inline width. Use the same one as the WooCommerce "Upsells" field.
+		$width = 'width: 55%;';
+
 		?>
-		<div id="tied_products_data" class="panel woocommerce_options_panel wc-metaboxes-wrapper">
-
-			<?php
-
+		<div id="tied_products_data" class="panel woocommerce_options_panel wc-metaboxes-wrapper hidden">
+			<div class="options_group">
+				<?php
 				woocommerce_wp_select(
 					array(
 						'id'      => 'product_dependencies_dropdown',
@@ -115,63 +121,75 @@ class WC_PD_Admin {
 						'value'   => $selection_type,
 					)
 				);
-			?>
-
-			<label>
-				<?php esc_html_e( 'Product dependencies', 'woocommerce-product-dependencies' ); ?>
-			</label>
-
-			<div id="product_ids_dependencies_choice" class="form-field">
-				<p class="form-field">
-					<select id="tied_products" name="tied_products[]" class="wc-product-search" multiple="multiple" style="width: 80%;" data-limit="500" data-action="woocommerce_json_search_products_and_variations" data-placeholder="<?php esc_attr_e( 'Search for products and variations&hellip;', 'woocommerce-product-dependencies' ); ?>">
-						<?php
-						foreach ( $product_id_options as $product_id => $product_name ) {
-							echo '<option value="' . esc_attr( $product_id ) . '" selected="selected">' . esc_html( wp_strip_all_tags( $product_name ) ) . '</option>';
-						}
-						?>
-					</select>
+				?>
+				<div id="product_ids_dependencies_choice">
 					<?php
-
-					echo wc_help_tip( __( 'Restrict product access based on the ownership or purchase of <strong>any</strong> product or variation added to this list.', 'woocommerce-product-dependencies' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_help_tip() escapes the text.
-
+					woocommerce_wp_select(
+						array(
+							'id'                => 'tied_products',
+							'name'              => 'tied_products[]',
+							'class'             => 'wc-product-search',
+							'style'             => $width,
+							'label'             => __( 'Required products', 'woocommerce-product-dependencies' ),
+							'description'       => __( 'Restrict product access based on the ownership or purchase of <strong>any</strong> product or variation added to this list.', 'woocommerce-product-dependencies' ),
+							'desc_tip'          => true,
+							'options'           => $product_options,
+							'value'             => array_keys( $product_options ),
+							'custom_attributes' => array(
+								'multiple'         => 'multiple',
+								'data-limit'       => '500',
+								'data-action'      => 'woocommerce_json_search_products_and_variations',
+								'data-placeholder' => __( 'Search for products and variations&hellip;', 'woocommerce-product-dependencies' ),
+							),
+						)
+					);
 					?>
-				</p>
+				</div>
+				<div id="category_ids_dependencies_choice">
+					<?php
+					woocommerce_wp_select(
+						array(
+							'id'                => 'tied_categories',
+							'name'              => 'tied_categories[]',
+							'class'             => 'multiselect wc-enhanced-select',
+							'style'             => $width,
+							'label'             => __( 'Required categories', 'woocommerce-product-dependencies' ),
+							'options'           => $category_options,
+							'value'             => array_map( 'intval', $tied_categories ),
+							'custom_attributes' => array(
+								'multiple'         => 'multiple',
+								'data-placeholder' => __( 'Select product categories&hellip;', 'woocommerce-product-dependencies' ),
+							),
+						)
+					);
+					?>
+				</div>
+				<?php
+				woocommerce_wp_select(
+					array(
+						'id'          => 'dependency_type',
+						'label'       => __( 'Dependency type', 'woocommerce-product-dependencies' ),
+						'description' => __( '<strong>Ownership</strong>: the customer bought a required item before. <strong>Purchase</strong>: a required item is in the cart. <strong>Either</strong>: one of the two is enough.', 'woocommerce-product-dependencies' ),
+						'desc_tip'    => true,
+						'options'     => array(
+							WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP => __( 'Ownership', 'woocommerce-product-dependencies' ),
+							WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE  => __( 'Purchase', 'woocommerce-product-dependencies' ),
+							WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER    => __( 'Either', 'woocommerce-product-dependencies' ),
+						),
+						'value'       => $dependency_type,
+					)
+				);
+				woocommerce_wp_textarea_input(
+					array(
+						'id'          => 'dependency_notice',
+						'value'       => $dependency_notice,
+						'label'       => __( 'Custom notice', 'woocommerce-product-dependencies' ),
+						'description' => __( 'Notice to display instead of the default one.', 'woocommerce-product-dependencies' ),
+						'desc_tip'    => true,
+					)
+				);
+				?>
 			</div>
-
-			<div id="category_ids_dependencies_choice" class="form-field" >
-				<p class="form-field">
-					<select id="tied_categories" name="tied_categories[]" style="width: 50%" class="multiselect wc-enhanced-select" multiple="multiple" data-placeholder="<?php esc_attr_e( 'Select product categories&hellip;', 'woocommerce-product-dependencies' ); ?>">
-						<?php
-						foreach ( $product_categories as $product_category ) {
-							echo '<option value="' . esc_attr( $product_category->term_id ) . '" ' . selected( in_array( $product_category->term_id, array_map( 'intval', $tied_categories ), true ), true, false ) . '>' . esc_html( $product_category->name ) . '</option>';
-						}
-						?>
-					</select>
-				</p>
-			</div>
-
-			<div class="form-field">
-				<p class="form-field">
-					<label><?php esc_html_e( 'Dependency type', 'woocommerce-product-dependencies' ); ?>
-					</label>
-					<select name="dependency_type" id="dependency_type" style="min-width:150px;">
-						<option value="1" <?php selected( $dependency_type, WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP ); ?>><?php esc_html_e( 'Ownership', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="2" <?php selected( $dependency_type, WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE ); ?>><?php esc_html_e( 'Purchase', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="3" <?php selected( $dependency_type, WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER ); ?>><?php esc_html_e( 'Either', 'woocommerce-product-dependencies' ); ?></option>
-					</select>
-				</p>
-			</div>
-			<?php
-			woocommerce_wp_textarea_input(
-				array(
-					'id'          => 'dependency_notice',
-					'value'       => $dependency_notice,
-					'label'       => __( 'Custom notice', 'woocommerce-product-dependencies' ),
-					'description' => __( 'Notice to display instead of the default one.', 'woocommerce-product-dependencies' ),
-					'desc_tip'    => true,
-				)
-			);
-			?>
 		</div>
 		<?php
 	}

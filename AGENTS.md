@@ -14,7 +14,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `class-wc-pd-helpers.php` | `WC_PD_Helpers`: builds the product and category names shown in notices and the Dependencies tab. |
 | `class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
 | `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
-| `languages/` | Committed POT file and Galician translation. |
+| `languages/` | Committed Galician translation. `pnpm run build` generates the POT file, which is not committed. |
 | `tests/_support/docker/bin/` | Seed scripts for the development site. |
 | `readme.txt` | WordPress.org listing. Releases add their changelog entries to it. |
 | `changelog/` | Pending change files that Jetpack Changelogger compiles into `changelog.txt`. |
@@ -35,7 +35,8 @@ Pass tool arguments to individual scripts, such as `pnpm run lint:php:syntax`.
 nvm use
 pnpm install --frozen-lockfile   # Also installs the pre-commit hook
 composer install
-pnpm run build        # Copy and minify the admin script into assets/
+pnpm run build        # Build the admin script, check text domains and generate the POT file
+pnpm run build:zip    # Build, then package deploy/woocommerce-product-dependencies.zip
 pnpm run watch:build  # Rebuild the admin script on change
 pnpm run lint         # check:php, check:js and lint:md:docs
 pnpm run test         # Tests of the asset build and the shared tooling launcher
@@ -43,6 +44,8 @@ pnpm run test         # Tests of the asset build and the shared tooling launcher
 
 - `check:php` checks PHP syntax and `check:js` checks `package.json`. `lint:md:docs` checks Markdown.
 - `pnpm run audit:npm` and `pnpm run audit:composer` check the locked dependencies for high and critical advisories.
+- The build needs WP-CLI 2.12.0 on `PATH` for the POT file, and `build:zip` needs `zip`. `pnpm run build:webpack` builds only the admin script.
+- `exclude.lst` lists the paths that stay out of the ZIP, one `zip -x` wildcard per line. Add every new development file or folder at the root to it, and check the ZIP contents.
 - Edit `src/js/wc-pd-writepanels.js` and run the build; don't edit files in `assets/`. A checkout has no admin script until you build it. The site loads the minified file unless `SCRIPT_DEBUG` is on.
 - There are no PHPUnit or browser tests yet. Test behavior changes on the [development site](#wp-env), and say what you tested.
 
@@ -128,7 +131,7 @@ New admin screens and changes to existing ones follow the WordPress Design Syste
 
 The scripts in `bin/` and the caller workflows in `.github/workflows/` are shared across the extension repositories. Keep them in sync with the other callers. The following vary by extension.
 
-- `package.json` `config.woo`. The [packaged schema](https://github.com/woocommerce/woocommerce/blob/ab5dbabc83be66f4e1c338c0c240a348ad2f8dcb/packages/js/extension-tooling/bin/woo-config.schema.json) documents every key. Run `bash bin/woo-config.sh` to validate the configuration and print it with defaults applied. Here it holds the capabilities, the version string in `versionPatterns`, and the WordPress.org release target with its `readme.txt` changelog. Turn a capability on together with the suite it runs.
+- `package.json` `config.woo`. The [packaged schema](https://github.com/woocommerce/woocommerce/blob/ab5dbabc83be66f4e1c338c0c240a348ad2f8dcb/packages/js/extension-tooling/bin/woo-config.schema.json) documents every key. Run `bash bin/woo-config.sh` to validate the configuration and print it with defaults applied. Here it holds the PHP range the ZIP is checked against, the paths the POT build skips, the capabilities, the version string in `versionPatterns`, and the WordPress.org release target with its `readme.txt` changelog. Turn a capability on together with the suite it runs.
 - The version number appears in the plugin header, the `$version` property of `WC_Product_Dependencies`, `package.json` and the `Stable tag` in `readme.txt`. The release tools bump them, so don't change them by hand.
 - When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too.
 

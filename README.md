@@ -21,13 +21,14 @@ Features:
 
 ## Development
 
-Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2.
+Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2. Put WP-CLI 2.12.0 on `PATH` to generate the translation template, and install `zip` for packaging.
 
 ```bash
 nvm use
 pnpm install --frozen-lockfile
 composer install
-pnpm run build       # Copy and minify the admin script into assets/
+pnpm run build       # Build the admin script and the translation template
+pnpm run build:zip   # Build deploy/woocommerce-product-dependencies.zip
 pnpm run lint        # PHP syntax, package.json and Markdown checks
 pnpm run test:build  # Check the asset build and the shared tooling version and checksum
 ```

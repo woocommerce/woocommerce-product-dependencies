@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<ruleset name="Translation text domains">
+	<description>Check missing, dynamic and incorrect translation domains.</description>
+	<file>..</file>
+	<arg name="extensions" value="php"/>
+	<arg name="ignore-annotations"/>
+	<exclude-pattern type="relative">^deploy/*</exclude-pattern>
+	<exclude-pattern type="relative">^node_modules/*</exclude-pattern>
+	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
+	<exclude-pattern type="relative">^tests/*</exclude-pattern>
+	<rule ref="WordPress.WP.I18n">
+		<severity>0</severity>
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="woocommerce"/>
+				<element value="woocommerce-product-dependencies"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.WP.I18n.MissingArgDomain"><severity>5</severity></rule>
+	<rule ref="WordPress.WP.I18n.NonSingularStringLiteralDomain"><severity>5</severity></rule>
+	<rule ref="WordPress.WP.I18n.InterpolatedVariableDomain"><severity>5</severity></rule>
+	<rule ref="WordPress.WP.I18n.TextDomainMismatch"><severity>5</severity></rule>
+</ruleset>

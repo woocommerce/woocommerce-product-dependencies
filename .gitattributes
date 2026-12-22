@@ -16,8 +16,10 @@ bin export-ignore
 changelog export-ignore
 src export-ignore
 tests export-ignore
+tools export-ignore
 composer.json export-ignore
 composer.lock export-ignore
+exclude.lst export-ignore
 package.json export-ignore
 pnpm-lock.yaml export-ignore
 pnpm-workspace.yaml export-ignore

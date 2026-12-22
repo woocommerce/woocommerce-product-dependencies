@@ -619,6 +619,112 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * "Order again" adds a product together with the required product from the same order.
+	 *
+	 * @testWith ["product_ids"]
+	 *           ["category_ids"]
+	 *
+	 * @param string $selection Whether the rule lists products or categories.
+	 */
+	public function test_order_again_adds_product_with_its_requirement( $selection ) {
+		$category = $this->create_category();
+		$required = $this->create_product( array( $category ) );
+		$product  = $this->restrict_product( $this->create_product(), WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, $selection, array( 'product_ids' === $selection ? $required->get_id() : $category ) );
+
+		// The restricted product comes first, so the required one can't be in the cart yet.
+		$this->order_again( array( $product, $required ) );
+
+		$this->assertSame( array( $product->get_id(), $required->get_id() ), $this->get_product_ids_in_cart() );
+		$this->assertSame( 0, $this->count_cart_errors() );
+	}
+
+	/**
+	 * "Order again" still refuses a product when its required product isn't in the order, or can't be bought any more.
+	 */
+	public function test_order_again_refuses_product_without_its_requirement() {
+		$required = $this->create_product();
+		$product  = $this->create_product_requiring_products( WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, array( $required->get_id() ) );
+
+		$this->order_again( array( $product, $this->create_product() ) );
+		$this->assertNotContains( $product->get_id(), $this->get_product_ids_in_cart(), 'Not in the order' );
+
+		$required->set_stock_status( 'outofstock' );
+		$required->save();
+		$this->order_again( array( $product, $required ) );
+		$this->assertSame( array(), $this->get_product_ids_in_cart(), 'Out of stock' );
+	}
+
+	/**
+	 * A past order in the URL counts only for "Order again", not for other requests or other customers.
+	 */
+	public function test_order_in_url_does_not_replace_requirement() {
+		$required = $this->create_product();
+		$product  = $this->create_product_requiring_products( WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, array( $required->get_id() ) );
+		$order    = $this->order_again( array( $product, $required ) );
+
+		WC()->cart->empty_cart();
+		WC()->cart->add_to_cart( $product->get_id() );
+		$_GET['order_again'] = (string) $order->get_id();
+		$this->assertFalse( $this->can_buy( $product ), 'Without a nonce' );
+
+		$_GET['_wpnonce'] = wp_create_nonce( 'woocommerce-order_again' );
+		$this->assertSame( 1, $this->count_cart_errors(), 'Cart and checkout' );
+
+		wp_set_current_user( $this->create_customer() );
+		$_GET['_wpnonce'] = wp_create_nonce( 'woocommerce-order_again' );
+		$this->assertFalse( $this->can_buy( $product ), 'Order of another customer' );
+	}
+
+	/**
+	 * Complete an order as a new customer, then open its "Order again" link.
+	 *
+	 * @param WC_Product[] $products Products in the order.
+	 * @return WC_Order
+	 * @throws Exception To stop WooCommerce before it exits.
+	 */
+	private function order_again( $products ) {
+		$customer = $this->create_customer();
+		wp_set_current_user( $customer );
+		WC()->cart->empty_cart();
+
+		$order = wc_create_order( array( 'customer_id' => $customer ) );
+		foreach ( $products as $product ) {
+			$order->add_product( $product );
+		}
+		$order->set_status( 'completed' );
+		$order->save();
+
+		$stop = function () {
+			throw new Exception( 'Redirect' );
+		};
+		add_filter( 'wp_redirect', $stop );
+
+		$_GET['order_again'] = (string) $order->get_id();
+		$_GET['_wpnonce']    = wp_create_nonce( 'woocommerce-order_again' );
+
+		try {
+			( new WC_Cart_Session( WC()->cart ) )->get_cart_from_session();
+			$this->fail( 'WooCommerce did not fill the cart.' );
+		} catch ( Exception $e ) {
+			$this->assertSame( 'Redirect', $e->getMessage() );
+		} finally {
+			remove_filter( 'wp_redirect', $stop );
+			unset( $_GET['order_again'], $_GET['_wpnonce'] );
+		}
+
+		return $order;
+	}
+
+	/**
+	 * Get the products in the cart.
+	 *
+	 * @return int[]
+	 */
+	private function get_product_ids_in_cart() {
+		return array_values( wp_list_pluck( WC()->cart->get_cart(), 'product_id' ) );
+	}
+
+	/**
 	 * Send a request to the Store API.
 	 *
 	 * @param string $method HTTP method.

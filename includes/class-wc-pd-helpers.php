@@ -64,7 +64,7 @@ class WC_PD_Helpers {
 
 				$part_to_merge = self::get_part_to_merge_expression( $loop, count( $products ), $relationship );
 
-				/* @phpstan-ignore function.alreadyNarrowedType (WooCommerce 11.1 added the method. The stubs are for a newer version.) */
+				/* @phpstan-ignore function.alreadyNarrowedType (WooCommerce 11.1 added the method. The checks also run on older versions.) */
 				if ( method_exists( $product, 'is_viewable' ) ) {
 					$product_viewable = $product->is_viewable();
 				} else {

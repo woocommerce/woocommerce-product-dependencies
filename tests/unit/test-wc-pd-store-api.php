@@ -62,6 +62,33 @@ class WC_PD_Store_API_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Checkout refuses two restricted products in a child category after the product that met their rule is removed.
+	 */
+	public function test_checkout_refuses_restricted_products_in_child_category() {
+		$parent  = $this->factory->term->create( array( 'taxonomy' => 'product_cat' ) );
+		$child   = $this->factory->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'parent'   => $parent,
+			)
+		);
+		$machine = $this->create_product( array( 'category_ids' => array( $parent ) ) );
+		$key     = WC()->cart->add_to_cart( $machine->get_id() );
+
+		for ( $i = 0; $i < 2; $i++ ) {
+			$product = $this->create_product( array( 'category_ids' => array( $child ) ) );
+			$product->update_meta_data( '_dependency_type', (string) WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE );
+			$product->update_meta_data( '_dependency_selection_type', 'category_ids' );
+			$product->update_meta_data( '_tied_categories', array( $parent ) );
+			$product->save();
+			WC()->cart->add_to_cart( $product->get_id() );
+		}
+
+		WC()->cart->remove_cart_item( $key );
+		$this->check_checkout( 'jane@example.com', false, 'is only available in combination with', 'Without the machine', 2 );
+	}
+
+	/**
 	 * Every dependency type, by product and by category.
 	 *
 	 * @return array
@@ -89,8 +116,9 @@ class WC_PD_Store_API_Tests extends WC_PD_Test_Case {
 	 * @param bool   $accepted Whether checkout must succeed.
 	 * @param string $notice   Part of the notice when checkout is refused.
 	 * @param string $message  Describes the case.
+	 * @param int    $notices  Number of notices when checkout is refused.
 	 */
-	private function check_checkout( $email, $accepted, $notice, $message ) {
+	private function check_checkout( $email, $accepted, $notice, $message, $notices = 1 ) {
 		$orders  = $this->count_orders();
 		$request = new WP_REST_Request( 'POST', '/wc/store/v1/checkout' );
 		$request->set_header( 'Nonce', wp_create_nonce( 'wc_store_api' ) );
@@ -120,7 +148,7 @@ class WC_PD_Store_API_Tests extends WC_PD_Test_Case {
 
 		$this->assertSame( 409, $response->get_status(), $message . ': ' . wp_json_encode( $data ) );
 		$this->assertStringContainsString( $notice, $data['message'], $message );
-		$this->assertArrayNotHasKey( 'additional_errors', $data, "$message: the notice shows once" );
+		$this->assertCount( $notices - 1, $data['additional_errors'] ?? array(), "$message: one notice for each refused product" );
 		$this->assertSame( $orders, $this->count_orders(), $message );
 	}
 

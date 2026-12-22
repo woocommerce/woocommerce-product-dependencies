@@ -174,6 +174,29 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * Every product in a required category counts, not only the newest ones that fit on a page of posts.
+	 */
+	public function test_past_order_of_oldest_product_in_large_category() {
+		$category = $this->create_category();
+		$oldest   = $this->create_product( array( $category ) );
+		$oldest->set_date_created( '2020-01-01' );
+		$oldest->save();
+		$product = $this->create_product_requiring_categories( WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP, array( $category ) );
+		$owner   = $this->create_customer();
+		$this->create_order( $oldest, array( 'customer_id' => $owner ) );
+		update_option( 'posts_per_page', 2 );
+
+		$this->create_product( array( $category ) );
+		$this->create_product( array( $category ) );
+
+		wp_set_current_user( $owner );
+		$this->assertTrue( $this->can_buy( $product ) );
+
+		wp_set_current_user( $this->create_customer() );
+		$this->assertFalse( $this->can_buy( $product ) );
+	}
+
+	/**
 	 * One product that is in all required categories meets the whole rule, in the cart and in past orders.
 	 */
 	public function test_one_product_in_all_required_categories() {

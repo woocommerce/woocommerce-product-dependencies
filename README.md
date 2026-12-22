@@ -4,9 +4,7 @@
 
 Lightweight WooCommerce plugin that allows you to restrict access to any product, depending on the ownership and/or purchase of other, required products.
 
-<p align="center">
-	<img width="851" alt="screenshot-2" src="https://user-images.githubusercontent.com/1783726/35614870-2869cf80-0679-11e8-9420-e763fd813593.png">
-</p>
+![Notice shown when a product's dependencies are not met](https://user-images.githubusercontent.com/1783726/35614870-2869cf80-0679-11e8-9420-e763fd813593.png)
 
 Features:
 
@@ -15,12 +13,27 @@ Features:
 * Support for multiple product dependencies.
 * Support for "ownership", "purchase" and "ownership/purchase" dependency types.
 
-<br/>
-<p align="center">
-	<img width="770" alt="screenshot-1" src="https://user-images.githubusercontent.com/1783726/35614868-27ad448c-0679-11e8-86f1-ce6970b5490a.png">
-</p>
-<br/>
+![Dependencies tab in the product editor](https://user-images.githubusercontent.com/1783726/35614868-27ad448c-0679-11e8-86f1-ce6970b5490a.png)
 
 **Important**: Requires WooCommerce 2.2+. WooCommerce 3.0+ or higher recommended.
 
 **Important**: The code in this plugin is provided "as is". Support via the WordPress.org forum is provided on a **voluntary** basis only.
+
+## Development
+
+Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2.
+
+```bash
+nvm use
+pnpm install --frozen-lockfile
+composer install
+pnpm run build       # Check text domains and minify the admin script
+pnpm run lint        # PHP syntax, package.json and Markdown checks
+pnpm run test:build  # Check the shared tooling version and checksum
+```
+
+`@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
+
+When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too.
+
+Development happens on the `trunk` branch. Open pull requests against it.

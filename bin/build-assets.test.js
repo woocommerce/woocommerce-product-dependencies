@@ -10,7 +10,12 @@ const root = path.resolve( __dirname, '..' );
 nodeTest( 'the build writes both admin scripts the plugin registers', ( t ) => {
 	const project = fs.mkdtempSync( path.join( os.tmpdir(), 'wc-pd-build-' ) );
 	t.after( () => fs.rmSync( project, { recursive: true, force: true } ) );
-	for ( const file of [ 'package.json', 'webpack.config.js' ] ) {
+	// Without the workspace file, pnpm would reinstall into the linked node_modules.
+	for ( const file of [
+		'package.json',
+		'pnpm-workspace.yaml',
+		'webpack.config.js',
+	] ) {
 		fs.copyFileSync( path.join( root, file ), path.join( project, file ) );
 	}
 	fs.cpSync( path.join( root, 'src' ), path.join( project, 'src' ), {

@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Helper functions.
  *
  * @class    WC_PD_Helpers
- * @version  2.0.0
+ * @version  x.x.x
  */
 class WC_PD_Helpers {
 
@@ -25,9 +25,9 @@ class WC_PD_Helpers {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  int     $loop
-	 * @param  int     $count
-	 * @param  string  $relationship
+	 * @param  int    $loop
+	 * @param  int    $count
+	 * @param  string $relationship
 	 * @return string
 	 */
 	private static function get_part_to_merge_expression( $loop, $count, $relationship ) {
@@ -46,8 +46,8 @@ class WC_PD_Helpers {
 	/**
 	 * Merges product titles.
 	 *
-	 * @param  array   $products
-	 * @param  string  $relationship
+	 * @param  array  $products
+	 * @param  string $relationship
 	 * @return string
 	 */
 	public static function merge_product_titles( $products, $relationship ) {
@@ -97,8 +97,8 @@ class WC_PD_Helpers {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  array   $category_ids
-	 * @param  string  $relationship
+	 * @param  array  $category_ids
+	 * @param  string $relationship
 	 * @return string
 	 */
 	public static function merge_category_titles( $category_ids, $relationship ) {
@@ -114,7 +114,7 @@ class WC_PD_Helpers {
 				$part_to_merge      = self::get_part_to_merge_expression( $loop, count( $category_ids ), $relationship );
 				$category_permalink = get_term_link( $category_id, 'product_cat' );
 
-				if ( $term = get_term_by( 'id', $category_id, 'product_cat' ) ){
+				if ( $term = get_term_by( 'id', $category_id, 'product_cat' ) ) {
 					$category_title = $term->name;
 				} else {
 					continue;
@@ -142,8 +142,8 @@ class WC_PD_Helpers {
 	/**
 	 * Return a formatted product title.
 	 *
-	 * @param  WC_Product|int  $product
-	 * @param  string          $title
+	 * @param  WC_Product|int $product
+	 * @param  string         $title
 	 * @return string
 	 */
 	public static function get_product_title( $product, $title = '' ) {
@@ -162,10 +162,10 @@ class WC_PD_Helpers {
 	/**
 	 * Format a product title.
 	 *
-	 * @param  string  $title
-	 * @param  string  $identifier
-	 * @param  string  $meta
-	 * @param  string  $paren
+	 * @param  string $title
+	 * @param  string $identifier
+	 * @param  string $meta
+	 * @param  string $paren
 	 * @return string
 	 */
 	public static function format_product_title( $title, $identifier = '', $meta = '', $paren = false ) {

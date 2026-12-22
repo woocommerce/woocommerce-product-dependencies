@@ -15,7 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Functions for WC core back-compatibility.
  *
- * @class  WC_PD_Core_Compatibility
+ * @class    WC_PD_Core_Compatibility
+ * @version  x.x.x
  */
 class WC_PD_Core_Compatibility {
 
@@ -40,7 +41,7 @@ class WC_PD_Core_Compatibility {
 	/**
 	 * Returns true if the installed version of WooCommerce is greater than $version.
 	 *
-	 * @param  string  $version the version to compare
+	 * @param  string $version the version to compare
 	 * @return boolean true if the installed version of WooCommerce is > $version
 	 */
 	public static function is_wc_version_gt( $version ) {

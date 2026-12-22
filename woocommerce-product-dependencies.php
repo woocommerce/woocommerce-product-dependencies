@@ -181,7 +181,7 @@ class WC_Product_Dependencies {
 
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
-		wp_register_script( 'wc-pd-writepanels', $this->plugin_url() . '/assets/js/wc-pd-writepanels' . $suffix . '.js', array(), $this->version );
+		wp_register_script( 'wc-pd-writepanels', $this->plugin_url() . '/assets/js/wc-pd-writepanels' . $suffix . '.js', array( 'jquery' ), $this->version );
 
 		$screen    = get_current_screen();
 		$screen_id = $screen ? $screen->id : '';

@@ -17,7 +17,7 @@ jQuery( function( $ ) {
 
 	initialize();
 
-	$product_dependencies_dropdown.change( function() {
+	$product_dependencies_dropdown.on( 'change', function() {
 		initialize();
 	} );
 

@@ -10,12 +10,13 @@ AGENTS.md export-ignore
 CLAUDE.md export-ignore
 README.md export-ignore
 SECURITY.md export-ignore
-Gruntfile.js export-ignore
 bin export-ignore
 changelog export-ignore
+src export-ignore
 tests export-ignore
 composer.json export-ignore
 composer.lock export-ignore
 package.json export-ignore
 pnpm-lock.yaml export-ignore
 pnpm-workspace.yaml export-ignore
+webpack.config.js export-ignore

@@ -15,7 +15,7 @@ Features:
 
 ![Dependencies tab in the product editor](https://user-images.githubusercontent.com/1783726/35614868-27ad448c-0679-11e8-86f1-ce6970b5490a.png)
 
-**Important**: Requires WordPress 6.2+, WooCommerce 8.2+ and PHP 7.4+.
+**Important**: Requires WordPress 7.1+, WooCommerce 11.3+ and PHP 7.4+.
 
 **Important**: The code in this plugin is provided "as is". Support via the WordPress.org forum is provided on a **voluntary** basis only.
 

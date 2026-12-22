@@ -63,8 +63,6 @@
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound",
 					"license_mismatch",
-					"outdated_tested_upto_header",
-					"plugin_header_tested_up_to_not_allowed",
 					"trademarked_term"
 				]
 			},

@@ -31,6 +31,8 @@ class WC_PD_Core_Compatibility {
 	/**
 	 * Returns true if the installed version of WooCommerce is 8.2 or greater.
 	 *
+	 * @deprecated  x.x.x  Not used by the plugin.
+	 *
 	 * @return boolean
 	 */
 	public static function is_wc_version_gte_8_2() {

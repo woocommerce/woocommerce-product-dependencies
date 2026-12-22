@@ -14,6 +14,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 | `includes/class-wc-pd-notices.php` | `WC_PD_Notices`: builds the default notices for restricted products. |
 | `includes/class-wc-pd-helpers.php` | `WC_PD_Helpers`: builds the product and category names shown in notices and the Dependencies tab. |
 | `includes/class-wc-pd-core-compatibility.php` | `WC_PD_Core_Compatibility`: WooCommerce version checks. |
+| `class-wc-pd-helpers.php`, `class-wc-pd-core-compatibility.php` | Load the files in `includes/` from their old paths. OPcache can still run the old main file right after an update from 2.0.3, and it stops with a fatal error without them. |
 | `includes/admin/class-wc-pd-admin.php` | `WC_PD_Admin`: shows the Dependencies tab and reads the submitted settings. |
 | `src/js/` | Admin script for the Dependencies tab. `pnpm run build` writes it to `assets/js/`, with a minified copy. `assets/` is not committed. |
 | `languages/` | Committed Galician translation. `pnpm run build` generates the POT file, which is not committed. |
@@ -31,7 +32,7 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 - The data lives on the parent product only. `evaluate_dependencies()` finds the parent when it gets a variation object. It doesn't for a variation ID, so pass the parent ID or the object.
 - "Purchase" looks at the cart, "Ownership" at past orders of logged-in customers through `wc_customer_bought_product()`, and "Either" accepts both. A product never satisfies its own dependency in the cart.
 - With several required products or categories, one is enough. The `wc_pd_dependency_relationship` filter can require all of them.
-- Below the minimum WooCommerce version the plugin adds none of its hooks, so restricted products become purchasable without a warning. Treat every change to the minimum as an upgrade risk.
+- WordPress doesn't check the minimum WooCommerce version before an update, so the plugin can run on an older one. It then shows an admin notice and still checks the dependencies, or customers could buy restricted products. It adds no other hooks when WooCommerce is missing or older than 3.0. Keep the guards for methods that older versions don't have, such as `is_viewable()`.
 
 ## Commands
 

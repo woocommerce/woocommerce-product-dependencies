@@ -10,11 +10,12 @@
  * Text Domain: woocommerce-product-dependencies
  * Domain Path: /languages/
  *
- * Requires at least: 6.2
- * Tested up to: 6.6
+ * Requires at least: 7.1
+ * Requires PHP: 7.4
+ * Requires Plugins: woocommerce
  *
- * WC requires at least: 8.2
- * WC tested up to: 9.0
+ * WC requires at least: 11.3
+ * WC tested up to: 11.4
  *
  * License: GNU General Public License v3.0
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -48,6 +49,13 @@ class WC_Product_Dependencies {
 	 * @var string
 	 */
 	public $version = '2.0.3';
+
+	/**
+	 * Lowest WooCommerce version that we support.
+	 *
+	 * @var string
+	 */
+	private $required = '11.3.0';
 
 	/**
 	 * 'Ownership' dependency type code.
@@ -127,7 +135,12 @@ class WC_Product_Dependencies {
 		// Core compatibility functions.
 		require_once __DIR__ . '/includes/class-wc-pd-core-compatibility.php';
 
-		if ( ! function_exists( 'WC' ) || ! WC_PD_Core_Compatibility::is_wc_version_gte_8_2() ) {
+		if ( ! function_exists( 'WC' ) || version_compare( WC()->version, $this->required, '<' ) ) {
+			add_action( 'admin_notices', array( $this, 'wc_incompatibility_notice' ) );
+		}
+
+		// Keep the checks on unsupported versions, or customers could buy restricted products.
+		if ( ! $this->can_check_dependencies() ) {
 			return;
 		}
 
@@ -163,6 +176,41 @@ class WC_Product_Dependencies {
 			// Add the "Dependencies" tab content in Product Data.
 			add_action( 'woocommerce_product_data_panels', array( $this, 'dependencies_product_data_panel' ) );
 		}
+	}
+
+	/**
+	 * Whether WooCommerce has the product methods that the checks need. WooCommerce 3.0 added them.
+	 *
+	 * @return bool
+	 */
+	private function can_check_dependencies() {
+		return function_exists( 'WC' ) && version_compare( WC()->version, '3.0', '>=' );
+	}
+
+	/**
+	 * Shows a notice when WooCommerce is missing or older than the versions that we support.
+	 *
+	 * @since x.x.x
+	 *
+	 * @return void
+	 */
+	public function wc_incompatibility_notice() {
+
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return;
+		}
+
+		if ( $this->can_check_dependencies() ) {
+			$type = 'warning';
+			/* translators: %s: WooCommerce version */
+			$notice = __( 'WooCommerce Product Dependencies requires at least WooCommerce <strong>%s</strong>. Your product restrictions still apply, but this version of WooCommerce is not supported. Please update WooCommerce.', 'woocommerce-product-dependencies' );
+		} else {
+			$type = 'error';
+			/* translators: %s: WooCommerce version */
+			$notice = __( 'WooCommerce Product Dependencies requires at least WooCommerce <strong>%s</strong>. Your product restrictions do not apply until you install and activate it.', 'woocommerce-product-dependencies' );
+		}
+
+		echo '<div class="notice notice-' . esc_attr( $type ) . '"><p>' . wp_kses_post( sprintf( $notice, $this->required ) ) . '</p></div>';
 	}
 
 	/**

@@ -90,4 +90,46 @@ class WC_PD_Main_Tests extends WC_PD_Test_Case {
 
 		return $valid && false !== WC()->cart->add_to_cart( $product->get_id() );
 	}
+
+	/**
+	 * An unsupported WooCommerce version shows a notice. The checks stay on where the plugin can still run.
+	 *
+	 * @testWith ["11.3.0", "", true]
+	 *           ["11.2.3", "notice-warning", true]
+	 *           ["3.0.0", "notice-warning", true]
+	 *           ["2.6.14", "notice-error", false]
+	 *
+	 * @param string $version WooCommerce version.
+	 * @param string $notice  Class of the expected notice, or empty for none.
+	 * @param bool   $checks  Whether the plugin restricts products.
+	 */
+	public function test_checks_stay_on_with_unsupported_woocommerce( $version, $notice, $checks ) {
+		$real_version = WC()->version;
+		$plugin       = WC_Product_Dependencies();
+
+		remove_all_actions( 'admin_notices' );
+		remove_filter( 'woocommerce_add_to_cart_validation', array( $plugin, 'add_to_cart_validation' ), 10 );
+		remove_action( 'woocommerce_check_cart_items', array( $plugin, 'check_cart_items' ), 1 );
+		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
+
+		WC()->version = $version;
+		try {
+			$plugin->plugins_loaded();
+			ob_start();
+			do_action( 'admin_notices' );
+			$output = ob_get_clean();
+		} finally {
+			WC()->version = $real_version;
+		}
+
+		if ( $notice ) {
+			$this->assertStringContainsString( $notice, $output );
+			$this->assertStringContainsString( '11.3.0', $output );
+		} else {
+			$this->assertSame( '', $output );
+		}
+
+		$this->assertSame( $checks ? 10 : false, has_filter( 'woocommerce_add_to_cart_validation', array( $plugin, 'add_to_cart_validation' ) ) );
+		$this->assertSame( $checks ? 1 : false, has_action( 'woocommerce_check_cart_items', array( $plugin, 'check_cart_items' ) ) );
+	}
 }

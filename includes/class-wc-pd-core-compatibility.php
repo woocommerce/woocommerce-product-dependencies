@@ -23,10 +23,10 @@ class WC_PD_Core_Compatibility {
 	/**
 	 * Helper method to get the version of the currently installed WooCommerce.
 	 *
-	 * @return string
+	 * @return string|null
 	 */
 	private static function get_wc_version() {
-		return defined( 'WC_VERSION' ) && WC_VERSION ? WC_VERSION : null;
+		return defined( 'WC_VERSION' ) ? WC_VERSION : null;
 	}
 
 	/**

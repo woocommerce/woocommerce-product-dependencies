@@ -25,7 +25,7 @@ class WC_Product_Dependencies {
 	/**
 	 * The single instance of the class.
 	 *
-	 * @var WC_Product_Dependencies
+	 * @var WC_Product_Dependencies|null
 	 *
 	 * @since 1.1.0
 	 */
@@ -33,6 +33,8 @@ class WC_Product_Dependencies {
 
 	/**
 	 * Product Dependencies version.
+	 *
+	 * @var string
 	 */
 	public $version = '2.0.3';
 
@@ -145,7 +147,7 @@ class WC_Product_Dependencies {
 			add_action( 'woocommerce_admin_process_product_object', array( $this, 'process_product_data' ) );
 
 			// Add the "Dependencies" tab in Product Data.
-			add_action( 'woocommerce_product_data_tabs', array( $this, 'dependencies_product_data_tab' ) );
+			add_filter( 'woocommerce_product_data_tabs', array( $this, 'dependencies_product_data_tab' ) );
 
 			// Add the "Dependencies" tab content in Product Data.
 			add_action( 'woocommerce_product_data_panels', array( $this, 'dependencies_product_data_panel' ) );
@@ -163,6 +165,8 @@ class WC_Product_Dependencies {
 
 	/**
 	 * Declare HPOS( Custom Order tables) compatibility.
+	 *
+	 * @return void
 	 */
 	public function declare_hpos_compatibility() {
 
@@ -175,6 +179,8 @@ class WC_Product_Dependencies {
 
 	/**
 	 * Include scripts.
+	 *
+	 * @return void
 	 */
 	public function dependencies_admin_scripts() {
 		WC_PD_Admin::enqueue_scripts( $this );
@@ -194,6 +200,8 @@ class WC_Product_Dependencies {
 
 	/**
 	 * Validates cart contents.
+	 *
+	 * @return void
 	 */
 	public function check_cart_items() {
 
@@ -209,7 +217,7 @@ class WC_Product_Dependencies {
 	 * Check conditions.
 	 *
 	 * @param  mixed $item
-	 * @return boolean
+	 * @return boolean|null Null when there is no product.
 	 */
 	public function evaluate_dependencies( $item ) {
 
@@ -228,7 +236,7 @@ class WC_Product_Dependencies {
 		}
 
 		if ( ! $product ) {
-			return;
+			return null;
 		}
 
 		$dependency_notice = $this->get_dependency_notice( $product );
@@ -236,8 +244,10 @@ class WC_Product_Dependencies {
 
 		if ( false === $check['result'] ) {
 
+			/* @phpstan-ignore method.notFound (The session handler has the method. Its base class doesn't.) */
 			if ( ! WC()->session->has_session() ) {
 				// Generate a random customer ID.
+				/* @phpstan-ignore method.notFound (The session handler has the method. Its base class doesn't.) */
 				WC()->session->set_customer_session_cookie( true );
 			}
 
@@ -281,7 +291,12 @@ class WC_Product_Dependencies {
 
 			if ( ! empty( $tied_category_ids ) ) {
 
-				$product_categories   = (array) get_terms( 'product_cat', array( 'get' => 'all' ) );
+				$product_categories   = (array) get_terms(
+					array(
+						'taxonomy' => 'product_cat',
+						'get'      => 'all',
+					)
+				);
 				$product_category_ids = wp_list_pluck( $product_categories, 'term_id' );
 				$tied_category_ids    = array_intersect( $product_category_ids, $tied_category_ids );
 				$dependencies_exist   = sizeof( $tied_category_ids ) > 0;
@@ -389,7 +404,8 @@ class WC_Product_Dependencies {
 							if ( 'product_ids' === $dependency_selection_type ) {
 								$owned_ids = $owned_product_ids;
 							} else {
-								$owned_ids = array_unique( wp_get_object_terms( $owned_product_ids, 'product_cat', array( 'fields' => 'ids' ) ) );
+								$owned_term_ids = wp_get_object_terms( $owned_product_ids, 'product_cat', array( 'fields' => 'ids' ) );
+								$owned_ids      = is_wp_error( $owned_term_ids ) ? array() : array_unique( $owned_term_ids );
 							}
 
 							$owned_ids = array_intersect( $owned_ids, $tied_ids );
@@ -440,7 +456,7 @@ class WC_Product_Dependencies {
 	 * @since  1.2.0
 	 *
 	 * @param  WC_Product $product
-	 * @return array       $dependent_ids
+	 * @return array<scalar>
 	 */
 	public function get_tied_product_ids( $product ) {
 		$dependent_ids = $product->get_meta( '_tied_products', true );
@@ -453,7 +469,7 @@ class WC_Product_Dependencies {
 	 * @since  1.2.0
 	 *
 	 * @param  WC_Product $product
-	 * @return array       $category_ids
+	 * @return array<scalar>
 	 */
 	public function get_tied_category_ids( $product ) {
 		$category_ids = $product->get_meta( '_tied_categories', true );
@@ -516,7 +532,7 @@ class WC_Product_Dependencies {
 	 * @since  1.2.0
 	 *
 	 * @param  WC_Product $product
-	 * @return string      $type
+	 * @return int         $type
 	 */
 	public function get_dependency_type( $product ) {
 		$type = absint( $product->get_meta( '_dependency_type', true ) );
@@ -528,8 +544,8 @@ class WC_Product_Dependencies {
 	/**
 	 * Get all product IDs that belong to the specified categories.
 	 *
-	 * @param  array $category_ids
-	 * @return array
+	 * @param  array<scalar> $category_ids Category IDs.
+	 * @return array<mixed>
 	 */
 	private function get_product_ids_in_categories( $category_ids ) {
 
@@ -548,7 +564,7 @@ class WC_Product_Dependencies {
 			)
 		);
 
-		return $query_results->posts;
+		return (array) $query_results->posts;
 	}
 
 	/**
@@ -558,10 +574,10 @@ class WC_Product_Dependencies {
 	 *
 	 * @since  1.2.0
 	 *
-	 * @param  string $customer_email
-	 * @param  int    $user_id
-	 * @param  array  $product_ids
-	 * @return array
+	 * @param  string       $customer_email Email address.
+	 * @param  int          $user_id        User ID.
+	 * @param  array<mixed> $product_ids    Product IDs.
+	 * @return array<mixed>
 	 */
 	private function customer_bought_products( $customer_email, $user_id, $product_ids ) {
 
@@ -602,8 +618,8 @@ class WC_Product_Dependencies {
 	/**
 	 * Add the "Product Dependencies" panel tab.
 	 *
-	 * @param  array $tabs
-	 * @return array
+	 * @param  array<string, array<string, mixed>> $tabs Product data tabs.
+	 * @return array<string, array<string, mixed>>
 	 */
 	public function dependencies_product_data_tab( $tabs ) {
 		return WC_PD_Admin::add_tab( $tabs );
@@ -640,8 +656,8 @@ class WC_Product_Dependencies {
 	 *
 	 * @deprecated  x.x.x  Not used by the plugin. Use process_product_data().
 	 *
-	 * @param  int     $post_id
-	 * @param  WC_Post $post
+	 * @param  int<1, max> $post_id Product ID.
+	 * @param  WP_Post     $post    Not used.
 	 * @return void
 	 */
 	public function process_meta( $post_id, $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Public signature.
@@ -666,8 +682,8 @@ class WC_Product_Dependencies {
 	 *
 	 * @deprecated  1.1.0
 	 *
-	 * @param  int $item_id
-	 * @return boolean
+	 * @param  int $id Product ID.
+	 * @return boolean|null
 	 */
 	public function woo_tied_evaluate_access( $id ) {
 		_deprecated_function( __METHOD__ . '()', '1.1.0', __CLASS__ . '::evaluate_access()' );

@@ -1,4 +1,4 @@
 Significance: major
 Type: tweak
 
-Raised minimum requirements to WordPress 7.1, WooCommerce 11.3 and PHP 7.4. On an older WooCommerce version, the plugin now shows a notice and keeps restricting products.
+Raised minimum requirements to WordPress 7.1, WooCommerce 11.3 and PHP 7.4. WordPress now also requires WooCommerce to be active. On WooCommerce 3.4 to 11.2, the plugin shows a notice and still restricts products. Before, it stopped below 8.2 without a notice.

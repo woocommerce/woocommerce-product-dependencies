@@ -292,6 +292,80 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * A restricted product in a child category doesn't count for the parent category, or restricted products could unlock each other.
+	 *
+	 * @testWith ["product", 1]
+	 *           ["product", 2]
+	 *           ["category", 1]
+	 *           ["other category", 1]
+	 *           ["variable product", 1]
+	 *
+	 * @param string $second Rule of the second product: how it needs the first product.
+	 * @param int    $levels How many levels the products are below the required category.
+	 */
+	public function test_restricted_products_in_child_category_do_not_unlock_each_other( $second, $levels ) {
+		$purchase = WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE;
+		$either   = WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER;
+		$required = $this->create_category();
+		$other    = $this->create_category();
+		$machine  = $this->create_product( array( $required, $other ) );
+		$product  = $this->restrict_product( $this->create_product( array( $this->create_child_category( $required, $levels ) ) ), $purchase, 'category_ids', array( $required ) );
+		$child    = $this->create_child_category( $required, $levels );
+
+		if ( 'product' === $second ) {
+			$accessory = $this->restrict_product( $this->create_product( array( $child ) ), $purchase, 'product_ids', array( $product->get_id() ) );
+		} elseif ( 'category' === $second ) {
+			$accessory = $this->restrict_product( $this->create_product( array( $child ) ), $either, 'category_ids', array( $required ) );
+		} elseif ( 'other category' === $second ) {
+			$product->set_category_ids( array( $this->create_child_category( $other, $levels ) ) );
+			$product->save();
+			$accessory = $this->restrict_product( $this->create_product( array( $child ) ), $purchase, 'category_ids', array( $other ) );
+		} else {
+			list( $variable, $variation ) = $this->create_variable_product();
+			$variable->set_category_ids( array( $child ) );
+			$accessory = $this->restrict_product( $variable, $purchase, 'category_ids', array( $required ) );
+		}
+
+		WC()->cart->add_to_cart( $machine->get_id() );
+		WC()->cart->add_to_cart( $product->get_id() );
+		if ( 'variable product' === $second ) {
+			$this->add_variation_to_cart( $variation );
+		} else {
+			WC()->cart->add_to_cart( $accessory->get_id() );
+		}
+		$this->assertCount( 3, WC()->cart->get_cart() );
+		$this->assertSame( 0, $this->count_cart_errors(), 'With the machine' );
+
+		WC()->cart->remove_cart_item( WC()->cart->find_product_in_cart( WC()->cart->generate_cart_id( $machine->get_id() ) ) );
+		$this->assertCount( 2, WC()->cart->get_cart() );
+		$this->assertGreaterThan( 0, $this->count_cart_errors(), 'Without the machine' );
+	}
+
+	/**
+	 * When all categories are required, a restricted product in the cart counts only for its own categories, not for their parents.
+	 */
+	public function test_restricted_product_in_cart_counts_only_for_its_own_categories() {
+		$own      = $this->create_category();
+		$parent   = $this->create_category();
+		$in_cart  = $this->create_product( array( $own, $this->create_child_category( $parent ) ) );
+		$product  = $this->create_product_requiring_categories( WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER, array( $own, $parent ) );
+		$customer = $this->create_customer();
+		$this->require_all( $product );
+		wp_set_current_user( $customer );
+		WC()->cart->add_to_cart( $in_cart->get_id() );
+
+		$this->assertTrue( $this->can_buy( $product ), 'Without its own requirement' );
+
+		$this->restrict_product( $in_cart, WC_Product_Dependencies::DEPENDENCY_TYPE_OWNERSHIP, 'product_ids', array( $this->create_product()->get_id() ) );
+		WC()->cart->empty_cart();
+		WC()->cart->add_to_cart( $in_cart->get_id() );
+		$this->assertFalse( $this->can_buy( $product ), 'With its own requirement' );
+
+		$this->create_order( $this->create_product( array( $parent ) ), array( 'customer_id' => $customer ) );
+		$this->assertTrue( $this->can_buy( $product ), 'With a past order for the parent category' );
+	}
+
+	/**
 	 * One product that is in all required categories meets the whole rule, in the cart and in past orders.
 	 */
 	public function test_one_product_in_all_required_categories() {
@@ -712,6 +786,22 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * "Order again" refuses two restricted products that only have each other to meet their rule.
+	 */
+	public function test_order_again_refuses_restricted_products_in_child_category() {
+		$parent   = $this->create_category();
+		$child    = $this->create_child_category( $parent );
+		$products = array();
+
+		for ( $i = 0; $i < 2; $i++ ) {
+			$products[] = $this->restrict_product( $this->create_product( array( $child ) ), WC_Product_Dependencies::DEPENDENCY_TYPE_PURCHASE, 'category_ids', array( $parent ) );
+		}
+
+		$this->order_again( $products );
+		$this->assertSame( array(), $this->get_product_ids_in_cart() );
+	}
+
+	/**
 	 * A past order in the URL counts only for "Order again", not for other requests or other customers.
 	 */
 	public function test_order_in_url_does_not_replace_requirement() {
@@ -886,6 +976,26 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	 */
 	private function create_category() {
 		return $this->factory->term->create( array( 'taxonomy' => 'product_cat' ) );
+	}
+
+	/**
+	 * Create a category below another one.
+	 *
+	 * @param int $parent_id Category ID.
+	 * @param int $levels    How many levels below.
+	 * @return int
+	 */
+	private function create_child_category( $parent_id, $levels = 1 ) {
+		for ( ; $levels > 0; $levels-- ) {
+			$parent_id = $this->factory->term->create(
+				array(
+					'taxonomy' => 'product_cat',
+					'parent'   => $parent_id,
+				)
+			);
+		}
+
+		return $parent_id;
 	}
 
 	/**

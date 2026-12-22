@@ -31,8 +31,9 @@ The plugin header sets the minimum WordPress and WooCommerce versions; read them
 - `add_to_cart_validation()` runs on `woocommerce_add_to_cart_validation` and blocks the product. `check_cart_items()` runs on `woocommerce_check_cart_items` at priority 1 and checks every cart item again, so an error notice stops checkout. Both call `evaluate_dependencies()`.
 - The data lives on the parent product only. `evaluate_dependencies()` finds the parent when it gets a variation object. It doesn't for a variation ID, so pass the parent ID or the object.
 - "Purchase" looks at the cart, "Ownership" at past orders of logged-in customers through `wc_customer_bought_product()`, and "Either" accepts both. A product never satisfies its own dependency in the cart.
+- A product in a child category also counts for the parent category. In the cart, that applies only if the product has no dependencies of its own. Otherwise, restricted products could unlock each other.
 - With several required products or categories, one is enough. The `wc_pd_dependency_relationship` filter can require all of them.
-- WordPress doesn't check the minimum WooCommerce version before an update, so the plugin can run on an older one. It then shows an admin notice and still checks the dependencies, or customers could buy restricted products. It adds no other hooks when WooCommerce is missing or older than 3.0. Keep the guards for methods that older versions don't have, such as `is_viewable()`.
+- WordPress doesn't check the minimum WooCommerce version before an update, so the plugin can run on an older one. It then shows an admin notice and still checks the dependencies, or customers could buy restricted products. It adds no other hooks when WooCommerce is missing or older than 3.4, where saving a product would erase its required products and categories. Keep the guards for methods that older versions don't have, such as `is_viewable()`.
 
 ## Commands
 

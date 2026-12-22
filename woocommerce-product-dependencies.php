@@ -179,12 +179,13 @@ class WC_Product_Dependencies {
 	}
 
 	/**
-	 * Whether WooCommerce has the product methods that the checks need. WooCommerce 3.0 added them.
+	 * Whether the plugin can run on this WooCommerce version. Before 3.4, saving a product would erase its required products and categories,
+	 * because `woocommerce_wp_select()` can't show more than one selected value.
 	 *
 	 * @return bool
 	 */
 	private function can_check_dependencies() {
-		return function_exists( 'WC' ) && version_compare( WC()->version, '3.0', '>=' );
+		return function_exists( 'WC' ) && version_compare( WC()->version, '3.4', '>=' );
 	}
 
 	/**
@@ -430,7 +431,12 @@ class WC_Product_Dependencies {
 					} else {
 
 						$cart_item_product = $cart_item['data']->is_type( 'variation' ) ? wc_get_product( $cart_item['data']->get_parent_id() ) : $cart_item['data'];
-						$cart_item_cat_ids = $this->add_parent_category_ids( $cart_item_product->get_category_ids() );
+						$cart_item_cat_ids = $cart_item_product->get_category_ids();
+
+						// Restricted products count only for their own categories. They could unlock each other if they also counted for the parents.
+						if ( ! $this->has_dependencies( $cart_item_product ) ) {
+							$cart_item_cat_ids = $this->add_parent_category_ids( $cart_item_cat_ids );
+						}
 
 						$matching_cat_ids = array_intersect( $cart_item_cat_ids, $tied_category_ids );
 
@@ -478,15 +484,18 @@ class WC_Product_Dependencies {
 						// Find all categories that these products belong to and then compare against the set of required categories.
 						if ( 'and' === $dependency_relationship && $has_multiple ) {
 
+							if ( 'category_ids' === $dependency_selection_type ) {
+								$owned_term_ids = wp_get_object_terms( $owned_product_ids, 'product_cat', array( 'fields' => 'ids' ) );
+								$owned_ids      = is_wp_error( $owned_term_ids ) ? array() : $this->add_parent_category_ids( $owned_term_ids );
+								$owned_ids      = array_unique( array_merge( $owned_ids, $purchased_cat_ids ) );
+							}
+
 							if ( self::DEPENDENCY_TYPE_EITHER === $dependency_type ) {
 								$owned_product_ids = array_unique( array_merge( $owned_product_ids, $purchased_product_ids ) );
 							}
 
 							if ( 'product_ids' === $dependency_selection_type ) {
 								$owned_ids = $owned_product_ids;
-							} else {
-								$owned_term_ids = wp_get_object_terms( $owned_product_ids, 'product_cat', array( 'fields' => 'ids' ) );
-								$owned_ids      = is_wp_error( $owned_term_ids ) ? array() : $this->add_parent_category_ids( $owned_term_ids );
 							}
 
 							$owned_ids = array_intersect( $owned_ids, $tied_ids );
@@ -628,6 +637,18 @@ class WC_Product_Dependencies {
 		$type = in_array( $type, array( self::DEPENDENCY_TYPE_OWNERSHIP, self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ), true ) ? $type : self::DEPENDENCY_TYPE_EITHER;
 
 		return $type;
+	}
+
+	/**
+	 * Whether a product requires other products or categories.
+	 *
+	 * @param  WC_Product $product Product.
+	 * @return bool
+	 */
+	private function has_dependencies( $product ) {
+		$ids = 'product_ids' === $this->get_dependency_selection_type( $product ) ? $this->get_tied_product_ids( $product ) : $this->get_tied_category_ids( $product );
+
+		return ! empty( $ids );
 	}
 
 	/**

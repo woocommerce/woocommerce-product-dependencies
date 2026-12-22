@@ -528,7 +528,7 @@ class WC_Product_Dependencies {
 	 */
 	public function get_tied_product_ids( $product ) {
 		$dependent_ids = $product->get_meta( '_tied_products', true );
-		return empty( $dependent_ids ) ? array() : array_unique( $dependent_ids );
+		return $this->parse_ids( $dependent_ids );
 	}
 
 	/**
@@ -541,7 +541,29 @@ class WC_Product_Dependencies {
 	 */
 	public function get_tied_category_ids( $product ) {
 		$category_ids = $product->get_meta( '_tied_categories', true );
-		return empty( $category_ids ) ? array() : array_unique( $category_ids );
+		return $this->parse_ids( $category_ids );
+	}
+
+	/**
+	 * Returns the unique IDs in a saved list.
+	 *
+	 * The plugin saves arrays, but an import or custom code can leave text, such as '12' or '12,34'.
+	 * Text without IDs names no requirement, so it's the same as an empty list.
+	 *
+	 * @param  mixed $ids Saved value.
+	 * @return array<scalar>
+	 */
+	private function parse_ids( $ids ) {
+
+		if ( empty( $ids ) ) {
+			return array();
+		}
+
+		if ( ! is_array( $ids ) ) {
+			$ids = is_scalar( $ids ) ? array_filter( wp_parse_id_list( (string) $ids ) ) : array();
+		}
+
+		return array_unique( array_filter( $ids, 'is_scalar' ) );
 	}
 
 	/**
@@ -554,7 +576,7 @@ class WC_Product_Dependencies {
 	 */
 	public function get_dependency_selection_type( $product ) {
 		$selection_type = $product->get_meta( '_dependency_selection_type', true );
-		$selection_type = in_array( $selection_type, array( 'product_ids', 'category_ids' ) ) ? $selection_type : 'product_ids';
+		$selection_type = in_array( $selection_type, array( 'product_ids', 'category_ids' ), true ) ? $selection_type : 'product_ids';
 
 		return $selection_type;
 	}
@@ -569,7 +591,7 @@ class WC_Product_Dependencies {
 	 */
 	public function get_dependency_notice( $product ) {
 		$notice = $product->get_meta( '_dependency_notice', true );
-		return $notice;
+		return is_scalar( $notice ) ? (string) $notice : '';
 	}
 
 	/**
@@ -656,7 +678,7 @@ class WC_Product_Dependencies {
 	 * @return void
 	 */
 	public function dependencies_product_data_panel_tab() {
-		echo '<li class="tied_products_tab related_product_options linked_product_options"><a href="#tied_products_data">' . __( 'Dependencies', 'woocommerce-product-dependencies' ) . '</a></li>';
+		echo '<li class="tied_products_tab related_product_options linked_product_options"><a href="#tied_products_data">' . esc_html__( 'Dependencies', 'woocommerce-product-dependencies' ) . '</a></li>';
 	}
 
 	/**
@@ -733,23 +755,19 @@ class WC_Product_Dependencies {
 			?>
 
 			<label>
-				<?php _e( 'Product dependencies', 'woocommerce-product-dependencies' ); ?>
+				<?php esc_html_e( 'Product dependencies', 'woocommerce-product-dependencies' ); ?>
 			</label>
 
 			<div id="product_ids_dependencies_choice" class="form-field">
 				<p class="form-field">
-					<?php
-
-					?><select id="tied_products" name="tied_products[]" class="wc-product-search" multiple="multiple" style="width: 80%;" data-limit="500" data-action="woocommerce_json_search_products_and_variations" data-placeholder="<?php echo __( 'Search for products and variations&hellip;', 'woocommerce-product-dependencies' ); ?>"><?php
-
-						if ( ! empty( $product_id_options ) ) {
-
-							foreach ( $product_id_options as $product_id => $product_name ) {
-								echo '<option value="' . $product_id . '" selected="selected">' . $product_name . '</option>';
-							}
+					<select id="tied_products" name="tied_products[]" class="wc-product-search" multiple="multiple" style="width: 80%;" data-limit="500" data-action="woocommerce_json_search_products_and_variations" data-placeholder="<?php esc_attr_e( 'Search for products and variations&hellip;', 'woocommerce-product-dependencies' ); ?>">
+						<?php
+						foreach ( $product_id_options as $product_id => $product_name ) {
+							echo '<option value="' . esc_attr( $product_id ) . '" selected="selected">' . esc_html( wp_strip_all_tags( $product_name ) ) . '</option>';
 						}
-
-						?></select><?php
+						?>
+					</select>
+					<?php
 
 					echo wc_help_tip( __( 'Restrict product access based on the ownership or purchase of <strong>any</strong> product or variation added to this list.', 'woocommerce-product-dependencies' ) );
 
@@ -759,27 +777,24 @@ class WC_Product_Dependencies {
 
 			<div id="category_ids_dependencies_choice" class="form-field" >
 				<p class="form-field">
-					<select id="tied_categories" name="tied_categories[]" style="width: 50%" class="multiselect wc-enhanced-select" multiple="multiple" data-placeholder="<?php echo __( 'Select product categories&hellip;', 'woocommerce-product-dependencies' ); ?>"><?php
-
-						if ( ! empty( $product_categories ) ) {
-
-							foreach ( $product_categories as $product_category ) {
-								echo '<option value="' . $product_category->term_id . '" ' . selected( in_array( $product_category->term_id, $tied_categories ), true, false ) . '>' . $product_category->name . '</option>';
-							}
+					<select id="tied_categories" name="tied_categories[]" style="width: 50%" class="multiselect wc-enhanced-select" multiple="multiple" data-placeholder="<?php esc_attr_e( 'Select product categories&hellip;', 'woocommerce-product-dependencies' ); ?>">
+						<?php
+						foreach ( $product_categories as $product_category ) {
+							echo '<option value="' . esc_attr( $product_category->term_id ) . '" ' . selected( in_array( $product_category->term_id, array_map( 'intval', $tied_categories ), true ), true, false ) . '>' . esc_html( $product_category->name ) . '</option>';
 						}
-
-					?></select>
+						?>
+					</select>
 				</p>
 			</div>
 
 			<div class="form-field">
 				<p class="form-field">
-					<label><?php _e( 'Dependency type', 'woocommerce-product-dependencies' ); ?>
+					<label><?php esc_html_e( 'Dependency type', 'woocommerce-product-dependencies' ); ?>
 					</label>
 					<select name="dependency_type" id="dependency_type" style="min-width:150px;">
-						<option value="1" <?php echo $dependency_type == self::DEPENDENCY_TYPE_OWNERSHIP ? 'selected="selected"' : ''; ?>><?php _e( 'Ownership', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="2" <?php echo $dependency_type == self::DEPENDENCY_TYPE_PURCHASE ? 'selected="selected"' : ''; ?>><?php _e( 'Purchase', 'woocommerce-product-dependencies' ); ?></option>
-						<option value="3" <?php echo $dependency_type == self::DEPENDENCY_TYPE_EITHER ? 'selected="selected"' : ''; ?>><?php _e( 'Either', 'woocommerce-product-dependencies' ); ?></option>
+						<option value="1" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_OWNERSHIP ); ?>><?php esc_html_e( 'Ownership', 'woocommerce-product-dependencies' ); ?></option>
+						<option value="2" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_PURCHASE ); ?>><?php esc_html_e( 'Purchase', 'woocommerce-product-dependencies' ); ?></option>
+						<option value="3" <?php selected( $dependency_type, self::DEPENDENCY_TYPE_EITHER ); ?>><?php esc_html_e( 'Either', 'woocommerce-product-dependencies' ); ?></option>
 					</select>
 				</p>
 			</div><?php
@@ -834,12 +849,16 @@ class WC_Product_Dependencies {
 			$product->update_meta_data( '_tied_products', $tied_ids );
 		}
 
-		if ( ! empty( $_POST['dependency_type'] ) ) {
-			$product->update_meta_data( '_dependency_type', stripslashes( $_POST['dependency_type'] ) );
+		// WooCommerce checks the nonce before it saves a product.
+		$dependency_type = isset( $_POST['dependency_type'] ) ? wc_clean( wp_unslash( $_POST['dependency_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$selection_type  = isset( $_POST['product_dependencies_dropdown'] ) ? wc_clean( wp_unslash( $_POST['product_dependencies_dropdown'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+		if ( in_array( $dependency_type, array( '1', '2', '3' ), true ) ) {
+			$product->update_meta_data( '_dependency_type', $dependency_type );
 		}
 
-		if ( ! empty( $_POST['product_dependencies_dropdown'] ) ) {
-			$product->update_meta_data( '_dependency_selection_type', stripslashes( $_POST['product_dependencies_dropdown'] ) );
+		if ( in_array( $selection_type, array( 'product_ids', 'category_ids' ), true ) ) {
+			$product->update_meta_data( '_dependency_selection_type', $selection_type );
 		}
 
 		if ( ! empty( $_POST['dependency_notice'] ) ) {
@@ -888,12 +907,16 @@ class WC_Product_Dependencies {
 			update_post_meta( $post_id, '_tied_products', $tied_ids );
 		}
 
-		if ( ! empty( $_POST['dependency_type'] ) ) {
-			update_post_meta( $post_id, '_dependency_type', stripslashes( $_POST['dependency_type'] ) );
+		// WooCommerce checks the nonce before it saves a product.
+		$dependency_type = isset( $_POST['dependency_type'] ) ? wc_clean( wp_unslash( $_POST['dependency_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$selection_type  = isset( $_POST['product_dependencies_dropdown'] ) ? wc_clean( wp_unslash( $_POST['product_dependencies_dropdown'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+		if ( in_array( $dependency_type, array( '1', '2', '3' ), true ) ) {
+			update_post_meta( $post_id, '_dependency_type', $dependency_type );
 		}
 
-		if ( ! empty( $_POST['product_dependencies_dropdown'] ) ) {
-			update_post_meta( $post_id, '_dependency_selection_type', stripslashes( $_POST['product_dependencies_dropdown'] ) );
+		if ( in_array( $selection_type, array( 'product_ids', 'category_ids' ), true ) ) {
+			update_post_meta( $post_id, '_dependency_selection_type', $selection_type );
 		}
 
 		if ( ! empty( $_POST['dependency_notice'] ) ) {

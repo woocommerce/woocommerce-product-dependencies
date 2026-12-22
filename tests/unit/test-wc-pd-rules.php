@@ -235,6 +235,63 @@ class WC_PD_Rules_Tests extends WC_PD_Test_Case {
 	}
 
 	/**
+	 * A product in a child category meets a rule on its parent category, in the cart and in past orders. The reverse doesn't.
+	 *
+	 * @testWith ["or"]
+	 *           ["and"]
+	 *
+	 * @param string $relationship Relationship between the requirements.
+	 */
+	public function test_product_in_child_category( $relationship ) {
+		$parent     = $this->create_category();
+		$child      = $this->factory->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'parent'   => $parent,
+			)
+		);
+		$grandchild = $this->factory->term->create(
+			array(
+				'taxonomy' => 'product_cat',
+				'parent'   => $child,
+			)
+		);
+		$categories = 'and' === $relationship ? array( $child, $this->create_category() ) : array( $child );
+		$product    = $this->create_product_requiring_categories( WC_Product_Dependencies::DEPENDENCY_TYPE_EITHER, $categories );
+		if ( 'and' === $relationship ) {
+			$this->require_all( $product );
+		}
+
+		foreach ( array(
+			array( $grandchild, true ),
+			array( $parent, false ),
+		) as list( $category, $counts ) ) {
+			$required   = $this->create_product( array( $category ) );
+			$others     = 'and' === $relationship ? array( $this->create_product( array( $categories[1] ) ) ) : array();
+			$owner      = $this->create_customer();
+			$part_owner = $this->create_customer();
+
+			wp_set_current_user( 0 );
+			WC()->cart->empty_cart();
+			foreach ( array_merge( array( $required ), $others ) as $item ) {
+				WC()->cart->add_to_cart( $item->get_id() );
+				$this->create_order( $item, array( 'customer_id' => $owner ) );
+			}
+			$this->assertSame( $counts, $this->can_buy( $product ), 'Cart' );
+
+			WC()->cart->empty_cart();
+			wp_set_current_user( $owner );
+			$this->assertSame( $counts, $this->can_buy( $product ), 'Past orders' );
+
+			if ( $others ) {
+				$this->create_order( $required, array( 'customer_id' => $part_owner ) );
+				wp_set_current_user( $part_owner );
+				$this->assertFalse( $this->can_buy( $product ), 'Past order from one of two categories' );
+			}
+		}
+	}
+
+	/**
 	 * One product that is in all required categories meets the whole rule, in the cart and in past orders.
 	 */
 	public function test_one_product_in_all_required_categories() {

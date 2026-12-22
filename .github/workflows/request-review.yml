@@ -1,0 +1,18 @@
+name: Request team review for external PRs
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review, reopened]
+
+permissions: {}
+
+jobs:
+  # Asks @woocommerce/somewherewarm to review pull requests from outside the team. It never checks
+  # out or runs code from the pull request.
+  request-review:
+    uses: Automattic/a8c-workflows/.github/workflows/request-team-review.yml@490a450bbdebe861724d35bba277bf6e97b1560a # v1.1.0
+    permissions:
+      id-token: write
+    with:
+      team: somewherewarm
+      skip-authors: botwoo

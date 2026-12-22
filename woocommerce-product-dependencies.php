@@ -395,7 +395,7 @@ class WC_Product_Dependencies {
 			// Check cart.
 			if ( in_array( (int) $dependency_type, array( self::DEPENDENCY_TYPE_PURCHASE, self::DEPENDENCY_TYPE_EITHER ), true ) ) {
 
-				$cart_contents = WC()->cart->cart_contents;
+				$cart_contents = array_merge( (array) WC()->cart->cart_contents, $this->get_order_again_items() );
 				$item_id       = $product_id;
 
 				foreach ( $cart_contents as $cart_item ) {
@@ -656,6 +656,48 @@ class WC_Product_Dependencies {
 		);
 
 		return (array) $query_results->posts;
+	}
+
+	/**
+	 * Returns the items that "Order again" is about to add to the cart, in the format of cart items.
+	 *
+	 * WooCommerce validates every item of the past order before it adds any of them to the cart.
+	 * The items count only for that validation, so the cart and checkout still need the real products.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function get_order_again_items() {
+
+		if ( ! isset( $_GET['order_again'], $_GET['_wpnonce'] ) || ! is_user_logged_in() || ! doing_filter( 'woocommerce_add_to_cart_validation' ) ) {
+			return array();
+		}
+
+		// With a valid nonce, WooCommerce fills the cart and redirects before it handles any other request.
+		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'woocommerce-order_again' ) ) {
+			return array();
+		}
+
+		$order = wc_get_order( absint( $_GET['order_again'] ) );
+		$items = array();
+
+		if ( ! $order instanceof WC_Order || $order->get_user_id() !== get_current_user_id() ) {
+			return array();
+		}
+
+		foreach ( $order->get_items() as $item ) {
+
+			$product = $item instanceof WC_Order_Item_Product ? $item->get_product() : null;
+
+			if ( $product instanceof WC_Product && $product->is_in_stock() && $product->is_purchasable() ) {
+				$items[] = array(
+					'product_id'   => $item->get_product_id(),
+					'variation_id' => $item->get_variation_id(),
+					'data'         => $product,
+				);
+			}
+		}
+
+		return $items;
 	}
 
 	/**

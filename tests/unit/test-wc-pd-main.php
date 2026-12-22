@@ -96,7 +96,8 @@ class WC_PD_Main_Tests extends WC_PD_Test_Case {
 	 *
 	 * @testWith ["11.3.0", "", true]
 	 *           ["11.2.3", "notice-warning", true]
-	 *           ["3.0.0", "notice-warning", true]
+	 *           ["3.4.0", "notice-warning", true]
+	 *           ["3.3.6", "notice-error", false]
 	 *           ["2.6.14", "notice-error", false]
 	 *
 	 * @param string $version WooCommerce version.

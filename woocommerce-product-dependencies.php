@@ -179,12 +179,13 @@ class WC_Product_Dependencies {
 	}
 
 	/**
-	 * Whether WooCommerce has the product methods that the checks need. WooCommerce 3.0 added them.
+	 * Whether the plugin can run on this WooCommerce version. Before 3.4, saving a product would erase its required products and categories,
+	 * because `woocommerce_wp_select()` can't show more than one selected value.
 	 *
 	 * @return bool
 	 */
 	private function can_check_dependencies() {
-		return function_exists( 'WC' ) && version_compare( WC()->version, '3.0', '>=' );
+		return function_exists( 'WC' ) && version_compare( WC()->version, '3.4', '>=' );
 	}
 
 	/**

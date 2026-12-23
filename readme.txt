@@ -8,8 +8,8 @@ Tested up to: 7.2
 WC requires at least: 11.3
 WC tested up to: 11.4
 Stable tag: 2.0.3
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License: GNU General Public License v3.0
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Restrict access to any WooCommerce product, depending on the ownership and/or purchase of other required products.
 

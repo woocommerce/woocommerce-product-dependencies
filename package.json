@@ -61,7 +61,6 @@
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound",
 					"WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound",
-					"license_mismatch",
 					"trademarked_term"
 				]
 			},

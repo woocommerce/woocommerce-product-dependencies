@@ -5,7 +5,7 @@ The plugin stops the purchase of a product until the customer owns, or has in th
 ## Layout
 
 - `woocommerce-product-dependencies.php`: the plugin header and `WC_Product_Dependencies`, with the hooks, the dependency checks and saving. Every hook stays on this class, so code that removes one keeps working.
-- `includes/`: `WC_PD_Notices` builds the default notices, and `WC_PD_Helpers` the product and category names in notices and the tab. `WC_PD_Admin` in `includes/admin/` shows the Dependencies tab and reads the posted settings. The plugin no longer calls `WC_PD_Core_Compatibility`; other code may.
+- `includes/`: `WC_PD_Notices` builds the default notices, and `WC_PD_Helpers` the product and category names in notices and the tab. `WC_PD_Admin` in `includes/admin/` shows the Dependencies tab and reads the posted settings. The plugin does not call `WC_PD_Core_Compatibility`; other code may.
 - `class-wc-pd-helpers.php` and `class-wc-pd-core-compatibility.php` at the root load the files in `includes/` from their old paths. Right after an update from 2.0.3, OPcache can still run the old main file, which stops with a fatal error without them.
 - `src/js/wc-pd-writepanels.js` is the admin script. `pnpm run build` writes it to `assets/js/` with a minified copy, and the POT file to `languages/`, next to the committed Galician translation. Neither output is committed, so a checkout has no admin script until you build. The site loads the minified file unless `SCRIPT_DEBUG` is on. Never edit `assets/`.
 - Storage: five product meta keys, listed under [contracts](#contracts-specific-to-woocommerce-product-dependencies). The plugin has no options, tables, scheduled actions, templates, REST routes or WP-CLI commands.
@@ -33,7 +33,7 @@ What the scripts don't tell you:
 - Browser tests run the packaged ZIP, not the checkout, on a third site that takes the tests port. Stop the tests site first, and run `test:e2e:setup` again after a plugin change.
 - `phpcs.baseline` and `phpstan-baseline.neon` are empty. Fix a new finding; don't add it to a baseline.
 - CI runs Plugin Check on the ZIP with warnings on. `config.woo.pluginCheck.ignoreCodes` hides accepted findings, new ones included, so keep it short. Its `trademarked_term` and `PrefixAllGlobals` codes stay: the plugin and hook names must not change.
-- A draft pull request skips PHPUnit, the ZIP, Plugin Check and E2E, and `Required checks` fails on purpose until the pull request is ready. The [Playground preview](tests/playground/README.md) comment appears on drafts too.
+- A draft pull request skips PHPUnit, the Package job, Plugin Check and E2E, and `Required checks` fails on purpose until the pull request is ready. The [Playground preview](tests/playground/README.md) is built and posted on drafts too.
 - `--test-wc-version=`, `--test-wp-version=` or `--test-php-version=` in the subject of the head commit changes the versions CI tests.
 
 ## How a dependency is checked

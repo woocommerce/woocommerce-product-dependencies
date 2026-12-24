@@ -21,62 +21,45 @@ Features:
 
 ## Development
 
-Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2. Put WP-CLI 2.12.0 on `PATH` to generate the translation template, and install `zip` for packaging.
+Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2. The plugin runs on PHP 7.4, but the coding standards tools in `tools/php-quality` need 8.4. The build, the PHP checks and the pre-commit hook need `jq`. Put WP-CLI on `PATH` to generate the POT file, install `zip` and `rsync` for packaging, and run Docker for the local sites.
 
 ```bash
 nvm use
 pnpm install --frozen-lockfile
 composer install
 composer --working-dir=tools/php-quality install
-pnpm run build       # Build the admin script and the translation template
-pnpm run build:zip   # Build deploy/woocommerce-product-dependencies.zip
-pnpm run lint        # PHP, JavaScript, package.json and Markdown checks
-pnpm run phpstan     # Static analysis
-pnpm run test:build  # Check the asset build and the shared tooling version and checksum
+pnpm run build           # The admin script is not committed, so build before you use the plugin
+pnpm run env:dev:start   # Local store at http://localhost:8888
+pnpm run env:dev:seed    # Sample products for every kind of dependency
 ```
 
-With Docker running, start a local store with every kind of dependency set up:
+Commands, checks and the rules for changes are in [AGENTS.md](AGENTS.md). Test setup, the logins and the seeded products are in the [test guide](tests/README.md). To report a bug or send a change, see [CONTRIBUTING.md](.github/CONTRIBUTING.md). Report security issues as described in [SECURITY.md](SECURITY.md).
 
-```bash
-pnpm run env:dev:start  # Start the development site at http://localhost:8888
-pnpm run env:dev:seed   # Add store settings, sample products and restricted products
-```
+## Local CI (optional)
 
-See [AGENTS.md](AGENTS.md#wp-env) for the logins, the seeded products and how to use other ports.
+Local CI runs the spelling, PHP lint, isolated PHP test and JavaScript checks on your machine before a push, and GitHub Actions accepts the result. It needs the tools above and typos 1.51.1.
 
-Run the browser tests against the packaged plugin, also with Docker:
+Install [gh-local-ci](https://github.com/woocommerce/gh-local-ci) with `gh extension install woocommerce/gh-local-ci`. `gh local-ci plan` shows the checks for your committed changes. Authorized contributors run `gh local-ci setup` to sign in and install the pre-push hook; `LOCAL_CI=0 git push` skips it once. Workflow changes run entirely in GitHub Actions, which also repeats 10% of the passing checks to compare results.
 
-```bash
-pnpm run test:e2e:install  # Install the browser (once)
-pnpm run test:e2e:setup    # Package the plugin and start a seeded site at http://localhost:8889
-pnpm run test:e2e          # Test the classic and block cart and checkout
-```
+## Releasing
 
-See [AGENTS.md](AGENTS.md#browser-tests) for the other commands.
+Two GitHub Actions workflows release the plugin to WordPress.org. Work on `trunk` continues during a release.
 
-`pnpm install` also sets up a pre-commit hook that checks the staged files.
+1. Check that everything to ship is merged with its change file in `changelog/`, and that an open [milestone](https://github.com/woocommerce/woocommerce-product-dependencies/milestones) is named after the version. `Start Release` stops without one.
+2. Run [Start Release](https://github.com/woocommerce/woocommerce-product-dependencies/actions/workflows/release-start.yml) with the version and, if they change, the WordPress and WooCommerce "tested up to" versions. It opens a `release/X.Y.Z` pull request with the version bump, the compiled `changelog.txt` and the same entries in `readme.txt`. It comments on the pull request with the changelog compared to the milestone. Read that comment.
+3. Review the pull request and wait for its checks, the release smoke test included. `Start Release` opens the next patch milestone: changes merged into `trunk` after the branch was cut belong there.
+4. Run [Publish release](https://github.com/woocommerce/woocommerce-product-dependencies/actions/workflows/ci-release.yml) from `trunk` with the release branch: `gh workflow run ci-release.yml --ref trunk -f branch=release/X.Y.Z`. It tests, builds and tags the branch head, creates the GitHub release, deploys the tested ZIP to WordPress.org and waits until WordPress.org offers the version. Then it merges the pull request, closes the milestone and reports in `#team-somewherewarm-releases`.
 
-Changes that users will notice need a changelog entry. Run `pnpm run changelog add` and commit the file it creates; `pnpm run changelog:check` checks it.
+The release doesn't publish the QIT test package, because the plugin isn't registered in QIT.
 
-Edit the admin script in `src/js/`. `assets/` is generated and not committed, so run `pnpm run build` before you use the plugin from a checkout.
+If `Start Release` fails part-way, its run summary says how to finish by hand. If `Publish release` fails, choose "Re-run failed jobs": a full re-run is refused once a run has pinned the release commit and ZIP.
 
-`@woocommerce/extension-tooling` provides the shared commands, and `config.woo` in `package.json` holds this plugin's settings for them. `bash bin/woo-config.sh` validates the settings and prints them with the defaults applied.
+* **The wait for WordPress.org timed out.** The release is in SVN by then. If WordPress.org is waiting for a release confirmation, confirm it from the email sent to the plugin committers, then re-run the failed jobs. The re-run finds the SVN tag and does not deploy again.
+* **GitHub blocked the merge.** The version is deployed. Fix the cause and re-run the failed jobs once the checks pass. If the pull request head changed, finish the merge through the pull request.
+* **The release needs source changes after it was tagged.** Coordinate before you start another run. Never alter the tag or ZIP of a version that reached WordPress.org: the deploy refuses an SVN tag that holds other files.
+
+## Maintainers
+
+The `@woocommerce/somewherewarm` team reviews changes. `.github/workflows/request-review.yml` asks it to review pull requests from outside, and `.github/CODEOWNERS` assigns workflow changes to it.
 
 [CodeRabbit](https://docs.coderabbit.ai/platforms/github-com) reviews pull requests against the default branch once its GitHub App has access to this repository. `.coderabbit.yaml` holds its settings. Comment `@coderabbitai review` to ask for a review, or add `@coderabbitai ignore` to the pull request description to skip it.
-
-See [CONTRIBUTING.md](.github/CONTRIBUTING.md) to report a bug or send a change, and [AGENTS.md](AGENTS.md) for the code structure and the data and hooks that must stay compatible. Report security issues as described in [SECURITY.md](SECURITY.md).
-
-### PHP tests
-
-PHPUnit runs the plugin with real WordPress and WooCommerce. Install both with an empty MySQL database. The installer needs Subversion and the `mysql` client, and it **drops and recreates the database you name**. Then run the suite:
-
-```bash
-bash bin/install.sh <db-name> <db-user> <db-pass> [db-host] [wp-version] [wc-version]
-pnpm run test:php                                 # Orders stored as posts
-WC_PD_TEST_ORDER_STORAGE=hpos pnpm run test:php   # Orders in HPOS tables, sync off
-pnpm run test:php:isolated                        # Tooling tests, no WordPress needed
-```
-
-The installer uses `/tmp/wordpress`, `/tmp/wordpress-tests-lib` and `/tmp/woocommerce`. To use other directories, set `WP_CORE_DIR`, `WP_TESTS_DIR` and `WC_CORE_DIR` for both commands. Arguments after the script name go to PHPUnit, for example `pnpm run test:php --filter ownership`.
-
-With Docker, `pnpm run env:test:start` and `pnpm run test:php:env` run the same suite without a local database.

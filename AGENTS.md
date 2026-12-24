@@ -24,7 +24,7 @@ Setup: `nvm use && pnpm install --frozen-lockfile && composer install && compose
 | Browser tests | `pnpm run test:e2e:setup`, then `pnpm run test:e2e` |
 | Development site | `pnpm run env:dev:start`, then `pnpm run env:dev:seed` |
 
-Before you push, run `pnpm run lint`, `pnpm run phpstan` and the tests that cover the change. The PHP gate is `composer check:php`, which `pnpm run lint` runs; `pnpm run lint:php` only lists findings. The pre-commit hook checks staged PHP files the same way. Never skip it. Test setup is in the [test guide](tests/README.md).
+Before you push, run `pnpm run lint`, `pnpm run phpstan` and the tests that cover the change. The PHP gate is `composer check:php`, which `pnpm run lint` runs. The pre-commit hook checks staged PHP files the same way. Never skip it. Test setup is in the [test guide](tests/README.md).
 
 What the scripts don't tell you:
 
@@ -62,7 +62,7 @@ An update must never cause a fatal error, lose saved dependencies or make a rest
 | `_dependency_type` | `1` ownership, `2` purchase, `3` either; saved as a string | `3` |
 | `_dependency_notice` | Custom notice, filtered by `wp_kses_post()` on save | The default notice |
 
-Unknown selection and dependency types fall back to the same defaults. A list saved as text or a number, such as `12,34`, is read as IDs. Anything else that is not an array counts as an empty list.
+Unknown selection and dependency types fall back to the same defaults. A list saved as a scalar, such as the text `12,34` or a number, is read as IDs. Any other value that is not an array counts as an empty list.
 
 `process_product_data()` deletes `_tied_products`, `_tied_categories` and `_dependency_notice` when their fields are missing from the product form. A change to the tab must keep submitting all its fields, or saving a product removes its restrictions. The two type keys change only when the posted value is an allowed one.
 

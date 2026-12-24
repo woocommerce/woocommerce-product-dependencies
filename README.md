@@ -52,7 +52,7 @@ Two GitHub Actions workflows release the plugin to WordPress.org. Work on `trunk
 
 The release doesn't publish the QIT test package, because the plugin isn't registered in QIT.
 
-If a run fails, choose "Re-run failed jobs". A full re-run is refused once a run has pinned the release commit and ZIP.
+If `Start Release` fails part-way, its run summary says how to finish by hand. If `Publish release` fails, choose "Re-run failed jobs": a full re-run is refused once a run has pinned the release commit and ZIP.
 
 * **The wait for WordPress.org timed out.** The release is in SVN by then. If WordPress.org is waiting for a release confirmation, confirm it from the email sent to the plugin committers, then re-run the failed jobs. The re-run finds the SVN tag and does not deploy again.
 * **GitHub blocked the merge.** The version is deployed. Fix the cause and re-run the failed jobs once the checks pass. If the pull request head changed, finish the merge through the pull request.

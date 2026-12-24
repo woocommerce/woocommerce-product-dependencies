@@ -21,7 +21,7 @@ Features:
 
 ## Development
 
-Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2. The plugin runs on PHP 7.4, but the coding standards tools in `tools/php-quality` need 8.4. Put WP-CLI on `PATH` to generate the POT file, install `zip` for packaging, and run Docker for the local sites.
+Use the Node.js version in `.nvmrc`, the pnpm version in `package.json`, PHP 8.4 and Composer 2. The plugin runs on PHP 7.4, but the coding standards tools in `tools/php-quality` need 8.4. The build, the PHP checks and the pre-commit hook need `jq`. Put WP-CLI on `PATH` to generate the POT file, install `zip` and `rsync` for packaging, and run Docker for the local sites.
 
 ```bash
 nvm use
@@ -37,7 +37,7 @@ Commands, checks and the rules for changes are in [AGENTS.md](AGENTS.md). Test s
 
 ## Local CI (optional)
 
-Local CI runs the spelling, PHP lint, isolated PHP test and JavaScript checks on your machine before a push, and GitHub Actions accepts the result. It needs the tools above, `jq` and typos 1.51.1.
+Local CI runs the spelling, PHP lint, isolated PHP test and JavaScript checks on your machine before a push, and GitHub Actions accepts the result. It needs the tools above and typos 1.51.1.
 
 Install [gh-local-ci](https://github.com/woocommerce/gh-local-ci) with `gh extension install woocommerce/gh-local-ci`. `gh local-ci plan` shows the checks for your committed changes. Authorized contributors run `gh local-ci setup` to sign in and install the pre-push hook; `LOCAL_CI=0 git push` skips it once. Workflow changes run entirely in GitHub Actions, which also repeats 10% of the passing checks to compare results.
 

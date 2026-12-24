@@ -34,7 +34,7 @@ With Docker, `pnpm run env:test:start` and then `pnpm run test:php:env` run the 
 
 `bin/link_plugins.js` writes the browser test site's config, `.wp-env.e2e.json`, from `.wp-env.test.json`. Run `pnpm run test:e2e:install` once to install the browser. `bash bin/e2e.sh help` lists the commands and variables.
 
-- `test:e2e:setup` unpacks the ZIP to `deploy/e2e-plugin/`, which the site runs. Set `E2E_PLUGIN_ZIP` to test a ZIP you already have, and `E2E_FILTER=<regex>` to run the tests whose title matches.
+- `test:e2e:setup` unpacks the ZIP to `deploy/e2e-plugin/`, which the site runs.
 - The `legacy` project uses the classic cart and checkout with Storefront, and `blocks` uses the block versions with Twenty Twenty-Five. `warnings` runs last and fails if the plugin logged a PHP warning.
 - Keep the suite small. Rule combinations belong in PHPUnit.
 - `provision.php` in `tests/_support/docker/mu-plugins/` adds the products the specs use. Run `pnpm run test:e2e:reset` after you edit it.

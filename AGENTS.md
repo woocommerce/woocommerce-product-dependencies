@@ -75,7 +75,7 @@ Unknown selection and dependency types fall back to the same defaults. A list sa
 
 - `WC_Product_Dependencies()` and `$GLOBALS['woocommerce_restricted_access']` hold the single instance. Both exist as soon as the plugin file loads.
 - The public and protected members of every class, with the `DEPENDENCY_TYPE_*` constants and the public `$version`. Other code calls `evaluate_dependencies()` with a product or an ID, and unhooks the callbacks through the instance, so keep the callback names and priorities.
-- Deprecated and without a caller here, but public: `init()`, `process_meta()`, `dependencies_product_data_panel_tab()`, `woo_tied_evaluate_access()`, `WC_PD_Helpers::format_product_title()` and both methods of `WC_PD_Core_Compatibility`.
+- Methods marked `@deprecated` stay: they are public, though nothing here calls them.
 
 **Admin.** The `wc-pd-writepanels` script handle, the `dependencies` product data tab with its `tied_products_data` panel, and the field names `tied_products`, `tied_categories`, `product_dependencies_dropdown`, `dependency_type` and `dependency_notice`.
 
@@ -129,11 +129,9 @@ New admin screens and changes to existing ones follow the WordPress Design Syste
 
 The workflows in `.github/workflows/` call pinned workflows in [`woocommerce/.github`](https://github.com/woocommerce/.github), and most `bin/` scripts are launchers for `@woocommerce/extension-tooling`. Change shared behavior there, not here. This repository owns:
 
-- `config.woo` in `package.json`: capabilities, the PHP compatibility ruleset for the ZIP, Plugin Check settings, the paths the POT build skips, the version pattern, PHPUnit legs, E2E projects and the WordPress.org release target. `bash bin/woo-config.sh` validates it and prints it with defaults. Turn a capability on together with the suite it runs. `config.wp_org_slug` must equal `config.woo.release.wpOrgSlug`, or the WordPress.org deploy stops.
+- `config.woo` in `package.json`. `bash bin/woo-config.sh` validates it and prints it with defaults. Turn a capability on together with the suite it runs. `config.wp_org_slug` must equal `config.woo.release.wpOrgSlug`, or the WordPress.org deploy stops.
 - `exclude.lst`: paths left out of the ZIP, one `zip -x` pattern per line. A leading `/` anchors a pattern at the plugin folder. Add every new development file or folder at the root to it, then check the ZIP contents.
-- The data files the shared workflows and scripts read: `.github/paths-filter.yml`, `.github/product-filter.yml`, `.github/typos.toml`, `.github/local-ci.json`, and the PHPCS and PHPStan configs.
 - The script names the workflows call: `build:zip`, `test:build`, `check:js`, `lint:md:docs`, `test:e2e`, `test:e2e:install`, `env:test:e2e:seed` and `wp-env:e2e` in `package.json`; `check:php`, `phpstan`, `test:php` and `test:php:isolated` in `composer.json`; `bin/install.sh` and `bin/e2e.sh`. Don't rename them.
 - The workflow name "Test the build", because the Playground link contains it, and the file name, inputs and options of `manual-ci.yml`, because WooCommerce Core's pre-release test script starts it by file name. Keep them.
 - The version number is in the plugin header, the `$version` property of `WC_Product_Dependencies`, `package.json` and the `Stable tag` in `readme.txt`. The release bumps them, so don't change them by hand.
 - When you change the `@woocommerce/extension-tooling` version, update the version and SHA-512 in `bin/extension-tooling.sh` too. `pnpm run test:build` compares them.
-- The schedules: Cron CI on Mondays, Cron QIT on Wednesdays, and Dependabot weekly for GitHub Actions, with security updates only for npm and Composer.

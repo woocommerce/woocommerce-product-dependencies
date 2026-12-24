@@ -33,7 +33,7 @@ What the scripts don't tell you:
 - Browser tests run the packaged ZIP, not the checkout, on a third site that takes the tests port. Stop the tests site first, and run `test:e2e:setup` again after a plugin change.
 - `phpcs.baseline` and `phpstan-baseline.neon` are empty. Fix a new finding; don't add it to a baseline.
 - CI runs Plugin Check on the ZIP with warnings on. `config.woo.pluginCheck.ignoreCodes` hides accepted findings, new ones included, so keep it short. Its `trademarked_term` and `PrefixAllGlobals` codes stay: the plugin and hook names must not change.
-- A draft pull request skips PHPUnit, the Package job, Plugin Check and E2E, and `Required checks` fails on purpose until the pull request is ready. The [Playground preview](tests/playground/README.md) is built and posted on drafts too.
+- A draft pull request skips PHPUnit (except the isolated suite), the Package job, Plugin Check and E2E, and `Required checks` fails on purpose until the pull request is ready. The [Playground preview](tests/playground/README.md) is built and posted on drafts too.
 - `--test-wc-version=`, `--test-wp-version=` or `--test-php-version=` in the subject of the head commit changes the versions CI tests.
 
 ## How a dependency is checked

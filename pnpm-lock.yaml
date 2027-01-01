@@ -185,8 +185,8 @@ overrides:
   smol-toml: 1.9.0
   katex: 0.18.2
   sockjs>websocket-driver: 0.8.3
-  '@php-wasm/node>ws': 8.23.1
-  '@php-wasm/xdebug-bridge>ws': 8.23.1
+  '@php-wasm/node>ws': 8.23.4
+  '@php-wasm/xdebug-bridge>ws': 8.23.4
   svgo@3>css-select: 7.0.0
   svgo@3>css-what: 8.1.0
 
@@ -6767,18 +6767,6 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.4:
     resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
@@ -8527,7 +8515,7 @@ snapshots:
       '@php-wasm/universal': 3.1.71
       '@php-wasm/util': 3.1.71
       wasm-feature-detect: 1.8.0
-      ws: 8.23.1
+      ws: 8.23.4
     optionalDependencies:
       fs-ext-extra-prebuilt: 2.2.17
     transitivePeerDependencies:
@@ -8563,7 +8551,7 @@ snapshots:
     dependencies:
       '@php-wasm/logger': 3.1.71
       '@php-wasm/universal': 3.1.71
-      ws: 8.23.1
+      ws: 8.23.4
       xml2js: 0.6.2
       yargs: 17.7.2
     transitivePeerDependencies:
@@ -14755,8 +14743,6 @@ snapshots:
       signal-exit: 4.1.0
 
   ws@7.5.16: {}
-
-  ws@8.23.1: {}
 
   ws@8.23.4: {}
 
